@@ -318,6 +318,37 @@ namespace Gs2.Unity.Gs2Formation
             );
 		}
 
+        public IEnumerator SetFormWithVerify(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Formation.Result.EzSetFormWithVerifyResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string moldModelName,
+                int index,
+                List<Gs2.Unity.Gs2Formation.Model.EzSlot> slots
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.SetFormWithVerify(
+                    new Gs2.Gs2Formation.Request.SetFormWithVerifyRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithMoldModelName(moldModelName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithIndex(index)
+                        .WithSlots(slots?.Select(v => {
+                            return v?.ToModel();
+                        }).ToArray()),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzSetFormWithVerifyResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Formation.Result.EzSetFormWithVerifyResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
         public IEnumerator GetPropertyFormModel(
 		        UnityAction<AsyncResult<Gs2.Unity.Gs2Formation.Result.EzGetPropertyFormModelResult>> callback,
                 string namespaceName,
@@ -498,6 +529,37 @@ namespace Gs2.Unity.Gs2Formation
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzSetPropertyFormResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Formation.Result.EzSetPropertyFormResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator SetPropertyFormWithVerify(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Formation.Result.EzSetPropertyFormWithVerifyResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string propertyFormModelName,
+                string propertyId,
+                List<Gs2.Unity.Gs2Formation.Model.EzSlot> slots
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.SetPropertyFormWithVerify(
+                    new Gs2.Gs2Formation.Request.SetPropertyFormWithVerifyRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithPropertyFormModelName(propertyFormModelName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithPropertyId(propertyId)
+                        .WithSlots(slots?.Select(v => {
+                            return v?.ToModel();
+                        }).ToArray()),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzSetPropertyFormWithVerifyResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Formation.Result.EzSetPropertyFormWithVerifyResult.FromModel(r.Result),
                             r.Error
                         )
                     )

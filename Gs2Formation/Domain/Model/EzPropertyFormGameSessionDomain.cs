@@ -208,6 +208,68 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         #endif
 
         #if UNITY_2017_1_OR_NEWER
+        [Obsolete("The name has been changed to SetPropertyFormWithVerifyFuture.")]
+        public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerify(
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+        )
+        {
+            return SetPropertyFormWithVerifyFuture(
+                slots
+            );
+        }
+
+        public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerifyFuture(
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+        )
+        {
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> self)
+            {
+                var future = this._connection.RunFuture(
+                    this._gameSession,
+                    () => this._domain.SetWithVerifyFuture(
+                        new SetPropertyFormWithVerifyRequest()
+                            .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
+                    )
+                );
+                yield return future;
+                if (future.Error != null) {
+                    self.OnError(future.Error);
+                    yield break;
+                }
+                self.OnComplete(new Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain(
+                    future.Result,
+                    this._gameSession,
+                    this._connection
+                ));
+            }
+            return new Gs2InlineFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain>(Impl);
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if UNITY_2017_1_OR_NEWER
+        public async UniTask<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerifyAsync(
+            #else
+        public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerifyAsync(
+            #endif
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+        ) {
+            var result = await this._connection.RunAsync(
+                this._gameSession,
+                () => this._domain.SetWithVerifyAsync(
+                    new SetPropertyFormWithVerifyRequest()
+                        .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
+                )
+            );
+            return new Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain(
+                result,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeletePropertyFormFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> DeletePropertyForm(
         )
