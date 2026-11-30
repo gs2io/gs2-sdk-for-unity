@@ -155,6 +155,8 @@ namespace Gs2.Editor.ResourceTree.Gs2Guild.Editor
                 ScriptSettingEditorExt.OnGUI(item.DeleteGuildScript);
                 EditorGUI.indentLevel--;
             }
+            EditorGUILayout.TextField("EnableCollaborateChat", item.EnableCollaborateChat);
+            EditorGUILayout.TextField("CollaborateChatNamespaceId", item.CollaborateChatNamespaceId);
             if (item.LogSetting == null) {
                 EditorGUILayout.TextField("LogSetting", "");
             }

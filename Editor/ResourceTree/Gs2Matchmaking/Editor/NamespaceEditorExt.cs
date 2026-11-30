@@ -49,6 +49,8 @@ namespace Gs2.Editor.ResourceTree.Gs2Matchmaking.Editor
             EditorGUILayout.TextField("EnableCollaborateSeasonRating", item.EnableCollaborateSeasonRating);
             EditorGUILayout.TextField("CollaborateSeasonRatingNamespaceId", item.CollaborateSeasonRatingNamespaceId);
             EditorGUILayout.TextField("CollaborateSeasonRatingTtl", item.CollaborateSeasonRatingTtl?.ToString());
+            EditorGUILayout.TextField("EnableCollaborateChat", item.EnableCollaborateChat);
+            EditorGUILayout.TextField("CollaborateChatNamespaceId", item.CollaborateChatNamespaceId);
             if (item.ChangeRatingScript == null) {
                 EditorGUILayout.TextField("ChangeRatingScript", "");
             }
