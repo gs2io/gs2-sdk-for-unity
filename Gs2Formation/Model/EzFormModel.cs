@@ -48,6 +48,14 @@ namespace Gs2.Unity.Gs2Formation.Model
 		[SerializeField]
 #endif
 		public List<Gs2.Unity.Gs2Formation.Model.EzSlotModel> Slots;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public string EnableUniquePropertyId;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public string UniquePropertyIdRegex;
 
         public Gs2.Gs2Formation.Model.FormModel ToModel()
         {
@@ -57,6 +65,8 @@ namespace Gs2.Unity.Gs2Formation.Model
                 Slots = Slots?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
+                EnableUniquePropertyId = EnableUniquePropertyId,
+                UniquePropertyIdRegex = UniquePropertyIdRegex,
             };
         }
 
@@ -68,6 +78,8 @@ namespace Gs2.Unity.Gs2Formation.Model
                 Slots = model.Slots == null ? new List<Gs2.Unity.Gs2Formation.Model.EzSlotModel>() : model.Slots.Select(v => {
                     return Gs2.Unity.Gs2Formation.Model.EzSlotModel.FromModel(v);
                 }).ToList(),
+                EnableUniquePropertyId = model.EnableUniquePropertyId == null ? null : model.EnableUniquePropertyId,
+                UniquePropertyIdRegex = model.UniquePropertyIdRegex == null ? null : model.UniquePropertyIdRegex,
             };
         }
     }

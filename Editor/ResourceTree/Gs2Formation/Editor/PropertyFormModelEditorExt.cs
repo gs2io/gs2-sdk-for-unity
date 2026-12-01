@@ -28,6 +28,8 @@ namespace Gs2.Editor.ResourceTree.Gs2Formation.Editor
             EditorGUILayout.TextField("PropertyFormModelId", item.PropertyFormModelId);
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("Metadata", item.Metadata);
+            EditorGUILayout.TextField("EnableUniquePropertyId", item.EnableUniquePropertyId);
+            EditorGUILayout.TextField("UniquePropertyIdRegex", item.UniquePropertyIdRegex);
             EditorGUI.EndDisabledGroup();
         }
     }
