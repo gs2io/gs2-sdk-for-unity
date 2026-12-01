@@ -46,6 +46,8 @@ namespace Gs2.Unity.Util
         [SerializeField]
         internal ErrorEvent onError = new ErrorEvent();
         
+        public ErrorEvent OnErrorEvent => this.onError;
+        
         public event UnityAction<Gs2Exception, Func<IEnumerator>> OnError
         {
             add => this.onError.AddListener(value);
