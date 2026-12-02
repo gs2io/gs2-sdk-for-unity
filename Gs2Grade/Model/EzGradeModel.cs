@@ -51,6 +51,10 @@ namespace Gs2.Unity.Gs2Grade.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public string AcquireExperienceSuffix;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public List<Gs2.Unity.Gs2Grade.Model.EzGradeEntryModel> GradeEntries;
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
@@ -63,6 +67,7 @@ namespace Gs2.Unity.Gs2Grade.Model
                 Name = Name,
                 Metadata = Metadata,
                 ExperienceModelId = ExperienceModelId,
+                AcquireExperienceSuffix = AcquireExperienceSuffix,
                 GradeEntries = GradeEntries?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
@@ -78,6 +83,7 @@ namespace Gs2.Unity.Gs2Grade.Model
                 Name = model.Name == null ? null : model.Name,
                 Metadata = model.Metadata == null ? null : model.Metadata,
                 ExperienceModelId = model.ExperienceModelId == null ? null : model.ExperienceModelId,
+                AcquireExperienceSuffix = model.AcquireExperienceSuffix == null ? null : model.AcquireExperienceSuffix,
                 GradeEntries = model.GradeEntries == null ? new List<Gs2.Unity.Gs2Grade.Model.EzGradeEntryModel>() : model.GradeEntries.Select(v => {
                     return Gs2.Unity.Gs2Grade.Model.EzGradeEntryModel.FromModel(v);
                 }).ToList(),

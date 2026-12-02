@@ -29,6 +29,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Grade.Editor
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("Metadata", item.Metadata);
             EditorGUILayout.TextField("ExperienceModelId", item.ExperienceModelId);
+            EditorGUILayout.TextField("AcquireExperienceSuffix", item.AcquireExperienceSuffix);
             EditorGUI.EndDisabledGroup();
         }
     }
