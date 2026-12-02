@@ -205,5 +205,17 @@ namespace Gs2.Unity.Gs2Experience.Domain.Model
             );
         }
 
+        public Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain LevelSync(
+            string experienceName
+        ) {
+            return new Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain(
+                _domain.LevelSync(
+                    experienceName
+                ),
+                this._gameSession,
+                this._connection
+            );
+        }
+
     }
 }

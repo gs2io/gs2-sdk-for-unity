@@ -63,6 +63,10 @@ namespace Gs2.Unity.Gs2Experience.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public Gs2.Unity.Gs2Experience.Model.EzLevelSyncSetting LevelSync;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public List<Gs2.Unity.Gs2Experience.Model.EzAcquireActionRate> AcquireActionRates;
 
         public Gs2.Gs2Experience.Model.ExperienceModel ToModel()
@@ -74,6 +78,7 @@ namespace Gs2.Unity.Gs2Experience.Model
                 DefaultRankCap = DefaultRankCap,
                 MaxRankCap = MaxRankCap,
                 RankThreshold = RankThreshold?.ToModel(),
+                LevelSync = LevelSync?.ToModel(),
                 AcquireActionRates = AcquireActionRates?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
@@ -89,6 +94,7 @@ namespace Gs2.Unity.Gs2Experience.Model
                 DefaultRankCap = model.DefaultRankCap ?? 0,
                 MaxRankCap = model.MaxRankCap ?? 0,
                 RankThreshold = model.RankThreshold == null ? null : Gs2.Unity.Gs2Experience.Model.EzThreshold.FromModel(model.RankThreshold),
+                LevelSync = model.LevelSync == null ? null : Gs2.Unity.Gs2Experience.Model.EzLevelSyncSetting.FromModel(model.LevelSync),
                 AcquireActionRates = model.AcquireActionRates == null ? new List<Gs2.Unity.Gs2Experience.Model.EzAcquireActionRate>() : model.AcquireActionRates.Select(v => {
                     return Gs2.Unity.Gs2Experience.Model.EzAcquireActionRate.FromModel(v);
                 }).ToList(),

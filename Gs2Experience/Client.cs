@@ -182,5 +182,59 @@ namespace Gs2.Unity.Gs2Experience
                 )
             );
 		}
+
+        public IEnumerator GetLevelSync(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Experience.Result.EzGetLevelSyncResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string experienceName
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.GetLevelSync(
+                    new Gs2.Gs2Experience.Request.GetLevelSyncRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithExperienceName(experienceName)
+                        .WithAccessToken(session.AccessToken.Token),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Experience.Result.EzGetLevelSyncResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Experience.Result.EzGetLevelSyncResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator SetLevelSync(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Experience.Result.EzSetLevelSyncResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string experienceName,
+                List<string> propertyIds = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.SetLevelSync(
+                    new Gs2.Gs2Experience.Request.SetLevelSyncRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithExperienceName(experienceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithPropertyIds(propertyIds?.Select(v => {
+                            return v;
+                        }).ToArray()),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Experience.Result.EzSetLevelSyncResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Experience.Result.EzSetLevelSyncResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
     }
 }

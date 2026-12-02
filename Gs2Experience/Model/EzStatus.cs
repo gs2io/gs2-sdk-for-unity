@@ -59,6 +59,10 @@ namespace Gs2.Unity.Gs2Experience.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public long EffectiveRankValue;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public long NextRankUpExperienceValue;
 
         public Gs2.Gs2Experience.Model.Status ToModel()
@@ -69,6 +73,7 @@ namespace Gs2.Unity.Gs2Experience.Model
                 ExperienceValue = ExperienceValue,
                 RankValue = RankValue,
                 RankCapValue = RankCapValue,
+                EffectiveRankValue = EffectiveRankValue,
                 NextRankUpExperienceValue = NextRankUpExperienceValue,
             };
         }
@@ -81,6 +86,7 @@ namespace Gs2.Unity.Gs2Experience.Model
                 ExperienceValue = model.ExperienceValue ?? 0,
                 RankValue = model.RankValue ?? 0,
                 RankCapValue = model.RankCapValue ?? 0,
+                EffectiveRankValue = model.EffectiveRankValue ?? 0,
                 NextRankUpExperienceValue = model.NextRankUpExperienceValue ?? 0,
             };
         }

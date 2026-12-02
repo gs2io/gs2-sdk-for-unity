@@ -85,5 +85,16 @@ namespace Gs2.Unity.Gs2Experience.Domain.Model
             );
         }
 
+        public Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncDomain LevelSync(
+            string experienceName
+        ) {
+            return new Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncDomain(
+                _domain.LevelSync(
+                    experienceName
+                ),
+                this._connection
+            );
+        }
+
     }
 }

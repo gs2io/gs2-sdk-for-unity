@@ -40,6 +40,15 @@ namespace Gs2.Editor.ResourceTree.Gs2Experience.Editor
                 ThresholdEditorExt.OnGUI(item.RankThreshold);
                 EditorGUI.indentLevel--;
             }
+            if (item.LevelSync == null) {
+                EditorGUILayout.TextField("LevelSync", "");
+            }
+            else {
+                EditorGUILayout.LabelField("LevelSync");
+                EditorGUI.indentLevel++;
+                LevelSyncSettingEditorExt.OnGUI(item.LevelSync);
+                EditorGUI.indentLevel--;
+            }
             EditorGUI.EndDisabledGroup();
         }
     }
