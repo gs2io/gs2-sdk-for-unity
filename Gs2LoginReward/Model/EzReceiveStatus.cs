@@ -48,6 +48,14 @@ namespace Gs2.Unity.Gs2LoginReward.Model
 		[SerializeField]
 #endif
 		public long LastReceivedAt;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public bool Receivable;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public long NextReceivableAt;
 
         public Gs2.Gs2LoginReward.Model.ReceiveStatus ToModel()
         {
@@ -57,6 +65,8 @@ namespace Gs2.Unity.Gs2LoginReward.Model
                     return v;
                 }).ToArray(),
                 LastReceivedAt = LastReceivedAt,
+                Receivable = Receivable,
+                NextReceivableAt = NextReceivableAt,
             };
         }
 
@@ -68,6 +78,8 @@ namespace Gs2.Unity.Gs2LoginReward.Model
                     return v;
                 }).ToList(),
                 LastReceivedAt = model.LastReceivedAt ?? 0,
+                Receivable = model.Receivable ?? false,
+                NextReceivableAt = model.NextReceivableAt ?? 0,
             };
         }
     }

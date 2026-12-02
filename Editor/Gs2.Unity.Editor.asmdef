@@ -9,8 +9,7 @@
         "UnityEngine.Purchasing",
         "UnityEngine.Purchasing.Stores",
         "Unity.Localization",
-        "AppleAuth",
-        "Gs2.Unity.UIKit.Editor"
+        "AppleAuth"
     ],
     "includePlatforms": [
         "Editor"
