@@ -37,6 +37,8 @@ namespace Gs2.Unity.Util
         [SerializeField]
         private InitializedEvent onInitialized = new InitializedEvent();
         
+        public UnityEvent OnInitializedEvent => this.onInitialized;
+        
         public event UnityAction OnInitialized
         {
             add => this.onInitialized.AddListener(value);

@@ -14,6 +14,8 @@ namespace Gs2.Unity.Util
     [AddComponentMenu("GS2/Core/Gs2GameSessionHolder")]
     public class Gs2GameSessionHolder : MonoBehaviour
     {
+        private const int MaxRetryWaitSecond = 60;
+
         public IGameSession GameSession { get; private set; }
 
         public UnityEvent OnLogin = new UnityEvent();
@@ -33,11 +35,11 @@ namespace Gs2.Unity.Util
 #if GS2_ENABLE_UNITASK
             async UniTask Impl()
             {
-                await UniTask.WaitUntil(() => Initialized);
-
                 var retryWaitSecond = 1;
                 while (true)
                 {
+                    await UniTask.WaitUntil(() => Initialized);
+
                     try {
                         await Gs2ClientHolder.Instance.Gs2.DispatchAsync(GameSession);
 
@@ -46,8 +48,8 @@ namespace Gs2.Unity.Util
                         retryWaitSecond = 1;
                     } catch (Gs2Exception e) {
                         Debug.LogError(e.Message);
-                        await UniTask.Delay(retryWaitSecond);
-                        retryWaitSecond *= 2;
+                        await UniTask.Delay(System.TimeSpan.FromSeconds(retryWaitSecond));
+                        retryWaitSecond = Mathf.Min(retryWaitSecond * 2, MaxRetryWaitSecond);
                     }
                 }
             }
@@ -56,20 +58,20 @@ namespace Gs2.Unity.Util
 #else
             IEnumerator Impl()
             {
-                while (!Initialized)
-                {
-                    yield return null;
-                }
-
                 var retryWaitSecond = 1;
                 while (true)
                 {
+                    while (!Initialized)
+                    {
+                        yield return null;
+                    }
+
                     var future = Gs2ClientHolder.Instance.Gs2.DispatchFuture(GameSession);
                     yield return future;
                     if (future.Error != null) {
                         Debug.LogError(future.Error.Message);
                         yield return new WaitForSeconds(retryWaitSecond);
-                        retryWaitSecond *= 2;
+                        retryWaitSecond = Mathf.Min(retryWaitSecond * 2, MaxRetryWaitSecond);
                         continue;
                     }
                     retryWaitSecond = 1;
