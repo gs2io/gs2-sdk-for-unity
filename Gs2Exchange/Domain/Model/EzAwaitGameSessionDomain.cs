@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Exchange.Domain.Model
         private readonly Gs2.Gs2Exchange.Domain.Model.AwaitAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string AwaitName => _domain?.AwaitName;
@@ -135,15 +136,84 @@ namespace Gs2.Unity.Gs2Exchange.Domain.Model
         #endif
 
         #if UNITY_2017_1_OR_NEWER
+        [Obsolete("The name has been changed to CancelAwaitFuture.")]
+        public IFuture<Gs2.Unity.Core.Domain.EzTransactionDomain> CancelAwait(
+            Gs2.Unity.Gs2Exchange.Model.EzConfig[] config = null,
+            bool speculativeExecute = true,
+            string duplicationAvoider = null
+        )
+        {
+            return CancelAwaitFuture(
+                config,
+                speculativeExecute,
+                duplicationAvoider
+            );
+        }
+
+        public IFuture<Gs2.Unity.Core.Domain.EzTransactionDomain> CancelAwaitFuture(
+            Gs2.Unity.Gs2Exchange.Model.EzConfig[] config = null,
+            bool speculativeExecute = true,
+            string duplicationAvoider = null
+        )
+        {
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Core.Domain.EzTransactionDomain> self)
+            {
+                var future = this._connection.RunFuture(
+                    this._gameSession,
+                    () => this._domain.CancelFuture(
+                        new CancelAwaitRequest()
+                            .WithConfig(config?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider),
+                        speculativeExecute
+                    )
+                );
+                yield return future;
+                if (future.Error != null) {
+                    self.OnError(future.Error);
+                    yield break;
+                }
+                self.OnComplete(future.Result == null ? null : new Gs2.Unity.Core.Domain.EzTransactionDomain(future.Result));
+            }
+            return new Gs2InlineFuture<Gs2.Unity.Core.Domain.EzTransactionDomain>(Impl);
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if UNITY_2017_1_OR_NEWER
+        public async UniTask<Gs2.Unity.Core.Domain.EzTransactionDomain> CancelAwaitAsync(
+            #else
+        public async Task<Gs2.Unity.Core.Domain.EzTransactionDomain> CancelAwaitAsync(
+            #endif
+            Gs2.Unity.Gs2Exchange.Model.EzConfig[] config = null,
+            bool speculativeExecute = true,
+            string duplicationAvoider = null
+        ) {
+            var result = await this._connection.RunAsync(
+                this._gameSession,
+                () => this._domain.CancelAsync(
+                    new CancelAwaitRequest()
+                        .WithConfig(config?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider),
+                    speculativeExecute
+                )
+            );
+            return result == null ? null : new Gs2.Unity.Core.Domain.EzTransactionDomain(result);
+        }
+        #endif
+
+        #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteAwaitFuture.")]
         public IFuture<Gs2.Unity.Gs2Exchange.Domain.Model.EzAwaitGameSessionDomain> DeleteAwait(
+            string duplicationAvoider = null
         )
         {
             return DeleteAwaitFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Exchange.Domain.Model.EzAwaitGameSessionDomain> DeleteAwaitFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Exchange.Domain.Model.EzAwaitGameSessionDomain> self)
@@ -152,6 +222,7 @@ namespace Gs2.Unity.Gs2Exchange.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteAwaitRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -175,11 +246,13 @@ namespace Gs2.Unity.Gs2Exchange.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Exchange.Domain.Model.EzAwaitGameSessionDomain> DeleteAwaitAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteAwaitRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Exchange.Domain.Model.EzAwaitGameSessionDomain(

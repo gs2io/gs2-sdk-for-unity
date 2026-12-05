@@ -42,12 +42,19 @@ namespace Gs2.Unity.Gs2SerialKey.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2SerialKey.Model.EzCampaignModel CampaignModel;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzUseSerialCodeResult FromModel(Gs2.Gs2SerialKey.Result.UseResult model)
         {
             return new EzUseSerialCodeResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2SerialKey.Model.EzSerialKey.FromModel(model.Item),
                 CampaignModel = model.CampaignModel == null ? null : Gs2.Unity.Gs2SerialKey.Model.EzCampaignModel.FromModel(model.CampaignModel),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

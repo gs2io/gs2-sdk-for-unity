@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Ranking2.Domain.Model
     public partial class EzClusterRankingReceivedRewardDomain {
         private readonly Gs2.Gs2Ranking2.Domain.Model.ClusterRankingReceivedRewardDomain _domain;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public Gs2.Unity.Core.Model.EzAcquireAction[] AcquireActions => _domain.AcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string RankingName => _domain?.RankingName;

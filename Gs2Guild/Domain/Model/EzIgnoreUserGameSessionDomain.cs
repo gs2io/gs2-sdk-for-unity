@@ -78,18 +78,21 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         [Obsolete("The name has been changed to DeleteIgnoreUserFuture.")]
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzIgnoreUserGameSessionDomain> DeleteIgnoreUser(
             string accessToken,
-            string userId
+            string userId,
+            string duplicationAvoider = null
         )
         {
             return DeleteIgnoreUserFuture(
                 accessToken,
-                userId
+                userId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzIgnoreUserGameSessionDomain> DeleteIgnoreUserFuture(
             string accessToken,
-            string userId
+            string userId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzIgnoreUserGameSessionDomain> self)
@@ -100,6 +103,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                         new DeleteIgnoreUserRequest()
                             .WithAccessToken(accessToken)
                             .WithUserId(userId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -124,7 +128,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzIgnoreUserGameSessionDomain> DeleteIgnoreUserAsync(
             #endif
             string accessToken,
-            string userId
+            string userId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -132,6 +137,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     new DeleteIgnoreUserRequest()
                         .WithAccessToken(accessToken)
                         .WithUserId(userId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzIgnoreUserGameSessionDomain(

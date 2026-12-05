@@ -46,6 +46,10 @@ namespace Gs2.Unity.Gs2Inventory.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Inventory.Model.EzInventory Inventory;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzConsumeResult FromModel(Gs2.Gs2Inventory.Result.ConsumeItemSetResult model)
         {
@@ -55,6 +59,9 @@ namespace Gs2.Unity.Gs2Inventory.Result
                 }).ToList(),
                 ItemModel = model.ItemModel == null ? null : Gs2.Unity.Gs2Inventory.Model.EzItemModel.FromModel(model.ItemModel),
                 Inventory = model.Inventory == null ? null : Gs2.Unity.Gs2Inventory.Model.EzInventory.FromModel(model.Inventory),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

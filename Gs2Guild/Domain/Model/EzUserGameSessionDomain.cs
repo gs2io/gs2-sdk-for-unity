@@ -97,7 +97,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             string? metadata = null,
             string? memberMetadata = null,
             Gs2.Unity.Gs2Guild.Model.EzRoleModel[] customRoles = null,
-            string? guildMemberDefaultRole = null
+            string? guildMemberDefaultRole = null,
+            string duplicationAvoider = null
         )
         {
             return CreateGuildFuture(
@@ -112,7 +113,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                 metadata,
                 memberMetadata,
                 customRoles,
-                guildMemberDefaultRole
+                guildMemberDefaultRole,
+                duplicationAvoider
             );
         }
 
@@ -131,7 +133,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             string? metadata = null,
             string? memberMetadata = null,
             Gs2.Unity.Gs2Guild.Model.EzRoleModel[] customRoles = null,
-            string? guildMemberDefaultRole = null
+            string? guildMemberDefaultRole = null,
+            string duplicationAvoider = null
         )
         {
 /* diff --- start
@@ -155,6 +158,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                             .WithJoinPolicy(joinPolicy)
                             .WithCustomRoles(customRoles?.Select(v => v.ToModel()).ToArray())
                             .WithGuildMemberDefaultRole(guildMemberDefaultRole)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -203,7 +207,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             string? metadata = null,
             string? memberMetadata = null,
             Gs2.Unity.Gs2Guild.Model.EzRoleModel[] customRoles = null,
-            string? guildMemberDefaultRole = null
+            string? guildMemberDefaultRole = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -221,6 +226,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                         .WithJoinPolicy(joinPolicy)
                         .WithCustomRoles(customRoles?.Select(v => v.ToModel()).ToArray())
                         .WithGuildMemberDefaultRole(guildMemberDefaultRole)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
 /* diff --- start
@@ -241,12 +247,14 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         [Obsolete("The name has been changed to AssumeFuture.")]
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzUserGameSessionDomain> Assume(
             string guildModelName,
-            string? guildName = null
+            string? guildName = null,
+            string duplicationAvoider = null
         )
         {
             return AssumeFuture(
                 guildModelName,
-                guildName
+                guildName,
+                duplicationAvoider
             );
         }
  diff --- end */
@@ -254,7 +262,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
 /* diff --- start
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzUserGameSessionDomain> AssumeFuture(
             string guildModelName,
-            string? guildName = null
+            string? guildName = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzUserGameSessionDomain> self)
@@ -265,6 +274,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                         new AssumeRequest()
                             .WithGuildModelName(guildModelName)
                             .WithGuildName(guildName)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -289,7 +299,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzUserGameSessionDomain> AssumeAsync(
             //#endif
             string guildModelName,
-            string? guildName = null
+            string? guildName = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -297,6 +308,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     new AssumeRequest()
                         .WithGuildModelName(guildModelName)
                         .WithGuildName(guildName)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzUserGameSessionDomain(
@@ -317,13 +329,15 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain> SendRequest( /* diff +++ */
             string guildModelName,
             string targetGuildName,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             return SendRequestFuture(
                 guildModelName,
                 targetGuildName,
-                metadata
+                metadata,
+                duplicationAvoider
             );
         }
 
@@ -333,7 +347,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain> SendRequestFuture( /* diff +++ */
             string guildModelName,
             string targetGuildName,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
 /* diff --- start
@@ -348,6 +363,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                             .WithGuildModelName(guildModelName)
                             .WithTargetGuildName(targetGuildName)
                             .WithMetadata(metadata)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -387,7 +403,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             #endif
             string guildModelName,
             string targetGuildName,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -396,6 +413,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                         .WithGuildModelName(guildModelName)
                         .WithTargetGuildName(targetGuildName)
                         .WithMetadata(metadata)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
 /* diff --- start
@@ -415,18 +433,21 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         [Obsolete("The name has been changed to CancelRequestFuture.")]
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzSendMemberRequestGameSessionDomain> CancelRequest(
             string guildModelName,
-            string targetGuildName
+            string targetGuildName,
+            string duplicationAvoider = null
         )
         {
             return CancelRequestFuture(
                 guildModelName,
-                targetGuildName
+                targetGuildName,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzSendMemberRequestGameSessionDomain> CancelRequestFuture(
             string guildModelName,
-            string targetGuildName
+            string targetGuildName,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzSendMemberRequestGameSessionDomain> self)
@@ -437,6 +458,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                         new DeleteRequestRequest()
                             .WithGuildModelName(guildModelName)
                             .WithTargetGuildName(targetGuildName)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -461,7 +483,8 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzSendMemberRequestGameSessionDomain> CancelRequestAsync(
             #endif
             string guildModelName,
-            string targetGuildName
+            string targetGuildName,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -469,6 +492,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     new DeleteRequestRequest()
                         .WithGuildModelName(guildModelName)
                         .WithTargetGuildName(targetGuildName)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzSendMemberRequestGameSessionDomain(

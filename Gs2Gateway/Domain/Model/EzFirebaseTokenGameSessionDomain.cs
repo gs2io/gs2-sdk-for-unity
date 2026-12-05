@@ -77,18 +77,21 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
         [Obsolete("The name has been changed to SetFirebaseTokenFuture.")]
         public IFuture<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> SetFirebaseToken(
             string token,
-            string? locale = null
+            string? locale = null,
+            string duplicationAvoider = null
         )
         {
             return SetFirebaseTokenFuture(
                 token,
-                locale
+                locale,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> SetFirebaseTokenFuture(
             string token,
-            string? locale = null
+            string? locale = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> self)
@@ -99,6 +102,7 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
                         new SetFirebaseTokenRequest()
                             .WithToken(token)
                             .WithLocale(locale)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -123,7 +127,8 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
         public async Task<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> SetFirebaseTokenAsync(
             #endif
             string token,
-            string? locale = null
+            string? locale = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -131,6 +136,7 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
                     new SetFirebaseTokenRequest()
                         .WithToken(token)
                         .WithLocale(locale)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain(
@@ -144,13 +150,16 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteFirebaseTokenFuture.")]
         public IFuture<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> DeleteFirebaseToken(
+            string duplicationAvoider = null
         )
         {
             return DeleteFirebaseTokenFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> DeleteFirebaseTokenFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> self)
@@ -159,6 +168,7 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteFirebaseTokenRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -182,11 +192,13 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain> DeleteFirebaseTokenAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteFirebaseTokenRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Gateway.Domain.Model.EzFirebaseTokenGameSessionDomain(

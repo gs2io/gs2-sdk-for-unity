@@ -38,12 +38,19 @@ namespace Gs2.Unity.Gs2Inventory.Result
 		[SerializeField]
 #endif
 		public List<Gs2.Unity.Gs2Inventory.Model.EzSimpleItem> Items;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzConsumeSimpleItemsResult FromModel(Gs2.Gs2Inventory.Result.ConsumeSimpleItemsResult model)
         {
             return new EzConsumeSimpleItemsResult {
                 Items = model.Items == null ? new List<Gs2.Unity.Gs2Inventory.Model.EzSimpleItem>() : model.Items.Select(v => {
                     return Gs2.Unity.Gs2Inventory.Model.EzSimpleItem.FromModel(v);
+                }).ToList(),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
                 }).ToList(),
             };
         }

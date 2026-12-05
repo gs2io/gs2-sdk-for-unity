@@ -77,16 +77,19 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to AcceptFuture.")]
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> Accept(
-            Gs2.Unity.Gs2Version.Model.EzVersion version = null
+            Gs2.Unity.Gs2Version.Model.EzVersion version = null,
+            string duplicationAvoider = null
         )
         {
             return AcceptFuture(
-                version
+                version,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> AcceptFuture(
-            Gs2.Unity.Gs2Version.Model.EzVersion version = null
+            Gs2.Unity.Gs2Version.Model.EzVersion version = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> self)
@@ -96,6 +99,7 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
                     () => this._domain.AcceptFuture(
                         new AcceptRequest()
                             .WithVersion(version?.ToModel())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -119,13 +123,15 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> AcceptAsync(
             #endif
-            Gs2.Unity.Gs2Version.Model.EzVersion version = null
+            Gs2.Unity.Gs2Version.Model.EzVersion version = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.AcceptAsync(
                     new AcceptRequest()
                         .WithVersion(version?.ToModel())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain(
@@ -139,16 +145,19 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to RejectFuture.")]
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> Reject(
-            Gs2.Unity.Gs2Version.Model.EzVersion version = null
+            Gs2.Unity.Gs2Version.Model.EzVersion version = null,
+            string duplicationAvoider = null
         )
         {
             return RejectFuture(
-                version
+                version,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> RejectFuture(
-            Gs2.Unity.Gs2Version.Model.EzVersion version = null
+            Gs2.Unity.Gs2Version.Model.EzVersion version = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> self)
@@ -158,6 +167,7 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
                     () => this._domain.RejectFuture(
                         new RejectRequest()
                             .WithVersion(version?.ToModel())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -181,13 +191,15 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> RejectAsync(
             #endif
-            Gs2.Unity.Gs2Version.Model.EzVersion version = null
+            Gs2.Unity.Gs2Version.Model.EzVersion version = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.RejectAsync(
                     new RejectRequest()
                         .WithVersion(version?.ToModel())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain(
@@ -201,13 +213,16 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteFuture.")]
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> Delete(
+            string duplicationAvoider = null
         )
         {
             return DeleteFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> DeleteFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> self)
@@ -216,6 +231,7 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteAcceptVersionRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -239,11 +255,13 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain> DeleteAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteAcceptVersionRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Version.Domain.Model.EzAcceptVersionGameSessionDomain(

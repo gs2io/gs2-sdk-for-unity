@@ -79,13 +79,16 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UnsubscribeFuture.")]
         public IFuture<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> Unsubscribe(
+            string duplicationAvoider = null
         )
         {
             return UnsubscribeFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> UnsubscribeFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> self)
@@ -94,6 +97,7 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
                     this._gameSession,
                     () => this._domain.UnsubscribeFuture(
                         new UnsubscribeRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -117,11 +121,13 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> UnsubscribeAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UnsubscribeAsync(
                     new UnsubscribeRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain(

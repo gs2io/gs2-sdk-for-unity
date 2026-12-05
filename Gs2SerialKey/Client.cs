@@ -110,7 +110,7 @@ namespace Gs2.Unity.Gs2SerialKey
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.Use(
+                cb => _restClient.Use(
                     new Gs2.Gs2SerialKey.Request.UseRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)

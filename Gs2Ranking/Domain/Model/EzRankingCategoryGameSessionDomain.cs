@@ -80,16 +80,19 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to SubscribeFuture.")]
         public IFuture<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> Subscribe(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             return SubscribeFuture(
-                targetUserId
+                targetUserId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> SubscribeFuture(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> self)
@@ -99,6 +102,7 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
                     () => this._domain.SubscribeFuture(
                         new SubscribeRequest()
                             .WithTargetUserId(targetUserId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -122,13 +126,15 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain> SubscribeAsync(
             #endif
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.SubscribeAsync(
                     new SubscribeRequest()
                         .WithTargetUserId(targetUserId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Ranking.Domain.Model.EzSubscribeUserGameSessionDomain(
@@ -143,18 +149,21 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
         [Obsolete("The name has been changed to PutScoreFuture.")]
         public IFuture<Gs2.Unity.Gs2Ranking.Domain.Model.EzScoreGameSessionDomain> PutScore(
             long score,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             return PutScoreFuture(
                 score,
-                metadata
+                metadata,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Ranking.Domain.Model.EzScoreGameSessionDomain> PutScoreFuture(
             long score,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Ranking.Domain.Model.EzScoreGameSessionDomain> self)
@@ -165,6 +174,7 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
                         new PutScoreRequest()
                             .WithScore(score)
                             .WithMetadata(metadata)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -189,7 +199,8 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
         public async Task<Gs2.Unity.Gs2Ranking.Domain.Model.EzScoreGameSessionDomain> PutScoreAsync(
             #endif
             long score,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -197,6 +208,7 @@ namespace Gs2.Unity.Gs2Ranking.Domain.Model
                     new PutScoreRequest()
                         .WithScore(score)
                         .WithMetadata(metadata)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Ranking.Domain.Model.EzScoreGameSessionDomain(

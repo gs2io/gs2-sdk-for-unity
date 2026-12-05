@@ -76,16 +76,19 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to RegisterBlackListFuture.")]
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackList(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             return RegisterBlackListFuture(
-                targetUserId
+                targetUserId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackListFuture(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> self)
@@ -95,6 +98,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     () => this._domain.RegisterFuture(
                         new RegisterBlackListRequest()
                             .WithTargetUserId(targetUserId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -118,13 +122,15 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackListAsync(
             #endif
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.RegisterAsync(
                     new RegisterBlackListRequest()
                         .WithTargetUserId(targetUserId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain(
@@ -138,16 +144,19 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UnregisterBlackListFuture.")]
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackList(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             return UnregisterBlackListFuture(
-                targetUserId
+                targetUserId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackListFuture(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> self)
@@ -157,6 +166,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     () => this._domain.UnregisterFuture(
                         new UnregisterBlackListRequest()
                             .WithTargetUserId(targetUserId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -180,13 +190,15 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackListAsync(
             #endif
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UnregisterAsync(
                     new UnregisterBlackListRequest()
                         .WithTargetUserId(targetUserId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain(

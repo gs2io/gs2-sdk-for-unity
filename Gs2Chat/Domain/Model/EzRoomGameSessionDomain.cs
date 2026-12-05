@@ -79,13 +79,16 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteRoomFuture.")]
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain> DeleteRoom(
+            string duplicationAvoider = null
         )
         {
             return DeleteRoomFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain> DeleteRoomFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain> self)
@@ -94,6 +97,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteRoomRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -117,11 +121,13 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain> DeleteRoomAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteRoomRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain(
@@ -136,18 +142,21 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         [Obsolete("The name has been changed to PostFuture.")]
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzMessageGameSessionDomain> Post(
             string metadata,
-            int? category = null
+            int? category = null,
+            string duplicationAvoider = null
         )
         {
             return PostFuture(
                 metadata,
-                category
+                category,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzMessageGameSessionDomain> PostFuture(
             string metadata,
-            int? category = null
+            int? category = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Chat.Domain.Model.EzMessageGameSessionDomain> self)
@@ -158,6 +167,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                         new PostRequest()
                             .WithCategory(category)
                             .WithMetadata(metadata)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -182,7 +192,8 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         public async Task<Gs2.Unity.Gs2Chat.Domain.Model.EzMessageGameSessionDomain> PostAsync(
             #endif
             string metadata,
-            int? category = null
+            int? category = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -190,6 +201,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     new PostRequest()
                         .WithCategory(category)
                         .WithMetadata(metadata)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzMessageGameSessionDomain(

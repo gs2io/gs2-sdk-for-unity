@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         private readonly Gs2.Gs2Mission.Domain.Model.CompleteAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string MissionGroupName => _domain?.MissionGroupName;
@@ -221,13 +222,16 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to EvaluateCompleteFuture.")]
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCompleteGameSessionDomain> EvaluateComplete(
+            string duplicationAvoider = null
         )
         {
             return EvaluateCompleteFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCompleteGameSessionDomain> EvaluateCompleteFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Mission.Domain.Model.EzCompleteGameSessionDomain> self)
@@ -236,6 +240,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
                     this._gameSession,
                     () => this._domain.EvaluateFuture(
                         new EvaluateCompleteRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -259,11 +264,13 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Mission.Domain.Model.EzCompleteGameSessionDomain> EvaluateCompleteAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.EvaluateAsync(
                     new EvaluateCompleteRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Mission.Domain.Model.EzCompleteGameSessionDomain(

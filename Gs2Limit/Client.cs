@@ -67,7 +67,7 @@ namespace Gs2.Unity.Gs2Limit
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.CountUp(
+                cb => _restClient.CountUp(
                     new Gs2.Gs2Limit.Request.CountUpRequest()
                         .WithNamespaceName(namespaceName)
                         .WithLimitName(limitName)

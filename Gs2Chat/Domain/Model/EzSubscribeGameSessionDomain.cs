@@ -77,16 +77,19 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to SubscribeFuture.")]
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> Subscribe(
-            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null
+            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string duplicationAvoider = null
         )
         {
             return SubscribeFuture(
-                notificationTypes
+                notificationTypes,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> SubscribeFuture(
-            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null
+            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> self)
@@ -96,6 +99,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     () => this._domain.SubscribeFuture(
                         new SubscribeRequest()
                             .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -119,13 +123,15 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> SubscribeAsync(
             #endif
-            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null
+            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.SubscribeAsync(
                     new SubscribeRequest()
                         .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain(
@@ -139,16 +145,19 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UpdateSubscribeSettingFuture.")]
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> UpdateSubscribeSetting(
-            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null
+            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string duplicationAvoider = null
         )
         {
             return UpdateSubscribeSettingFuture(
-                notificationTypes
+                notificationTypes,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> UpdateSubscribeSettingFuture(
-            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null
+            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> self)
@@ -158,6 +167,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     () => this._domain.UpdateNotificationTypeFuture(
                         new UpdateNotificationTypeRequest()
                             .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -181,13 +191,15 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> UpdateSubscribeSettingAsync(
             #endif
-            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null
+            Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UpdateNotificationTypeAsync(
                     new UpdateNotificationTypeRequest()
                         .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain(
@@ -201,13 +213,16 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UnsubscribeFuture.")]
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> Unsubscribe(
+            string duplicationAvoider = null
         )
         {
             return UnsubscribeFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> UnsubscribeFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> self)
@@ -216,6 +231,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     this._gameSession,
                     () => this._domain.UnsubscribeFuture(
                         new UnsubscribeRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -239,11 +255,13 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> UnsubscribeAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UnsubscribeAsync(
                     new UnsubscribeRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain(

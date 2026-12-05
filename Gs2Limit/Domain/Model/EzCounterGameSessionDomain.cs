@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Limit.Domain.Model
         private readonly Gs2.Gs2Limit.Domain.Model.CounterAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string LimitName => _domain?.LimitName;
@@ -79,18 +80,21 @@ namespace Gs2.Unity.Gs2Limit.Domain.Model
         [Obsolete("The name has been changed to CountUpFuture.")]
         public IFuture<Gs2.Unity.Gs2Limit.Domain.Model.EzCounterGameSessionDomain> CountUp(
             int? countUpValue = null,
-            int? maxValue = null
+            int? maxValue = null,
+            string duplicationAvoider = null
         )
         {
             return CountUpFuture(
                 countUpValue,
-                maxValue
+                maxValue,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Limit.Domain.Model.EzCounterGameSessionDomain> CountUpFuture(
             int? countUpValue = null,
-            int? maxValue = null
+            int? maxValue = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Limit.Domain.Model.EzCounterGameSessionDomain> self)
@@ -101,6 +105,7 @@ namespace Gs2.Unity.Gs2Limit.Domain.Model
                         new CountUpRequest()
                             .WithCountUpValue(countUpValue)
                             .WithMaxValue(maxValue)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -125,7 +130,8 @@ namespace Gs2.Unity.Gs2Limit.Domain.Model
         public async Task<Gs2.Unity.Gs2Limit.Domain.Model.EzCounterGameSessionDomain> CountUpAsync(
             #endif
             int? countUpValue = null,
-            int? maxValue = null
+            int? maxValue = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -133,6 +139,7 @@ namespace Gs2.Unity.Gs2Limit.Domain.Model
                     new CountUpRequest()
                         .WithCountUpValue(countUpValue)
                         .WithMaxValue(maxValue)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Limit.Domain.Model.EzCounterGameSessionDomain(

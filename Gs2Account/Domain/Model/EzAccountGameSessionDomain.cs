@@ -82,13 +82,16 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to RequestDeletionFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> RequestDeletion(
+            string duplicationAvoider = null
         )
         {
             return RequestDeletionFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> RequestDeletionFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> self)
@@ -97,6 +100,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     this._gameSession,
                     () => this._domain.RequestDeletionFuture(
                         new RequestDeletionRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,11 +124,13 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> RequestDeletionAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.RequestDeletionAsync(
                     new RequestDeletionRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain(
@@ -200,16 +206,19 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteTakeOverSettingFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> DeleteTakeOverSetting(
-            int type
+            int type,
+            string duplicationAvoider = null
         )
         {
             return DeleteTakeOverSettingFuture(
-                type
+                type,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> DeleteTakeOverSettingFuture(
-            int type
+            int type,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> self)
@@ -219,6 +228,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     () => this._domain.DeleteTakeOverFuture(
                         new DeleteTakeOverRequest()
                             .WithType(type)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -242,13 +252,15 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> DeleteTakeOverSettingAsync(
             #endif
-            int type
+            int type,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteTakeOverAsync(
                     new DeleteTakeOverRequest()
                         .WithType(type)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain(

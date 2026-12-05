@@ -77,16 +77,19 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteFriendFuture.")]
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzFriendUserGameSessionDomain> DeleteFriend(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             return DeleteFriendFuture(
-                targetUserId
+                targetUserId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzFriendUserGameSessionDomain> DeleteFriendFuture(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzFriendUserGameSessionDomain> self)
@@ -96,6 +99,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     () => this._domain.DeleteFriendFuture(
                         new DeleteFriendRequest()
                             .WithTargetUserId(targetUserId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -119,13 +123,15 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzFriendUserGameSessionDomain> DeleteFriendAsync(
             #endif
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteFriendAsync(
                     new DeleteFriendRequest()
                         .WithTargetUserId(targetUserId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Friend.Domain.Model.EzFriendUserGameSessionDomain(

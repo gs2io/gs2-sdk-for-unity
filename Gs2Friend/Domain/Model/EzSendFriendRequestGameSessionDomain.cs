@@ -79,13 +79,16 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteRequestFuture.")]
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> DeleteRequest(
+            string duplicationAvoider = null
         )
         {
             return DeleteRequestFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> DeleteRequestFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> self)
@@ -94,6 +97,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteRequestRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -117,11 +121,13 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> DeleteRequestAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteRequestRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain(

@@ -310,7 +310,7 @@ namespace Gs2.Unity.Gs2Mission
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.ResetCounter(
+                cb => _restClient.ResetCounter(
                     new Gs2.Gs2Mission.Request.ResetCounterRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)

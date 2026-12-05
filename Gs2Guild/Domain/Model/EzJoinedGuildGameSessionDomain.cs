@@ -80,16 +80,19 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UpdateMemberMetadataFuture.")]
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain> UpdateMemberMetadata(
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             return UpdateMemberMetadataFuture(
-                metadata
+                metadata,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain> UpdateMemberMetadataFuture(
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain> self)
@@ -99,6 +102,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     () => this._domain.UpdateMemberMetadataFuture(
                         new UpdateMemberMetadataRequest()
                             .WithMetadata(metadata)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -121,13 +125,15 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain> UpdateMemberMetadataAsync(
             #endif
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UpdateMemberMetadataAsync(
                     new UpdateMemberMetadataRequest()
                         .WithMetadata(metadata)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzGuildDomain(
@@ -140,13 +146,16 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to WithdrawGuildFuture.")]
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzJoinedGuildGameSessionDomain> WithdrawGuild(
+            string duplicationAvoider = null
         )
         {
             return WithdrawGuildFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzJoinedGuildGameSessionDomain> WithdrawGuildFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzJoinedGuildGameSessionDomain> self)
@@ -155,6 +164,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     this._gameSession,
                     () => this._domain.WithdrawalFuture(
                         new WithdrawalRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -178,11 +188,13 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzJoinedGuildGameSessionDomain> WithdrawGuildAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.WithdrawalAsync(
                     new WithdrawalRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzJoinedGuildGameSessionDomain(

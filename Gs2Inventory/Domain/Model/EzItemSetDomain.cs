@@ -63,6 +63,7 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
         public string? Body => _domain.Body;
         public string? Signature => _domain.Signature;
         public long? OverflowCount => _domain.OverflowCount;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string InventoryName => _domain?.InventoryName;

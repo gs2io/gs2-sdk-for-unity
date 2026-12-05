@@ -79,13 +79,16 @@ namespace Gs2.Unity.Gs2JobQueue.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to RunFuture.")]
         public IFuture<Gs2.Unity.Gs2JobQueue.Domain.Model.EzJobGameSessionDomain> Run(
+            string duplicationAvoider = null
         )
         {
             return RunFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2JobQueue.Domain.Model.EzJobGameSessionDomain> RunFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2JobQueue.Domain.Model.EzJobGameSessionDomain> self)
@@ -94,6 +97,7 @@ namespace Gs2.Unity.Gs2JobQueue.Domain.Model
                     this._gameSession,
                     () => this._domain.RunFuture(
                         new RunRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -117,11 +121,13 @@ namespace Gs2.Unity.Gs2JobQueue.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2JobQueue.Domain.Model.EzJobGameSessionDomain> RunAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.RunAsync(
                     new RunRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2JobQueue.Domain.Model.EzJobGameSessionDomain(

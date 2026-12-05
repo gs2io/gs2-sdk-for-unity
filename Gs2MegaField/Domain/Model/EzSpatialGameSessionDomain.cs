@@ -81,18 +81,21 @@ namespace Gs2.Unity.Gs2MegaField.Domain.Model
         [Obsolete("The name has been changed to UpdateFuture.")]
         public IFuture<Gs2.Unity.Gs2MegaField.Domain.Model.EzSpatialDomain[]> Update(
             Gs2.Unity.Gs2MegaField.Model.EzMyPosition position,
-            Gs2.Unity.Gs2MegaField.Model.EzScope[] scopes = null
+            Gs2.Unity.Gs2MegaField.Model.EzScope[] scopes = null,
+            string duplicationAvoider = null
         )
         {
             return UpdateFuture(
                 position,
-                scopes
+                scopes,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2MegaField.Domain.Model.EzSpatialDomain[]> UpdateFuture(
             Gs2.Unity.Gs2MegaField.Model.EzMyPosition position,
-            Gs2.Unity.Gs2MegaField.Model.EzScope[] scopes = null
+            Gs2.Unity.Gs2MegaField.Model.EzScope[] scopes = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2MegaField.Domain.Model.EzSpatialDomain[]> self)
@@ -103,6 +106,7 @@ namespace Gs2.Unity.Gs2MegaField.Domain.Model
                         new ActionRequest()
                             .WithPosition(position?.ToModel())
                             .WithScopes(scopes?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -126,7 +130,8 @@ namespace Gs2.Unity.Gs2MegaField.Domain.Model
         public async Task<Gs2.Unity.Gs2MegaField.Domain.Model.EzSpatialDomain[]> UpdateAsync(
             #endif
             Gs2.Unity.Gs2MegaField.Model.EzMyPosition position,
-            Gs2.Unity.Gs2MegaField.Model.EzScope[] scopes = null
+            Gs2.Unity.Gs2MegaField.Model.EzScope[] scopes = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -134,6 +139,7 @@ namespace Gs2.Unity.Gs2MegaField.Domain.Model
                     new ActionRequest()
                         .WithPosition(position?.ToModel())
                         .WithScopes(scopes?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return result.Select(v => new Gs2.Unity.Gs2MegaField.Domain.Model.EzSpatialDomain(

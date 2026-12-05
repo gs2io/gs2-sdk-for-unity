@@ -64,6 +64,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         public string? Url => _domain.Url;
         public string? UploadToken => _domain.UploadToken;
         public string? UploadUrl => _domain.UploadUrl;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string? NextPageToken => _domain.NextPageToken;
         public string NamespaceName => _domain?.NamespaceName;
 

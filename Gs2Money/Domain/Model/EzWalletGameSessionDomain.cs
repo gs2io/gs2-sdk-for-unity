@@ -61,6 +61,7 @@ namespace Gs2.Unity.Gs2Money.Domain.Model
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public float? Price => _domain.Price;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public int? Slot => _domain?.Slot;
@@ -79,18 +80,21 @@ namespace Gs2.Unity.Gs2Money.Domain.Model
         [Obsolete("The name has been changed to WithdrawFuture.")]
         public IFuture<Gs2.Unity.Gs2Money.Domain.Model.EzWalletGameSessionDomain> Withdraw(
             int count,
-            bool? paidOnly = null
+            bool? paidOnly = null,
+            string duplicationAvoider = null
         )
         {
             return WithdrawFuture(
                 count,
-                paidOnly
+                paidOnly,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Money.Domain.Model.EzWalletGameSessionDomain> WithdrawFuture(
             int count,
-            bool? paidOnly = null
+            bool? paidOnly = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Money.Domain.Model.EzWalletGameSessionDomain> self)
@@ -101,6 +105,7 @@ namespace Gs2.Unity.Gs2Money.Domain.Model
                         new WithdrawRequest()
                             .WithCount(count)
                             .WithPaidOnly(paidOnly)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -125,7 +130,8 @@ namespace Gs2.Unity.Gs2Money.Domain.Model
         public async Task<Gs2.Unity.Gs2Money.Domain.Model.EzWalletGameSessionDomain> WithdrawAsync(
             #endif
             int count,
-            bool? paidOnly = null
+            bool? paidOnly = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -133,6 +139,7 @@ namespace Gs2.Unity.Gs2Money.Domain.Model
                     new WithdrawRequest()
                         .WithCount(count)
                         .WithPaidOnly(paidOnly)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Money.Domain.Model.EzWalletGameSessionDomain(

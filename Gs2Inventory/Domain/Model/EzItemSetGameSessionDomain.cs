@@ -146,16 +146,19 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ConsumeFuture.")]
         public IFuture<Gs2.Unity.Gs2Inventory.Domain.Model.EzItemSetGameSessionDomain> Consume(
-            long consumeCount
+            long consumeCount,
+            string duplicationAvoider = null
         )
         {
             return ConsumeFuture(
-                consumeCount
+                consumeCount,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Inventory.Domain.Model.EzItemSetGameSessionDomain> ConsumeFuture(
-            long consumeCount
+            long consumeCount,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Inventory.Domain.Model.EzItemSetGameSessionDomain> self)
@@ -165,6 +168,7 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
                     () => this._domain.ConsumeFuture(
                         new ConsumeItemSetRequest()
                             .WithConsumeCount(consumeCount)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -188,13 +192,15 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Inventory.Domain.Model.EzItemSetGameSessionDomain> ConsumeAsync(
             #endif
-            long consumeCount
+            long consumeCount,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ConsumeAsync(
                     new ConsumeItemSetRequest()
                         .WithConsumeCount(consumeCount)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Inventory.Domain.Model.EzItemSetGameSessionDomain(

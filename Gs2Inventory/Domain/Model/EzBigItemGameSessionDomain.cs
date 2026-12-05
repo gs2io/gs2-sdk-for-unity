@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
         private readonly Gs2.Gs2Inventory.Domain.Model.BigItemAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string InventoryName => _domain?.InventoryName;
@@ -78,16 +79,19 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ConsumeBigItemFuture.")]
         public IFuture<Gs2.Unity.Gs2Inventory.Domain.Model.EzBigItemGameSessionDomain> ConsumeBigItem(
-            string consumeCount
+            string consumeCount,
+            string duplicationAvoider = null
         )
         {
             return ConsumeBigItemFuture(
-                consumeCount
+                consumeCount,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Inventory.Domain.Model.EzBigItemGameSessionDomain> ConsumeBigItemFuture(
-            string consumeCount
+            string consumeCount,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Inventory.Domain.Model.EzBigItemGameSessionDomain> self)
@@ -97,6 +101,7 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
                     () => this._domain.ConsumeFuture(
                         new ConsumeBigItemRequest()
                             .WithConsumeCount(consumeCount)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,13 +125,15 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Inventory.Domain.Model.EzBigItemGameSessionDomain> ConsumeBigItemAsync(
             #endif
-            string consumeCount
+            string consumeCount,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ConsumeAsync(
                     new ConsumeBigItemRequest()
                         .WithConsumeCount(consumeCount)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Inventory.Domain.Model.EzBigItemGameSessionDomain(

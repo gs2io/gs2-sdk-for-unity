@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Experience.Domain.Model
         private readonly Gs2.Gs2Experience.Domain.Model.LevelSyncAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string ExperienceName => _domain?.ExperienceName;
@@ -77,16 +78,19 @@ namespace Gs2.Unity.Gs2Experience.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to SetLevelSyncFuture.")]
         public IFuture<Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain> SetLevelSync(
-            string[] propertyIds = null
+            string[] propertyIds = null,
+            string duplicationAvoider = null
         )
         {
             return SetLevelSyncFuture(
-                propertyIds
+                propertyIds,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain> SetLevelSyncFuture(
-            string[] propertyIds = null
+            string[] propertyIds = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain> self)
@@ -96,6 +100,7 @@ namespace Gs2.Unity.Gs2Experience.Domain.Model
                     () => this._domain.SetFuture(
                         new SetLevelSyncRequest()
                             .WithPropertyIds(propertyIds)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -119,13 +124,15 @@ namespace Gs2.Unity.Gs2Experience.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain> SetLevelSyncAsync(
             #endif
-            string[] propertyIds = null
+            string[] propertyIds = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.SetAsync(
                     new SetLevelSyncRequest()
                         .WithPropertyIds(propertyIds)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Experience.Domain.Model.EzLevelSyncGameSessionDomain(

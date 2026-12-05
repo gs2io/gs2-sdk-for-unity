@@ -134,7 +134,7 @@ namespace Gs2.Unity.Gs2Stamina
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.ConsumeStamina(
+                cb => _restClient.ConsumeStamina(
                     new Gs2.Gs2Stamina.Request.ConsumeStaminaRequest()
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)

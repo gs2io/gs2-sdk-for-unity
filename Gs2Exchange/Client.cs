@@ -79,6 +79,35 @@ namespace Gs2.Unity.Gs2Exchange
             );
 		}
 
+        public IEnumerator CancelAwait(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzCancelAwaitResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string awaitName = null,
+                List<Gs2.Unity.Gs2Exchange.Model.EzConfig> config = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.CancelAwait(
+                    new Gs2.Gs2Exchange.Request.CancelAwaitRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithAwaitName(awaitName)
+                        .WithConfig(config?.Select(v => {
+                            return v?.ToModel();
+                        }).ToArray()),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzCancelAwaitResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Exchange.Result.EzCancelAwaitResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
         public IEnumerator DeleteAwait(
 		        UnityAction<AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzDeleteAwaitResult>> callback,
 		        IGameSession session,

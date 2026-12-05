@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2SkillTree.Domain.Model
         private readonly Gs2.Gs2SkillTree.Domain.Model.StatusAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string PropertyId => _domain?.PropertyId;
@@ -131,72 +132,6 @@ namespace Gs2.Unity.Gs2SkillTree.Domain.Model
                 this._gameSession,
                 () => this._domain.ReleaseAsync(
                     new ReleaseRequest()
-                        .WithNodeModelNames(nodeModelNames)
-                        .WithDuplicationAvoider(duplicationAvoider),
-                    speculativeExecute
-                )
-            );
-            return result == null ? null : new Gs2.Unity.Core.Domain.EzTransactionDomain(result);
-        }
-        #endif
-
-        #if UNITY_2017_1_OR_NEWER
-        [Obsolete("The name has been changed to RestrainFuture.")]
-        public IFuture<Gs2.Unity.Core.Domain.EzTransactionDomain> Restrain(
-            string[] nodeModelNames,
-            bool speculativeExecute = true,
-            string duplicationAvoider = null
-        )
-        {
-            return RestrainFuture(
-                nodeModelNames,
-                speculativeExecute,
-                duplicationAvoider
-            );
-        }
-
-        public IFuture<Gs2.Unity.Core.Domain.EzTransactionDomain> RestrainFuture(
-            string[] nodeModelNames,
-            bool speculativeExecute = true,
-            string duplicationAvoider = null
-        )
-        {
-            IEnumerator Impl(Gs2Future<Gs2.Unity.Core.Domain.EzTransactionDomain> self)
-            {
-                var future = this._connection.RunFuture(
-                    this._gameSession,
-                    () => this._domain.RestrainFuture(
-                        new RestrainRequest()
-                            .WithNodeModelNames(nodeModelNames)
-                            .WithDuplicationAvoider(duplicationAvoider),
-                        speculativeExecute
-                    )
-                );
-                yield return future;
-                if (future.Error != null) {
-                    self.OnError(future.Error);
-                    yield break;
-                }
-                self.OnComplete(future.Result == null ? null : new Gs2.Unity.Core.Domain.EzTransactionDomain(future.Result));
-            }
-            return new Gs2InlineFuture<Gs2.Unity.Core.Domain.EzTransactionDomain>(Impl);
-        }
-        #endif
-
-        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
-            #if UNITY_2017_1_OR_NEWER
-        public async UniTask<Gs2.Unity.Core.Domain.EzTransactionDomain> RestrainAsync(
-            #else
-        public async Task<Gs2.Unity.Core.Domain.EzTransactionDomain> RestrainAsync(
-            #endif
-            string[] nodeModelNames,
-            bool speculativeExecute = true,
-            string duplicationAvoider = null
-        ) {
-            var result = await this._connection.RunAsync(
-                this._gameSession,
-                () => this._domain.RestrainAsync(
-                    new RestrainRequest()
                         .WithNodeModelNames(nodeModelNames)
                         .WithDuplicationAvoider(duplicationAvoider),
                     speculativeExecute

@@ -64,6 +64,10 @@ namespace Gs2.Unity.Gs2Exchange.Model
 		[SerializeField]
 #endif
 		public List<Gs2.Unity.Core.Model.EzAcquireAction> AcquireActions;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public string CancelMode;
 
         public Gs2.Gs2Exchange.Model.RateModel ToModel()
         {
@@ -81,6 +85,7 @@ namespace Gs2.Unity.Gs2Exchange.Model
                 AcquireActions = AcquireActions?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
+                CancelMode = CancelMode,
             };
         }
 
@@ -100,6 +105,7 @@ namespace Gs2.Unity.Gs2Exchange.Model
                 AcquireActions = model.AcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.AcquireActions.Select(v => {
                     return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
                 }).ToList(),
+                CancelMode = model.CancelMode == null ? null : model.CancelMode,
             };
         }
     }

@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
         private readonly Gs2.Gs2Inventory.Domain.Model.SimpleInventoryAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string? NextPageToken => _domain.NextPageToken;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
@@ -78,16 +79,19 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ConsumeSimpleItemsFuture.")]
         public IFuture<Gs2.Unity.Gs2Inventory.Domain.Model.EzSimpleItemGameSessionDomain[]> ConsumeSimpleItems(
-            Gs2.Unity.Gs2Inventory.Model.EzConsumeCount[] consumeCounts
+            Gs2.Unity.Gs2Inventory.Model.EzConsumeCount[] consumeCounts,
+            string duplicationAvoider = null
         )
         {
             return ConsumeSimpleItemsFuture(
-                consumeCounts
+                consumeCounts,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Inventory.Domain.Model.EzSimpleItemGameSessionDomain[]> ConsumeSimpleItemsFuture(
-            Gs2.Unity.Gs2Inventory.Model.EzConsumeCount[] consumeCounts
+            Gs2.Unity.Gs2Inventory.Model.EzConsumeCount[] consumeCounts,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Inventory.Domain.Model.EzSimpleItemGameSessionDomain[]> self)
@@ -97,6 +101,7 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
                     () => this._domain.ConsumeSimpleItemsFuture(
                         new ConsumeSimpleItemsRequest()
                             .WithConsumeCounts(consumeCounts?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,13 +125,15 @@ namespace Gs2.Unity.Gs2Inventory.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Inventory.Domain.Model.EzSimpleItemGameSessionDomain[]> ConsumeSimpleItemsAsync(
             #endif
-            Gs2.Unity.Gs2Inventory.Model.EzConsumeCount[] consumeCounts
+            Gs2.Unity.Gs2Inventory.Model.EzConsumeCount[] consumeCounts,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ConsumeSimpleItemsAsync(
                     new ConsumeSimpleItemsRequest()
                         .WithConsumeCounts(consumeCounts?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return result.Select(v => new Gs2.Unity.Gs2Inventory.Domain.Model.EzSimpleItemGameSessionDomain(

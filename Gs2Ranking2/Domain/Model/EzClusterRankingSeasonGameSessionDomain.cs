@@ -137,18 +137,21 @@ namespace Gs2.Unity.Gs2Ranking2.Domain.Model
         [Obsolete("The name has been changed to PutClusterRankingFuture.")]
         public IFuture<Gs2.Unity.Gs2Ranking2.Domain.Model.EzClusterRankingScoreGameSessionDomain> PutClusterRanking(
             long score,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             return PutClusterRankingFuture(
                 score,
-                metadata
+                metadata,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Ranking2.Domain.Model.EzClusterRankingScoreGameSessionDomain> PutClusterRankingFuture(
             long score,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Ranking2.Domain.Model.EzClusterRankingScoreGameSessionDomain> self)
@@ -159,6 +162,7 @@ namespace Gs2.Unity.Gs2Ranking2.Domain.Model
                         new PutClusterRankingScoreRequest()
                             .WithScore(score)
                             .WithMetadata(metadata)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -183,7 +187,8 @@ namespace Gs2.Unity.Gs2Ranking2.Domain.Model
         public async Task<Gs2.Unity.Gs2Ranking2.Domain.Model.EzClusterRankingScoreGameSessionDomain> PutClusterRankingAsync(
             #endif
             long score,
-            string? metadata = null
+            string? metadata = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -191,6 +196,7 @@ namespace Gs2.Unity.Gs2Ranking2.Domain.Model
                     new PutClusterRankingScoreRequest()
                         .WithScore(score)
                         .WithMetadata(metadata)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Ranking2.Domain.Model.EzClusterRankingScoreGameSessionDomain(

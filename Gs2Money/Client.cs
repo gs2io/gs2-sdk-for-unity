@@ -91,7 +91,7 @@ namespace Gs2.Unity.Gs2Money
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.Withdraw(
+                cb => _restClient.Withdraw(
                     new Gs2.Gs2Money.Request.WithdrawRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)

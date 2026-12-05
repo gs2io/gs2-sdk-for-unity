@@ -81,20 +81,23 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
         public IFuture<Gs2.Unity.Gs2Gateway.Domain.Model.EzWebSocketSessionGameSessionDomain> SetUserId(
             bool? allowConcurrentAccess = null,
             string? sessionId = null,
-            bool? force = null
+            bool? force = null,
+            string duplicationAvoider = null
         )
         {
             return SetUserIdFuture(
                 allowConcurrentAccess,
                 sessionId,
-                force
+                force,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Gateway.Domain.Model.EzWebSocketSessionGameSessionDomain> SetUserIdFuture(
             bool? allowConcurrentAccess = null,
             string? sessionId = null,
-            bool? force = null
+            bool? force = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Gateway.Domain.Model.EzWebSocketSessionGameSessionDomain> self)
@@ -106,6 +109,7 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
                             .WithAllowConcurrentAccess(allowConcurrentAccess)
                             .WithSessionId(sessionId)
                             .WithForce(force)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -131,7 +135,8 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
             #endif
             bool? allowConcurrentAccess = null,
             string? sessionId = null,
-            bool? force = null
+            bool? force = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -140,6 +145,7 @@ namespace Gs2.Unity.Gs2Gateway.Domain.Model
                         .WithAllowConcurrentAccess(allowConcurrentAccess)
                         .WithSessionId(sessionId)
                         .WithForce(force)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Gateway.Domain.Model.EzWebSocketSessionGameSessionDomain(

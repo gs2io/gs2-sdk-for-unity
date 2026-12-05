@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
         private readonly Gs2.Gs2Dictionary.Domain.Model.UserAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string? NextPageToken => _domain.NextPageToken;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
@@ -77,16 +78,19 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to AddLikesFuture.")]
         public IFuture<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> AddLikes(
-            string[] entryModelNames = null
+            string[] entryModelNames = null,
+            string duplicationAvoider = null
         )
         {
             return AddLikesFuture(
-                entryModelNames
+                entryModelNames,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> AddLikesFuture(
-            string[] entryModelNames = null
+            string[] entryModelNames = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> self)
@@ -96,6 +100,7 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
                     () => this._domain.AddLikesFuture(
                         new AddLikesRequest()
                             .WithEntryModelNames(entryModelNames)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -119,13 +124,15 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> AddLikesAsync(
             #endif
-            string[] entryModelNames = null
+            string[] entryModelNames = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.AddLikesAsync(
                     new AddLikesRequest()
                         .WithEntryModelNames(entryModelNames)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return result.Select(v => new Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain(
@@ -139,16 +146,19 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteLikesFuture.")]
         public IFuture<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> DeleteLikes(
-            string[] entryModelNames = null
+            string[] entryModelNames = null,
+            string duplicationAvoider = null
         )
         {
             return DeleteLikesFuture(
-                entryModelNames
+                entryModelNames,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> DeleteLikesFuture(
-            string[] entryModelNames = null
+            string[] entryModelNames = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> self)
@@ -158,6 +168,7 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
                     () => this._domain.DeleteLikesFuture(
                         new DeleteLikesRequest()
                             .WithEntryModelNames(entryModelNames)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -181,13 +192,15 @@ namespace Gs2.Unity.Gs2Dictionary.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain[]> DeleteLikesAsync(
             #endif
-            string[] entryModelNames = null
+            string[] entryModelNames = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteLikesAsync(
                     new DeleteLikesRequest()
                         .WithEntryModelNames(entryModelNames)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return result.Select(v => new Gs2.Unity.Gs2Dictionary.Domain.Model.EzLikeGameSessionDomain(

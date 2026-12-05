@@ -29,6 +29,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Quest.Editor
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("Metadata", item.Metadata);
             EditorGUILayout.TextField("ChallengePeriodEventId", item.ChallengePeriodEventId);
+            EditorGUILayout.TextField("FailedAcquireActionsMode", item.FailedAcquireActionsMode);
             EditorGUI.EndDisabledGroup();
         }
     }

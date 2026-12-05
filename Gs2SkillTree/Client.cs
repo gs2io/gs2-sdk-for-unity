@@ -176,34 +176,5 @@ namespace Gs2.Unity.Gs2SkillTree
                 )
             );
 		}
-
-        public IEnumerator Restrain(
-		        UnityAction<AsyncResult<Gs2.Unity.Gs2SkillTree.Result.EzRestrainResult>> callback,
-		        IGameSession session,
-                string namespaceName,
-                List<string> nodeModelNames,
-                string propertyId
-        )
-		{
-            yield return _connection.Run(
-                callback,
-		        session,
-                cb => _restClient.Restrain(
-                    new Gs2.Gs2SkillTree.Request.RestrainRequest()
-                        .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token)
-                        .WithNodeModelNames(nodeModelNames?.Select(v => {
-                            return v;
-                        }).ToArray())
-                        .WithPropertyId(propertyId),
-                    r => cb.Invoke(
-                        new AsyncResult<Gs2.Unity.Gs2SkillTree.Result.EzRestrainResult>(
-                            r.Result == null ? null : Gs2.Unity.Gs2SkillTree.Result.EzRestrainResult.FromModel(r.Result),
-                            r.Error
-                        )
-                    )
-                )
-            );
-		}
     }
 }

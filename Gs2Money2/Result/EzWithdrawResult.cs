@@ -42,6 +42,10 @@ namespace Gs2.Unity.Gs2Money2.Result
 		[SerializeField]
 #endif
 		public List<Gs2.Unity.Gs2Money2.Model.EzDepositTransaction> WithdrawTransactions;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzWithdrawResult FromModel(Gs2.Gs2Money2.Result.WithdrawResult model)
         {
@@ -49,6 +53,9 @@ namespace Gs2.Unity.Gs2Money2.Result
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Money2.Model.EzWallet.FromModel(model.Item),
                 WithdrawTransactions = model.WithdrawTransactions == null ? new List<Gs2.Unity.Gs2Money2.Model.EzDepositTransaction>() : model.WithdrawTransactions.Select(v => {
                     return Gs2.Unity.Gs2Money2.Model.EzDepositTransaction.FromModel(v);
+                }).ToList(),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
                 }).ToList(),
             };
         }

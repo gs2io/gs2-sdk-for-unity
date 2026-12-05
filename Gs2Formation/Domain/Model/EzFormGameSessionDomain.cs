@@ -143,18 +143,21 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         [Obsolete("The name has been changed to SetFormFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> SetForm(
             Gs2.Unity.Gs2Formation.Model.EzSlotWithSignature[] slots,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             return SetFormFuture(
                 slots,
-                keyId
+                keyId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> SetFormFuture(
             Gs2.Unity.Gs2Formation.Model.EzSlotWithSignature[] slots,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> self)
@@ -165,6 +168,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                         new SetFormWithSignatureRequest()
                             .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
                             .WithKeyId(keyId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -189,7 +193,8 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> SetFormAsync(
             #endif
             Gs2.Unity.Gs2Formation.Model.EzSlotWithSignature[] slots,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -197,6 +202,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                     new SetFormWithSignatureRequest()
                         .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
                         .WithKeyId(keyId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain(
@@ -210,16 +216,19 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to SetFormWithVerifyFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> SetFormWithVerify(
-            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots,
+            string duplicationAvoider = null
         )
         {
             return SetFormWithVerifyFuture(
-                slots
+                slots,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> SetFormWithVerifyFuture(
-            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> self)
@@ -229,6 +238,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                     () => this._domain.SetWithVerifyFuture(
                         new SetFormWithVerifyRequest()
                             .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -252,13 +262,15 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> SetFormWithVerifyAsync(
             #endif
-            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.SetWithVerifyAsync(
                     new SetFormWithVerifyRequest()
                         .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain(
@@ -272,13 +284,16 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteFormFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> DeleteForm(
+            string duplicationAvoider = null
         )
         {
             return DeleteFormFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> DeleteFormFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> self)
@@ -287,6 +302,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteFormRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -310,11 +326,13 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain> DeleteFormAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteFormRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Formation.Domain.Model.EzFormGameSessionDomain(

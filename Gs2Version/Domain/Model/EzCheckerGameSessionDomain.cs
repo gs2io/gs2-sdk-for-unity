@@ -81,16 +81,19 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to CheckVersionFuture.")]
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzCheckerGameSessionDomain> CheckVersion(
-            Gs2.Unity.Gs2Version.Model.EzTargetVersion[] targetVersions = null
+            Gs2.Unity.Gs2Version.Model.EzTargetVersion[] targetVersions = null,
+            string duplicationAvoider = null
         )
         {
             return CheckVersionFuture(
-                targetVersions
+                targetVersions,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Version.Domain.Model.EzCheckerGameSessionDomain> CheckVersionFuture(
-            Gs2.Unity.Gs2Version.Model.EzTargetVersion[] targetVersions = null
+            Gs2.Unity.Gs2Version.Model.EzTargetVersion[] targetVersions = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Version.Domain.Model.EzCheckerGameSessionDomain> self)
@@ -100,6 +103,7 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
                     () => this._domain.CheckVersionFuture(
                         new CheckVersionRequest()
                             .WithTargetVersions(targetVersions?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -123,13 +127,15 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Version.Domain.Model.EzCheckerGameSessionDomain> CheckVersionAsync(
             #endif
-            Gs2.Unity.Gs2Version.Model.EzTargetVersion[] targetVersions = null
+            Gs2.Unity.Gs2Version.Model.EzTargetVersion[] targetVersions = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.CheckVersionAsync(
                     new CheckVersionRequest()
                         .WithTargetVersions(targetVersions?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Version.Domain.Model.EzCheckerGameSessionDomain(

@@ -78,16 +78,19 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to FollowFuture.")]
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzFollowUserGameSessionDomain> Follow(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             return FollowFuture(
-                targetUserId
+                targetUserId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzFollowUserGameSessionDomain> FollowFuture(
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzFollowUserGameSessionDomain> self)
@@ -97,6 +100,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     () => this._domain.FollowFuture(
                         new FollowRequest()
                             .WithTargetUserId(targetUserId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,13 +124,15 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzFollowUserGameSessionDomain> FollowAsync(
             #endif
-            string targetUserId
+            string targetUserId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.FollowAsync(
                     new FollowRequest()
                         .WithTargetUserId(targetUserId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Friend.Domain.Model.EzFollowUserGameSessionDomain(

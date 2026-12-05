@@ -61,6 +61,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public Gs2.Unity.Gs2Mission.Model.EzComplete[] ChangedCompletes => _domain.ChangedCompletes.Select(Gs2.Unity.Gs2Mission.Model.EzComplete.FromModel).ToArray();
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string CounterName => _domain?.CounterName;
@@ -78,16 +79,19 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DecreaseCounterFuture.")]
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> DecreaseCounter(
-            long value
+            long value,
+            string duplicationAvoider = null
         )
         {
             return DecreaseCounterFuture(
-                value
+                value,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> DecreaseCounterFuture(
-            long value
+            long value,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> self)
@@ -97,6 +101,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
                     () => this._domain.DecreaseFuture(
                         new DecreaseCounterRequest()
                             .WithValue(value)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,13 +125,15 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> DecreaseCounterAsync(
             #endif
-            long value
+            long value,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DecreaseAsync(
                     new DecreaseCounterRequest()
                         .WithValue(value)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain(
@@ -140,16 +147,19 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ResetCounterFuture.")]
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> ResetCounter(
-            Gs2.Unity.Gs2Mission.Model.EzScopedValue[] scopes
+            Gs2.Unity.Gs2Mission.Model.EzScopedValue[] scopes,
+            string duplicationAvoider = null
         )
         {
             return ResetCounterFuture(
-                scopes
+                scopes,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> ResetCounterFuture(
-            Gs2.Unity.Gs2Mission.Model.EzScopedValue[] scopes
+            Gs2.Unity.Gs2Mission.Model.EzScopedValue[] scopes,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> self)
@@ -159,6 +169,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
                     () => this._domain.ResetFuture(
                         new ResetCounterRequest()
                             .WithScopes(scopes?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -182,13 +193,15 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> ResetCounterAsync(
             #endif
-            Gs2.Unity.Gs2Mission.Model.EzScopedValue[] scopes
+            Gs2.Unity.Gs2Mission.Model.EzScopedValue[] scopes,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ResetAsync(
                     new ResetCounterRequest()
                         .WithScopes(scopes?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain(
@@ -202,13 +215,16 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteCounterFuture.")]
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> DeleteCounter(
+            string duplicationAvoider = null
         )
         {
             return DeleteCounterFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> DeleteCounterFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> self)
@@ -217,6 +233,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteCounterRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -240,11 +257,13 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain> DeleteCounterAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteCounterRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Mission.Domain.Model.EzCounterGameSessionDomain(

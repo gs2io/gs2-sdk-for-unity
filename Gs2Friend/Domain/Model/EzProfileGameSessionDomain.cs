@@ -78,20 +78,23 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzProfileGameSessionDomain> UpdateProfile(
             string? publicProfile = null,
             string? followerProfile = null,
-            string? friendProfile = null
+            string? friendProfile = null,
+            string duplicationAvoider = null
         )
         {
             return UpdateProfileFuture(
                 publicProfile,
                 followerProfile,
-                friendProfile
+                friendProfile,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzProfileGameSessionDomain> UpdateProfileFuture(
             string? publicProfile = null,
             string? followerProfile = null,
-            string? friendProfile = null
+            string? friendProfile = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzProfileGameSessionDomain> self)
@@ -103,6 +106,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                             .WithPublicProfile(publicProfile)
                             .WithFollowerProfile(followerProfile)
                             .WithFriendProfile(friendProfile)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -128,7 +132,8 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             #endif
             string? publicProfile = null,
             string? followerProfile = null,
-            string? friendProfile = null
+            string? friendProfile = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -137,6 +142,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                         .WithPublicProfile(publicProfile)
                         .WithFollowerProfile(followerProfile)
                         .WithFriendProfile(friendProfile)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Friend.Domain.Model.EzProfileGameSessionDomain(

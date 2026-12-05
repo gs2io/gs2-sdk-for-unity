@@ -78,18 +78,21 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
         [Obsolete("The name has been changed to EmitFuture.")]
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> Emit(
             string eventName,
-            string? args = null
+            string? args = null,
+            string duplicationAvoider = null
         )
         {
             return EmitFuture(
                 eventName,
-                args
+                args,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> EmitFuture(
             string eventName,
-            string? args = null
+            string? args = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> self)
@@ -100,6 +103,7 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
                         new EmitRequest()
                             .WithEventName(eventName)
                             .WithArgs(args)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -124,7 +128,8 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
         public async Task<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> EmitAsync(
             #endif
             string eventName,
-            string? args = null
+            string? args = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -132,6 +137,7 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
                     new EmitRequest()
                         .WithEventName(eventName)
                         .WithArgs(args)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain(
@@ -145,16 +151,19 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ReportFuture.")]
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> Report(
-            Gs2.Unity.Gs2StateMachine.Model.EzEvent[] events = null
+            Gs2.Unity.Gs2StateMachine.Model.EzEvent[] events = null,
+            string duplicationAvoider = null
         )
         {
             return ReportFuture(
-                events
+                events,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> ReportFuture(
-            Gs2.Unity.Gs2StateMachine.Model.EzEvent[] events = null
+            Gs2.Unity.Gs2StateMachine.Model.EzEvent[] events = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> self)
@@ -164,6 +173,7 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
                     () => this._domain.ReportFuture(
                         new ReportRequest()
                             .WithEvents(events?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -187,13 +197,15 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> ReportAsync(
             #endif
-            Gs2.Unity.Gs2StateMachine.Model.EzEvent[] events = null
+            Gs2.Unity.Gs2StateMachine.Model.EzEvent[] events = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ReportAsync(
                     new ReportRequest()
                         .WithEvents(events?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain(
@@ -207,13 +219,16 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ExitFuture.")]
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> Exit(
+            string duplicationAvoider = null
         )
         {
             return ExitFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> ExitFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> self)
@@ -222,6 +237,7 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
                     this._gameSession,
                     () => this._domain.ExitStateMachineFuture(
                         new ExitStateMachineRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -245,11 +261,13 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> ExitAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ExitStateMachineAsync(
                     new ExitStateMachineRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain(

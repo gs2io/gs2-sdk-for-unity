@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2SkillTree.Domain.Model
     public partial class EzStatusDomain {
         private readonly Gs2.Gs2SkillTree.Domain.Model.StatusDomain _domain;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string PropertyId => _domain?.PropertyId;

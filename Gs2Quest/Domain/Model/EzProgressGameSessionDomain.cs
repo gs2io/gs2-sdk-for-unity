@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Quest.Domain.Model
         private readonly Gs2.Gs2Quest.Domain.Model.ProgressAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
 
@@ -154,13 +155,16 @@ namespace Gs2.Unity.Gs2Quest.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteProgressFuture.")]
         public IFuture<Gs2.Unity.Gs2Quest.Domain.Model.EzProgressGameSessionDomain> DeleteProgress(
+            string duplicationAvoider = null
         )
         {
             return DeleteProgressFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Quest.Domain.Model.EzProgressGameSessionDomain> DeleteProgressFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Quest.Domain.Model.EzProgressGameSessionDomain> self)
@@ -169,6 +173,7 @@ namespace Gs2.Unity.Gs2Quest.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteProgressRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -192,11 +197,13 @@ namespace Gs2.Unity.Gs2Quest.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Quest.Domain.Model.EzProgressGameSessionDomain> DeleteProgressAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteProgressRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Quest.Domain.Model.EzProgressGameSessionDomain(

@@ -80,14 +80,16 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             string? name = null,
             string? metadata = null,
             string? password = null,
-            string[] whiteListUserIds = null
+            string[] whiteListUserIds = null,
+            string duplicationAvoider = null
         )
         {
             return CreateRoomFuture(
                 name,
                 metadata,
                 password,
-                whiteListUserIds
+                whiteListUserIds,
+                duplicationAvoider
             );
         }
 
@@ -95,7 +97,8 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             string? name = null,
             string? metadata = null,
             string? password = null,
-            string[] whiteListUserIds = null
+            string[] whiteListUserIds = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain> self)
@@ -108,6 +111,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                             .WithMetadata(metadata)
                             .WithPassword(password)
                             .WithWhiteListUserIds(whiteListUserIds)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -134,7 +138,8 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             string? name = null,
             string? metadata = null,
             string? password = null,
-            string[] whiteListUserIds = null
+            string[] whiteListUserIds = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -144,6 +149,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                         .WithMetadata(metadata)
                         .WithPassword(password)
                         .WithWhiteListUserIds(whiteListUserIds)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain(

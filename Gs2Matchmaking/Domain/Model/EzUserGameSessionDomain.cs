@@ -85,7 +85,8 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             Gs2.Unity.Gs2Matchmaking.Model.EzCapacityOfRole[] capacityOfRoles = null,
             string[] allowUserIds = null,
             long? expiresAt = null,
-            Gs2.Unity.Gs2Matchmaking.Model.EzTimeSpan expiresAtTimeSpan = null
+            Gs2.Unity.Gs2Matchmaking.Model.EzTimeSpan expiresAtTimeSpan = null,
+            string duplicationAvoider = null
         )
         {
             return CreateGatheringFuture(
@@ -94,7 +95,8 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                 capacityOfRoles,
                 allowUserIds,
                 expiresAt,
-                expiresAtTimeSpan
+                expiresAtTimeSpan,
+                duplicationAvoider
             );
         }
 
@@ -104,7 +106,8 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             Gs2.Unity.Gs2Matchmaking.Model.EzCapacityOfRole[] capacityOfRoles = null,
             string[] allowUserIds = null,
             long? expiresAt = null,
-            Gs2.Unity.Gs2Matchmaking.Model.EzTimeSpan expiresAtTimeSpan = null
+            Gs2.Unity.Gs2Matchmaking.Model.EzTimeSpan expiresAtTimeSpan = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> self)
@@ -119,6 +122,7 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                             .WithAllowUserIds(allowUserIds)
                             .WithExpiresAt(expiresAt)
                             .WithExpiresAtTimeSpan(expiresAtTimeSpan?.ToModel())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -147,7 +151,8 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             Gs2.Unity.Gs2Matchmaking.Model.EzCapacityOfRole[] capacityOfRoles = null,
             string[] allowUserIds = null,
             long? expiresAt = null,
-            Gs2.Unity.Gs2Matchmaking.Model.EzTimeSpan expiresAtTimeSpan = null
+            Gs2.Unity.Gs2Matchmaking.Model.EzTimeSpan expiresAtTimeSpan = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -159,6 +164,7 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                         .WithAllowUserIds(allowUserIds)
                         .WithExpiresAt(expiresAt)
                         .WithExpiresAtTimeSpan(expiresAtTimeSpan?.ToModel())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain(

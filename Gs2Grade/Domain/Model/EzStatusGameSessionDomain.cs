@@ -61,6 +61,7 @@ namespace Gs2.Unity.Gs2Grade.Domain.Model
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public string ExperienceNamespaceName => _domain.ExperienceNamespaceName;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string GradeName => _domain?.GradeName;
@@ -79,13 +80,16 @@ namespace Gs2.Unity.Gs2Grade.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ApplyRankCapFuture.")]
         public IFuture<Gs2.Unity.Gs2Grade.Domain.Model.EzStatusGameSessionDomain> ApplyRankCap(
+            string duplicationAvoider = null
         )
         {
             return ApplyRankCapFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Grade.Domain.Model.EzStatusGameSessionDomain> ApplyRankCapFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Grade.Domain.Model.EzStatusGameSessionDomain> self)
@@ -94,6 +98,7 @@ namespace Gs2.Unity.Gs2Grade.Domain.Model
                     this._gameSession,
                     () => this._domain.ApplyRankCapFuture(
                         new ApplyRankCapRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -117,11 +122,13 @@ namespace Gs2.Unity.Gs2Grade.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Grade.Domain.Model.EzStatusGameSessionDomain> ApplyRankCapAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ApplyRankCapAsync(
                     new ApplyRankCapRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Grade.Domain.Model.EzStatusGameSessionDomain(

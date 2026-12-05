@@ -82,12 +82,14 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
  diff --- end */
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> SendRequest( /* diff +++ */
             string targetUserId,
-            bool? withProfile = null
+            bool? withProfile = null,
+            string duplicationAvoider = null
         )
         {
             return SendRequestFuture(
                 targetUserId,
-                withProfile
+                withProfile,
+                duplicationAvoider
             );
         }
 
@@ -96,7 +98,8 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
  diff --- end */
         public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> SendRequestFuture( /* diff +++ */
             string targetUserId,
-            bool? withProfile = null
+            bool? withProfile = null,
+            string duplicationAvoider = null
         )
         {
 /* diff --- start
@@ -110,6 +113,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                         new SendRequestRequest()
                             .WithTargetUserId(targetUserId)
                             .WithWithProfile(withProfile)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -146,7 +150,8 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzSendFriendRequestGameSessionDomain> SendRequestAsync( /* diff +++ */
             #endif
             string targetUserId,
-            bool? withProfile = null
+            bool? withProfile = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -154,6 +159,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     new SendRequestRequest()
                         .WithTargetUserId(targetUserId)
                         .WithWithProfile(withProfile)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
 /* diff --- start
@@ -397,9 +403,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             bool? withProfile = null
         ) {
             this._domain.InvalidateSendRequests(
-/* diff --- start
                 withProfile
- diff --- end */
             );
         }
 
@@ -516,9 +520,7 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             bool? withProfile = null
         ) {
             this._domain.InvalidateReceiveRequests(
-/* diff --- start
                 withProfile
- diff --- end */
             );
         }
 /* diff +++ start */

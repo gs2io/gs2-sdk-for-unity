@@ -42,12 +42,19 @@ namespace Gs2.Unity.Gs2Money.Result
 		[SerializeField]
 #endif
 		public float Price;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzWithdrawResult FromModel(Gs2.Gs2Money.Result.WithdrawResult model)
         {
             return new EzWithdrawResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Money.Model.EzWallet.FromModel(model.Item),
                 Price = model.Price ?? 0,
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

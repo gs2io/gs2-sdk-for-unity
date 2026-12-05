@@ -52,6 +52,10 @@ namespace Gs2.Unity.Gs2SkillTree.Model
 		[SerializeField]
 #endif
 		public List<string> ReleasedNodeNames;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public Gs2.Gs2SkillTree.Model.Status ToModel()
         {
@@ -61,6 +65,9 @@ namespace Gs2.Unity.Gs2SkillTree.Model
                 PropertyId = PropertyId,
                 ReleasedNodeNames = ReleasedNodeNames?.Select(v => {
                     return v;
+                }).ToArray(),
+                RevertAcquireActions = RevertAcquireActions?.Select(v => {
+                    return v.ToModel();
                 }).ToArray(),
             };
         }
@@ -73,6 +80,9 @@ namespace Gs2.Unity.Gs2SkillTree.Model
                 PropertyId = model.PropertyId == null ? null : model.PropertyId,
                 ReleasedNodeNames = model.ReleasedNodeNames == null ? new List<string>() : model.ReleasedNodeNames.Select(v => {
                     return v;
+                }).ToList(),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
                 }).ToList(),
             };
         }

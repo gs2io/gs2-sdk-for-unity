@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         private readonly Gs2.Gs2Stamina.Domain.Model.StaminaAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public int? OverflowValue => _domain.OverflowValue;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
@@ -78,16 +79,19 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ConsumeFuture.")]
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> Consume(
-            int consumeValue
+            int consumeValue,
+            string duplicationAvoider = null
         )
         {
             return ConsumeFuture(
-                consumeValue
+                consumeValue,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> ConsumeFuture(
-            int consumeValue
+            int consumeValue,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> self)
@@ -97,6 +101,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                     () => this._domain.ConsumeFuture(
                         new ConsumeStaminaRequest()
                             .WithConsumeValue(consumeValue)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,13 +125,15 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> ConsumeAsync(
             #endif
-            int consumeValue
+            int consumeValue,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ConsumeAsync(
                     new ConsumeStaminaRequest()
                         .WithConsumeValue(consumeValue)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain(
@@ -140,13 +147,16 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ApplyFuture.")]
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> Apply(
+            string duplicationAvoider = null
         )
         {
             return ApplyFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> ApplyFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> self)
@@ -155,6 +165,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                     this._gameSession,
                     () => this._domain.ApplyFuture(
                         new ApplyStaminaRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -178,11 +189,13 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> ApplyAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ApplyAsync(
                     new ApplyStaminaRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain(
@@ -198,20 +211,23 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> SetMaxValue(
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             return SetMaxValueFuture(
                 signedStatusBody,
                 signedStatusSignature,
-                keyId
+                keyId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> SetMaxValueFuture(
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> self)
@@ -223,6 +239,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                             .WithKeyId(keyId)
                             .WithSignedStatusBody(signedStatusBody)
                             .WithSignedStatusSignature(signedStatusSignature)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -248,7 +265,8 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
             #endif
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -257,6 +275,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                         .WithKeyId(keyId)
                         .WithSignedStatusBody(signedStatusBody)
                         .WithSignedStatusSignature(signedStatusSignature)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain(
@@ -272,20 +291,23 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> SetRecoverInterval(
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             return SetRecoverIntervalFuture(
                 signedStatusBody,
                 signedStatusSignature,
-                keyId
+                keyId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> SetRecoverIntervalFuture(
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> self)
@@ -297,6 +319,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                             .WithKeyId(keyId)
                             .WithSignedStatusBody(signedStatusBody)
                             .WithSignedStatusSignature(signedStatusSignature)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -322,7 +345,8 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
             #endif
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -331,6 +355,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                         .WithKeyId(keyId)
                         .WithSignedStatusBody(signedStatusBody)
                         .WithSignedStatusSignature(signedStatusSignature)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain(
@@ -346,20 +371,23 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> SetRecoverValue(
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             return SetRecoverValueFuture(
                 signedStatusBody,
                 signedStatusSignature,
-                keyId
+                keyId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> SetRecoverValueFuture(
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain> self)
@@ -371,6 +399,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                             .WithKeyId(keyId)
                             .WithSignedStatusBody(signedStatusBody)
                             .WithSignedStatusSignature(signedStatusSignature)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -396,7 +425,8 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
             #endif
             string signedStatusBody,
             string signedStatusSignature,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -405,6 +435,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
                         .WithKeyId(keyId)
                         .WithSignedStatusBody(signedStatusBody)
                         .WithSignedStatusSignature(signedStatusSignature)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Stamina.Domain.Model.EzStaminaGameSessionDomain(

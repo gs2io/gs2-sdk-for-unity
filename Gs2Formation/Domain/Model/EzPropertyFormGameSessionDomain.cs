@@ -143,18 +143,21 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         [Obsolete("The name has been changed to SetPropertyFormFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyForm(
             Gs2.Unity.Gs2Formation.Model.EzSlotWithSignature[] slots,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             return SetPropertyFormFuture(
                 slots,
-                keyId
+                keyId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormFuture(
             Gs2.Unity.Gs2Formation.Model.EzSlotWithSignature[] slots,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> self)
@@ -165,6 +168,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                         new SetPropertyFormWithSignatureRequest()
                             .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
                             .WithKeyId(keyId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -189,7 +193,8 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormAsync(
             #endif
             Gs2.Unity.Gs2Formation.Model.EzSlotWithSignature[] slots,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -197,6 +202,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                     new SetPropertyFormWithSignatureRequest()
                         .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
                         .WithKeyId(keyId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain(
@@ -210,16 +216,19 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to SetPropertyFormWithVerifyFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerify(
-            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots,
+            string duplicationAvoider = null
         )
         {
             return SetPropertyFormWithVerifyFuture(
-                slots
+                slots,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerifyFuture(
-            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> self)
@@ -229,6 +238,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                     () => this._domain.SetWithVerifyFuture(
                         new SetPropertyFormWithVerifyRequest()
                             .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -252,13 +262,15 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> SetPropertyFormWithVerifyAsync(
             #endif
-            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots
+            Gs2.Unity.Gs2Formation.Model.EzSlot[] slots,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.SetWithVerifyAsync(
                     new SetPropertyFormWithVerifyRequest()
                         .WithSlots(slots?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain(
@@ -272,13 +284,16 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeletePropertyFormFuture.")]
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> DeletePropertyForm(
+            string duplicationAvoider = null
         )
         {
             return DeletePropertyFormFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> DeletePropertyFormFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> self)
@@ -287,6 +302,7 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeletePropertyFormRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -310,11 +326,13 @@ namespace Gs2.Unity.Gs2Formation.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain> DeletePropertyFormAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeletePropertyFormRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Formation.Domain.Model.EzPropertyFormGameSessionDomain(

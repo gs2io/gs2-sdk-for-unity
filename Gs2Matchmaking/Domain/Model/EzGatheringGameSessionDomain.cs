@@ -77,16 +77,19 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UpdateGatheringFuture.")]
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> UpdateGathering(
-            Gs2.Unity.Gs2Matchmaking.Model.EzAttributeRange[] attributeRanges = null
+            Gs2.Unity.Gs2Matchmaking.Model.EzAttributeRange[] attributeRanges = null,
+            string duplicationAvoider = null
         )
         {
             return UpdateGatheringFuture(
-                attributeRanges
+                attributeRanges,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> UpdateGatheringFuture(
-            Gs2.Unity.Gs2Matchmaking.Model.EzAttributeRange[] attributeRanges = null
+            Gs2.Unity.Gs2Matchmaking.Model.EzAttributeRange[] attributeRanges = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> self)
@@ -96,6 +99,7 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                     () => this._domain.UpdateFuture(
                         new UpdateGatheringRequest()
                             .WithAttributeRanges(attributeRanges?.Select(v => v.ToModel()).ToArray())
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -119,13 +123,15 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> UpdateGatheringAsync(
             #endif
-            Gs2.Unity.Gs2Matchmaking.Model.EzAttributeRange[] attributeRanges = null
+            Gs2.Unity.Gs2Matchmaking.Model.EzAttributeRange[] attributeRanges = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UpdateAsync(
                     new UpdateGatheringRequest()
                         .WithAttributeRanges(attributeRanges?.Select(v => v.ToModel()).ToArray())
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain(
@@ -139,13 +145,16 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to PingFuture.")]
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> Ping(
+            string duplicationAvoider = null
         )
         {
             return PingFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> PingFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> self)
@@ -154,6 +163,7 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                     this._gameSession,
                     () => this._domain.PingFuture(
                         new PingRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -177,11 +187,13 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> PingAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.PingAsync(
                     new PingRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain(
@@ -195,13 +207,16 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to CancelMatchmakingFuture.")]
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> CancelMatchmaking(
+            string duplicationAvoider = null
         )
         {
             return CancelMatchmakingFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> CancelMatchmakingFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> self)
@@ -210,6 +225,7 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                     this._gameSession,
                     () => this._domain.CancelMatchmakingFuture(
                         new CancelMatchmakingRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -233,11 +249,13 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> CancelMatchmakingAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.CancelMatchmakingAsync(
                     new CancelMatchmakingRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain(
@@ -251,13 +269,16 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to EarlyCompleteMatchmakingFuture.")]
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> EarlyCompleteMatchmaking(
+            string duplicationAvoider = null
         )
         {
             return EarlyCompleteMatchmakingFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> EarlyCompleteMatchmakingFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> self)
@@ -266,6 +287,7 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
                     this._gameSession,
                     () => this._domain.EarlyCompleteFuture(
                         new EarlyCompleteRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -289,11 +311,13 @@ namespace Gs2.Unity.Gs2Matchmaking.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain> EarlyCompleteMatchmakingAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.EarlyCompleteAsync(
                     new EarlyCompleteRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Matchmaking.Domain.Model.EzGatheringGameSessionDomain(

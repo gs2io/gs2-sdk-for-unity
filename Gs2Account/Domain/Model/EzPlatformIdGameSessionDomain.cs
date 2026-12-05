@@ -79,16 +79,19 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to AddPlatformIdSettingFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> AddPlatformIdSetting(
-            string userIdentifier
+            string userIdentifier,
+            string duplicationAvoider = null
         )
         {
             return AddPlatformIdSettingFuture(
-                userIdentifier
+                userIdentifier,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> AddPlatformIdSettingFuture(
-            string userIdentifier
+            string userIdentifier,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> self)
@@ -98,6 +101,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     () => this._domain.CreateFuture(
                         new CreatePlatformIdRequest()
                             .WithUserIdentifier(userIdentifier)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -121,13 +125,15 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> AddPlatformIdSettingAsync(
             #endif
-            string userIdentifier
+            string userIdentifier,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.CreateAsync(
                     new CreatePlatformIdRequest()
                         .WithUserIdentifier(userIdentifier)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain(
@@ -199,13 +205,16 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeletePlatformIdSettingFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> DeletePlatformIdSetting(
+            string duplicationAvoider = null
         )
         {
             return DeletePlatformIdSettingFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> DeletePlatformIdSettingFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> self)
@@ -214,6 +223,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeletePlatformIdRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -237,11 +247,13 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain> DeletePlatformIdSettingAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeletePlatformIdRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzPlatformIdGameSessionDomain(

@@ -42,12 +42,19 @@ namespace Gs2.Unity.Gs2Stamina.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Stamina.Model.EzStaminaModel StaminaModel;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzConsumeResult FromModel(Gs2.Gs2Stamina.Result.ConsumeStaminaResult model)
         {
             return new EzConsumeResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Stamina.Model.EzStamina.FromModel(model.Item),
                 StaminaModel = model.StaminaModel == null ? null : Gs2.Unity.Gs2Stamina.Model.EzStaminaModel.FromModel(model.StaminaModel),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

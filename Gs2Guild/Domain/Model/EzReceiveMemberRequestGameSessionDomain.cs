@@ -79,6 +79,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
 
         #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain> AcceptFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain> self)
@@ -87,6 +88,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     this._gameSession,
                     () => this._domain.AcceptFuture(
                         new AcceptRequestRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -110,11 +112,13 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain> AcceptAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.AcceptAsync(
                     new AcceptRequestRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain(
@@ -127,6 +131,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
 
         #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain> RejectFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain> self)
@@ -135,6 +140,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
                     this._gameSession,
                     () => this._domain.RejectFuture(
                         new RejectRequestRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -158,11 +164,13 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain> RejectAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.RejectAsync(
                     new RejectRequestRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Guild.Domain.Model.EzReceiveMemberRequestGameSessionDomain(

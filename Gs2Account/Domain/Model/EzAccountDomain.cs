@@ -85,18 +85,21 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         [Obsolete("The name has been changed to AuthenticationFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> Authentication(
             string password,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             return AuthenticationFuture(
                 password,
-                keyId
+                keyId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> AuthenticationFuture(
             string password,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> self)
@@ -107,6 +110,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                         new AuthenticationRequest()
                             .WithKeyId(keyId)
                             .WithPassword(password)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -130,7 +134,8 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> AuthenticationAsync(
             #endif
             string password,
-            string keyId = null
+            string keyId = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 null,
@@ -138,6 +143,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     new AuthenticationRequest()
                         .WithKeyId(keyId)
                         .WithPassword(password)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain(
@@ -150,16 +156,19 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to CancelDeletionFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> CancelDeletion(
-            string password
+            string password,
+            string duplicationAvoider = null
         )
         {
             return CancelDeletionFuture(
-                password
+                password,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> CancelDeletionFuture(
-            string password
+            string password,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> self)
@@ -169,6 +178,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     () => this._domain.CancelDeletionFuture(
                         new CancelDeletionRequest()
                             .WithPassword(password)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -191,13 +201,15 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain> CancelDeletionAsync(
             #endif
-            string password
+            string password,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 null,
                 () => this._domain.CancelDeletionAsync(
                     new CancelDeletionRequest()
                         .WithPassword(password)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzAccountDomain(

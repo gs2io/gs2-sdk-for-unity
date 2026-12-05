@@ -38,11 +38,18 @@ namespace Gs2.Unity.Gs2Inventory.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Inventory.Model.EzBigItem Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzConsumeBigItemResult FromModel(Gs2.Gs2Inventory.Result.ConsumeBigItemResult model)
         {
             return new EzConsumeBigItemResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Inventory.Model.EzBigItem.FromModel(model.Item),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

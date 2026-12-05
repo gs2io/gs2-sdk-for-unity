@@ -80,13 +80,16 @@ namespace Gs2.Unity.Gs2SerialKey.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UseSerialCodeFuture.")]
         public IFuture<Gs2.Unity.Gs2SerialKey.Domain.Model.EzSerialKeyGameSessionDomain> UseSerialCode(
+            string duplicationAvoider = null
         )
         {
             return UseSerialCodeFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2SerialKey.Domain.Model.EzSerialKeyGameSessionDomain> UseSerialCodeFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2SerialKey.Domain.Model.EzSerialKeyGameSessionDomain> self)
@@ -95,6 +98,7 @@ namespace Gs2.Unity.Gs2SerialKey.Domain.Model
                     this._gameSession,
                     () => this._domain.UseFuture(
                         new UseRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -118,11 +122,13 @@ namespace Gs2.Unity.Gs2SerialKey.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2SerialKey.Domain.Model.EzSerialKeyGameSessionDomain> UseSerialCodeAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.UseAsync(
                     new UseRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2SerialKey.Domain.Model.EzSerialKeyGameSessionDomain(

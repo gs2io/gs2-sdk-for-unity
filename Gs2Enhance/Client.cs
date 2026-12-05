@@ -151,7 +151,7 @@ namespace Gs2.Unity.Gs2Enhance
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.DeleteProgress(
+                cb => _restClient.DeleteProgress(
                     new Gs2.Gs2Enhance.Request.DeleteProgressRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token),

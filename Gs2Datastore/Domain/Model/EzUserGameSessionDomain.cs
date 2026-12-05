@@ -84,7 +84,8 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             string? scope = null,
             string? contentType = null,
             string[] allowUserIds = null,
-            bool? updateIfExists = null
+            bool? updateIfExists = null,
+            string duplicationAvoider = null
         )
         {
             return PrepareUploadFuture(
@@ -92,7 +93,8 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                 scope,
                 contentType,
                 allowUserIds,
-                updateIfExists
+                updateIfExists,
+                duplicationAvoider
             );
         }
 
@@ -101,7 +103,8 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             string? scope = null,
             string? contentType = null,
             string[] allowUserIds = null,
-            bool? updateIfExists = null
+            bool? updateIfExists = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -115,6 +118,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                             .WithContentType(contentType)
                             .WithAllowUserIds(allowUserIds)
                             .WithUpdateIfExists(updateIfExists)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -142,7 +146,8 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             string? scope = null,
             string? contentType = null,
             string[] allowUserIds = null,
-            bool? updateIfExists = null
+            bool? updateIfExists = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -153,6 +158,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                         .WithContentType(contentType)
                         .WithAllowUserIds(allowUserIds)
                         .WithUpdateIfExists(updateIfExists)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(
@@ -166,16 +172,19 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to PrepareDownloadFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareDownload(
-            string dataObjectId
+            string dataObjectId,
+            string duplicationAvoider = null
         )
         {
             return PrepareDownloadFuture(
-                dataObjectId
+                dataObjectId,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareDownloadFuture(
-            string dataObjectId
+            string dataObjectId,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -185,6 +194,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     () => this._domain.PrepareDownloadFuture(
                         new PrepareDownloadRequest()
                             .WithDataObjectId(dataObjectId)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -208,13 +218,15 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareDownloadAsync(
             #endif
-            string dataObjectId
+            string dataObjectId,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.PrepareDownloadAsync(
                     new PrepareDownloadRequest()
                         .WithDataObjectId(dataObjectId)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(

@@ -61,6 +61,7 @@ namespace Gs2.Unity.Gs2Grade.Domain.Model
         private readonly Gs2.Gs2Grade.Domain.Model.StatusDomain _domain;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public string ExperienceNamespaceName => _domain.ExperienceNamespaceName;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string GradeName => _domain?.GradeName;

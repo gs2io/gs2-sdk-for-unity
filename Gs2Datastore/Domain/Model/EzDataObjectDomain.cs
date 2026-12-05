@@ -79,13 +79,16 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to PrepareDownloadByUserIdAndDataObjectNameFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectDomain> PrepareDownloadByUserIdAndDataObjectName(
+            string duplicationAvoider = null
         )
         {
             return PrepareDownloadByUserIdAndDataObjectNameFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectDomain> PrepareDownloadByUserIdAndDataObjectNameFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectDomain> self)
@@ -94,6 +97,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     null,
                     () => this._domain.PrepareDownloadByUserIdAndDataObjectNameFuture(
                         new PrepareDownloadByUserIdAndDataObjectNameRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -116,11 +120,13 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectDomain> PrepareDownloadByUserIdAndDataObjectNameAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 null,
                 () => this._domain.PrepareDownloadByUserIdAndDataObjectNameAsync(
                     new PrepareDownloadByUserIdAndDataObjectNameRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectDomain(

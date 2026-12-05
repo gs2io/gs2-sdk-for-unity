@@ -627,7 +627,7 @@ namespace Gs2.Unity.Gs2Inventory
             yield return _connection.Run(
                 callback,
 		        session,
-                cb => _client.ConsumeBigItem(
+                cb => _restClient.ConsumeBigItem(
                     new Gs2.Gs2Inventory.Request.ConsumeBigItemRequest()
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)

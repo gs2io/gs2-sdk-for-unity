@@ -77,13 +77,16 @@ namespace Gs2.Unity.Gs2Lottery.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ResetBoxFuture.")]
         public IFuture<Gs2.Unity.Gs2Lottery.Domain.Model.EzBoxItemsGameSessionDomain> ResetBox(
+            string duplicationAvoider = null
         )
         {
             return ResetBoxFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Lottery.Domain.Model.EzBoxItemsGameSessionDomain> ResetBoxFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Lottery.Domain.Model.EzBoxItemsGameSessionDomain> self)
@@ -92,6 +95,7 @@ namespace Gs2.Unity.Gs2Lottery.Domain.Model
                     this._gameSession,
                     () => this._domain.ResetBoxFuture(
                         new ResetBoxRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -115,11 +119,13 @@ namespace Gs2.Unity.Gs2Lottery.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Lottery.Domain.Model.EzBoxItemsGameSessionDomain> ResetBoxAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ResetBoxAsync(
                     new ResetBoxRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Lottery.Domain.Model.EzBoxItemsGameSessionDomain(

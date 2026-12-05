@@ -28,7 +28,6 @@ namespace Gs2.Editor.ResourceTree.Gs2SkillTree.Editor
             EditorGUILayout.TextField("NodeModelId", item.NodeModelId);
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("Metadata", item.Metadata);
-            EditorGUILayout.TextField("RestrainReturnRate", item.RestrainReturnRate?.ToString());
             EditorGUI.EndDisabledGroup();
         }
     }

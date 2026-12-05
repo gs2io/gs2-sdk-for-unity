@@ -82,18 +82,21 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         [Obsolete("The name has been changed to UpdateDataObjectFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> UpdateDataObject(
             string? scope = null,
-            string[] allowUserIds = null
+            string[] allowUserIds = null,
+            string duplicationAvoider = null
         )
         {
             return UpdateDataObjectFuture(
                 scope,
-                allowUserIds
+                allowUserIds,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> UpdateDataObjectFuture(
             string? scope = null,
-            string[] allowUserIds = null
+            string[] allowUserIds = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -104,6 +107,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                         new UpdateDataObjectRequest()
                             .WithScope(scope)
                             .WithAllowUserIds(allowUserIds)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -128,7 +132,8 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> UpdateDataObjectAsync(
             #endif
             string? scope = null,
-            string[] allowUserIds = null
+            string[] allowUserIds = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -136,6 +141,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     new UpdateDataObjectRequest()
                         .WithScope(scope)
                         .WithAllowUserIds(allowUserIds)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(
@@ -149,16 +155,19 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to PrepareReUploadFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareReUpload(
-            string? contentType = null
+            string? contentType = null,
+            string duplicationAvoider = null
         )
         {
             return PrepareReUploadFuture(
-                contentType
+                contentType,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareReUploadFuture(
-            string? contentType = null
+            string? contentType = null,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -168,6 +177,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     () => this._domain.PrepareReUploadFuture(
                         new PrepareReUploadRequest()
                             .WithContentType(contentType)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -191,13 +201,15 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareReUploadAsync(
             #endif
-            string? contentType = null
+            string? contentType = null,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.PrepareReUploadAsync(
                     new PrepareReUploadRequest()
                         .WithContentType(contentType)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(
@@ -211,13 +223,16 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DoneUploadFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> DoneUpload(
+            string duplicationAvoider = null
         )
         {
             return DoneUploadFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> DoneUploadFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -226,6 +241,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     this._gameSession,
                     () => this._domain.DoneUploadFuture(
                         new DoneUploadRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -249,11 +265,13 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> DoneUploadAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DoneUploadAsync(
                     new DoneUploadRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(
@@ -267,13 +285,16 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteDataObjectFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> DeleteDataObject(
+            string duplicationAvoider = null
         )
         {
             return DeleteDataObjectFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> DeleteDataObjectFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -282,6 +303,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteDataObjectRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -305,11 +327,13 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> DeleteDataObjectAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteDataObjectRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(
@@ -323,13 +347,16 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to PrepareDownloadOwnDataFuture.")]
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareDownloadOwnData(
+            string duplicationAvoider = null
         )
         {
             return PrepareDownloadOwnDataFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareDownloadOwnDataFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> self)
@@ -338,6 +365,7 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
                     this._gameSession,
                     () => this._domain.PrepareDownloadOwnDataFuture(
                         new PrepareDownloadOwnDataRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -361,11 +389,13 @@ namespace Gs2.Unity.Gs2Datastore.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain> PrepareDownloadOwnDataAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.PrepareDownloadOwnDataAsync(
                     new PrepareDownloadOwnDataRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Datastore.Domain.Model.EzDataObjectGameSessionDomain(

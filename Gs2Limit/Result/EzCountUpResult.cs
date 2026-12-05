@@ -38,11 +38,18 @@ namespace Gs2.Unity.Gs2Limit.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Limit.Model.EzCounter Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzCountUpResult FromModel(Gs2.Gs2Limit.Result.CountUpResult model)
         {
             return new EzCountUpResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Limit.Model.EzCounter.FromModel(model.Item),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

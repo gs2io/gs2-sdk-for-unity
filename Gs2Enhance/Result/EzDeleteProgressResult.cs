@@ -38,11 +38,18 @@ namespace Gs2.Unity.Gs2Enhance.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Enhance.Model.EzProgress Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzDeleteProgressResult FromModel(Gs2.Gs2Enhance.Result.DeleteProgressResult model)
         {
             return new EzDeleteProgressResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Enhance.Model.EzProgress.FromModel(model.Item),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

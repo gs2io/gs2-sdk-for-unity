@@ -78,16 +78,19 @@ namespace Gs2.Unity.Gs2Money2.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to AllocateSubscriptionStatusFuture.")]
         public IFuture<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> AllocateSubscriptionStatus(
-            string receipt
+            string receipt,
+            string duplicationAvoider = null
         )
         {
             return AllocateSubscriptionStatusFuture(
-                receipt
+                receipt,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> AllocateSubscriptionStatusFuture(
-            string receipt
+            string receipt,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> self)
@@ -97,6 +100,7 @@ namespace Gs2.Unity.Gs2Money2.Domain.Model
                     () => this._domain.AllocateSubscriptionStatusFuture(
                         new AllocateSubscriptionStatusRequest()
                             .WithReceipt(receipt)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -120,13 +124,15 @@ namespace Gs2.Unity.Gs2Money2.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> AllocateSubscriptionStatusAsync(
             #endif
-            string receipt
+            string receipt,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.AllocateSubscriptionStatusAsync(
                     new AllocateSubscriptionStatusRequest()
                         .WithReceipt(receipt)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain(
@@ -140,16 +146,19 @@ namespace Gs2.Unity.Gs2Money2.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to TakeOverSubscriptionStatusFuture.")]
         public IFuture<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> TakeOverSubscriptionStatus(
-            string receipt
+            string receipt,
+            string duplicationAvoider = null
         )
         {
             return TakeOverSubscriptionStatusFuture(
-                receipt
+                receipt,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> TakeOverSubscriptionStatusFuture(
-            string receipt
+            string receipt,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> self)
@@ -159,6 +168,7 @@ namespace Gs2.Unity.Gs2Money2.Domain.Model
                     () => this._domain.TakeoverSubscriptionStatusFuture(
                         new TakeoverSubscriptionStatusRequest()
                             .WithReceipt(receipt)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -182,13 +192,15 @@ namespace Gs2.Unity.Gs2Money2.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain> TakeOverSubscriptionStatusAsync(
             #endif
-            string receipt
+            string receipt,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.TakeoverSubscriptionStatusAsync(
                     new TakeoverSubscriptionStatusRequest()
                         .WithReceipt(receipt)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Money2.Domain.Model.EzSubscriptionStatusGameSessionDomain(

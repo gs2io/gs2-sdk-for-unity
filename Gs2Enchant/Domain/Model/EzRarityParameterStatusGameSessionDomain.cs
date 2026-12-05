@@ -80,20 +80,23 @@ namespace Gs2.Unity.Gs2Enchant.Domain.Model
         public IFuture<Gs2.Unity.Gs2Enchant.Domain.Model.EzRarityParameterStatusGameSessionDomain> VerifyRarityParameterStatus(
             string verifyType,
             string parameterValueName,
-            int parameterCount
+            int parameterCount,
+            string duplicationAvoider = null
         )
         {
             return VerifyRarityParameterStatusFuture(
                 verifyType,
                 parameterValueName,
-                parameterCount
+                parameterCount,
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Enchant.Domain.Model.EzRarityParameterStatusGameSessionDomain> VerifyRarityParameterStatusFuture(
             string verifyType,
             string parameterValueName,
-            int parameterCount
+            int parameterCount,
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Enchant.Domain.Model.EzRarityParameterStatusGameSessionDomain> self)
@@ -105,6 +108,7 @@ namespace Gs2.Unity.Gs2Enchant.Domain.Model
                             .WithVerifyType(verifyType)
                             .WithParameterValueName(parameterValueName)
                             .WithParameterCount(parameterCount)
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -130,7 +134,8 @@ namespace Gs2.Unity.Gs2Enchant.Domain.Model
             #endif
             string verifyType,
             string parameterValueName,
-            int parameterCount
+            int parameterCount,
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
@@ -139,6 +144,7 @@ namespace Gs2.Unity.Gs2Enchant.Domain.Model
                         .WithVerifyType(verifyType)
                         .WithParameterValueName(parameterValueName)
                         .WithParameterCount(parameterCount)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Enchant.Domain.Model.EzRarityParameterStatusGameSessionDomain(

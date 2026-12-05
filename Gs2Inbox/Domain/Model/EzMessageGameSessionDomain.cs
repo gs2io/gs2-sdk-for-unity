@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
         private readonly Gs2.Gs2Inbox.Domain.Model.MessageAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string MessageName => _domain?.MessageName;
@@ -137,13 +138,16 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DeleteFuture.")]
         public IFuture<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain> Delete(
+            string duplicationAvoider = null
         )
         {
             return DeleteFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain> DeleteFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain> self)
@@ -152,6 +156,7 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
                     this._gameSession,
                     () => this._domain.DeleteFuture(
                         new DeleteMessageRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -175,11 +180,13 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain> DeleteAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.DeleteAsync(
                     new DeleteMessageRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain(

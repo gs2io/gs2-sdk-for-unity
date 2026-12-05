@@ -77,13 +77,16 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ReceiveGlobalMessageFuture.")]
         public IFuture<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain[]> ReceiveGlobalMessage(
+            string duplicationAvoider = null
         )
         {
             return ReceiveGlobalMessageFuture(
+                duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain[]> ReceiveGlobalMessageFuture(
+            string duplicationAvoider = null
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain[]> self)
@@ -92,6 +95,7 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
                     this._gameSession,
                     () => this._domain.ReceiveGlobalMessageFuture(
                         new ReceiveGlobalMessageRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
                 yield return future;
@@ -115,11 +119,13 @@ namespace Gs2.Unity.Gs2Inbox.Domain.Model
             #else
         public async Task<Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain[]> ReceiveGlobalMessageAsync(
             #endif
+            string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
                 this._gameSession,
                 () => this._domain.ReceiveGlobalMessageAsync(
                     new ReceiveGlobalMessageRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return result.Select(v => new Gs2.Unity.Gs2Inbox.Domain.Model.EzMessageGameSessionDomain(

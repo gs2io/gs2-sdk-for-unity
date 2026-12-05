@@ -71,6 +71,10 @@ namespace Gs2.Unity.Gs2Quest.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public string FailedAcquireActionsMode;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public List<Gs2.Unity.Core.Model.EzAcquireAction> FailedAcquireActions;
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
@@ -96,6 +100,7 @@ namespace Gs2.Unity.Gs2Quest.Model
                 ConsumeActions = ConsumeActions?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
+                FailedAcquireActionsMode = FailedAcquireActionsMode,
                 FailedAcquireActions = FailedAcquireActions?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
@@ -124,6 +129,7 @@ namespace Gs2.Unity.Gs2Quest.Model
                 ConsumeActions = model.ConsumeActions == null ? new List<Gs2.Unity.Core.Model.EzConsumeAction>() : model.ConsumeActions.Select(v => {
                     return Gs2.Unity.Core.Model.EzConsumeAction.FromModel(v);
                 }).ToList(),
+                FailedAcquireActionsMode = model.FailedAcquireActionsMode == null ? null : model.FailedAcquireActionsMode,
                 FailedAcquireActions = model.FailedAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.FailedAcquireActions.Select(v => {
                     return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
                 }).ToList(),

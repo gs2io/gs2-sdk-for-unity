@@ -38,11 +38,18 @@ namespace Gs2.Unity.Gs2Exchange.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Exchange.Model.EzAwait Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzDeleteAwaitResult FromModel(Gs2.Gs2Exchange.Result.DeleteAwaitResult model)
         {
             return new EzDeleteAwaitResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Exchange.Model.EzAwait.FromModel(model.Item),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }
