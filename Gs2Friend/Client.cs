@@ -522,6 +522,29 @@ namespace Gs2.Unity.Gs2Friend
             );
 		}
 
+        public IEnumerator ApplyBlackList(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Friend.Result.EzApplyBlackListResult>> callback,
+		        IGameSession session,
+                string namespaceName
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.ApplyBlackList(
+                    new Gs2.Gs2Friend.Request.ApplyBlackListRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzApplyBlackListResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Friend.Result.EzApplyBlackListResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
         public IEnumerator GetBlackList(
 		        UnityAction<AsyncResult<Gs2.Unity.Gs2Friend.Result.EzGetBlackListResult>> callback,
 		        IGameSession session,

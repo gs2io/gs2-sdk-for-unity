@@ -38,11 +38,16 @@ namespace Gs2.Unity.Gs2Friend.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Friend.Model.EzBlackList Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public string NewContextStack;
 
         public static EzUnregisterBlackListResult FromModel(Gs2.Gs2Friend.Result.UnregisterBlackListResult model)
         {
             return new EzUnregisterBlackListResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Friend.Model.EzBlackList.FromModel(model.Item),
+                NewContextStack = model.NewContextStack == null ? null : model.NewContextStack,
             };
         }
     }

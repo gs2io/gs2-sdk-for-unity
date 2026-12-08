@@ -12,6 +12,8 @@
  * on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
  * express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
+ *
+ * deny overwrite
  */
 // ReSharper disable RedundantNameQualifier
 // ReSharper disable RedundantUsingDirective
@@ -74,8 +76,60 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
         }
 
         #if UNITY_2017_1_OR_NEWER
+        [Obsolete("The name has been changed to ApplyBlackListFuture.")]
+        public IFuture<Gs2.Unity.Core.Gs2Domain> ApplyBlackList(
+        )
+        {
+            return ApplyBlackListFuture(
+            );
+        }
+
+        public IFuture<Gs2.Unity.Core.Gs2Domain> ApplyBlackListFuture(
+        )
+        {
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Core.Gs2Domain> self)
+            {
+                var future = this._connection.RunFuture(
+                    this._gameSession,
+                    () => this._domain.ApplyFuture(
+                        new ApplyBlackListRequest()
+                    )
+                );
+                yield return future;
+                if (future.Error != null) {
+                    self.OnError(future.Error);
+                    yield break;
+                }
+                // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+                self.OnComplete(new Gs2.Unity.Core.Gs2Domain(
+                    future.Result
+                ));
+            }
+            return new Gs2InlineFuture<Gs2.Unity.Core.Gs2Domain>(Impl);
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if UNITY_2017_1_OR_NEWER
+        public async UniTask<Gs2.Unity.Core.Gs2Domain> ApplyBlackListAsync(
+            #else
+        public async Task<Gs2.Unity.Core.Gs2Domain> ApplyBlackListAsync(
+            #endif
+        ) {
+            var result = await this._connection.RunAsync(
+                this._gameSession,
+                () => this._domain.ApplyAsync(
+                    new ApplyBlackListRequest()
+                )
+            );
+            // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+            return new Gs2.Unity.Core.Gs2Domain(result);
+        }
+        #endif
+
+        #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to RegisterBlackListFuture.")]
-        public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackList(
+        public IFuture<Gs2.Unity.Core.Gs2Domain> RegisterBlackList(
             string targetUserId,
             string duplicationAvoider = null
         )
@@ -86,12 +140,12 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             );
         }
 
-        public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackListFuture(
+        public IFuture<Gs2.Unity.Core.Gs2Domain> RegisterBlackListFuture(
             string targetUserId,
             string duplicationAvoider = null
         )
         {
-            IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> self)
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Core.Gs2Domain> self)
             {
                 var future = this._connection.RunFuture(
                     this._gameSession,
@@ -106,21 +160,20 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     self.OnError(future.Error);
                     yield break;
                 }
-                self.OnComplete(new Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain(
-                    future.Result,
-                    this._gameSession,
-                    this._connection
+                // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+                self.OnComplete(new Gs2.Unity.Core.Gs2Domain(
+                    future.Result.CreateGs2WithNewContextStack()
                 ));
             }
-            return new Gs2InlineFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain>(Impl);
+            return new Gs2InlineFuture<Gs2.Unity.Core.Gs2Domain>(Impl);
         }
         #endif
 
         #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
             #if UNITY_2017_1_OR_NEWER
-        public async UniTask<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackListAsync(
+        public async UniTask<Gs2.Unity.Core.Gs2Domain> RegisterBlackListAsync(
             #else
-        public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> RegisterBlackListAsync(
+        public async Task<Gs2.Unity.Core.Gs2Domain> RegisterBlackListAsync(
             #endif
             string targetUserId,
             string duplicationAvoider = null
@@ -133,17 +186,14 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                         .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
-            return new Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain(
-                result,
-                this._gameSession,
-                this._connection
-            );
+            // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+            return new Gs2.Unity.Core.Gs2Domain(result.CreateGs2WithNewContextStack());
         }
         #endif
 
         #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to UnregisterBlackListFuture.")]
-        public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackList(
+        public IFuture<Gs2.Unity.Core.Gs2Domain> UnregisterBlackList(
             string targetUserId,
             string duplicationAvoider = null
         )
@@ -154,12 +204,12 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
             );
         }
 
-        public IFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackListFuture(
+        public IFuture<Gs2.Unity.Core.Gs2Domain> UnregisterBlackListFuture(
             string targetUserId,
             string duplicationAvoider = null
         )
         {
-            IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> self)
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Core.Gs2Domain> self)
             {
                 var future = this._connection.RunFuture(
                     this._gameSession,
@@ -174,21 +224,20 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                     self.OnError(future.Error);
                     yield break;
                 }
-                self.OnComplete(new Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain(
-                    future.Result,
-                    this._gameSession,
-                    this._connection
+                // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+                self.OnComplete(new Gs2.Unity.Core.Gs2Domain(
+                    future.Result.CreateGs2WithNewContextStack()
                 ));
             }
-            return new Gs2InlineFuture<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain>(Impl);
+            return new Gs2InlineFuture<Gs2.Unity.Core.Gs2Domain>(Impl);
         }
         #endif
 
         #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
             #if UNITY_2017_1_OR_NEWER
-        public async UniTask<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackListAsync(
+        public async UniTask<Gs2.Unity.Core.Gs2Domain> UnregisterBlackListAsync(
             #else
-        public async Task<Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain> UnregisterBlackListAsync(
+        public async Task<Gs2.Unity.Core.Gs2Domain> UnregisterBlackListAsync(
             #endif
             string targetUserId,
             string duplicationAvoider = null
@@ -201,11 +250,8 @@ namespace Gs2.Unity.Gs2Friend.Domain.Model
                         .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
-            return new Gs2.Unity.Gs2Friend.Domain.Model.EzBlackListGameSessionDomain(
-                result,
-                this._gameSession,
-                this._connection
-            );
+            // 新しいコンテキストスタックを既定にした、新しいクライアントを返す。使っているクライアントは変えない
+            return new Gs2.Unity.Core.Gs2Domain(result.CreateGs2WithNewContextStack());
         }
         #endif
 
