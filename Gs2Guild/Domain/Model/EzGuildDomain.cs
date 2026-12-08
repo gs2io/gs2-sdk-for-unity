@@ -108,11 +108,11 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
             #if UNITY_2017_1_OR_NEWER
         public async UniTask<Gs2.Unity.Gs2Guild.Model.EzGuild> ModelAsync(
-            GameSession gameSession
+            IGameSession gameSession
         )
             #else
         public async Task<Gs2.Unity.Gs2Guild.Model.EzGuild> ModelAsync(
-            GameSession gameSession
+            IGameSession gameSession
         )
             #endif
         {
@@ -134,7 +134,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
 
 #if UNITY_2017_1_OR_NEWER
         public IFuture<Gs2.Unity.Gs2Guild.Model.EzGuild> ModelFuture(
-            GameSession gameSession
+            IGameSession gameSession
         )
         {
             IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Guild.Model.EzGuild> self)
@@ -169,7 +169,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         }
 
         public ulong Subscribe(
-            GameSession gameSession,
+            IGameSession gameSession,
             Action<Gs2.Unity.Gs2Guild.Model.EzGuild> callback
         )
         {
@@ -187,7 +187,7 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
 
         #if UNITY_2017_1_OR_NEWER
         public Gs2Future<ulong> SubscribeWithInitialCallFuture(
-            GameSession gameSession,
+            IGameSession gameSession,
             Action<Gs2.Unity.Gs2Guild.Model.EzGuild> callback
         )
         {
@@ -211,12 +211,12 @@ namespace Gs2.Unity.Gs2Guild.Domain.Model
         #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
             #if UNITY_2017_1_OR_NEWER
         public async UniTask<ulong> SubscribeWithInitialCallAsync(
-            GameSession gameSession,
+            IGameSession gameSession,
             Action<Gs2.Unity.Gs2Guild.Model.EzGuild> callback
         )
             #else
         public async Task<ulong> SubscribeWithInitialCallAsync(
-            GameSession gameSession,
+            IGameSession gameSession,
             Action<Gs2.Unity.Gs2Guild.Model.EzGuild> callback
         )
             #endif
