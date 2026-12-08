@@ -39,6 +39,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Chat.Editor
             }
             EditorGUILayout.TextField("AllowCreateRoom", item.AllowCreateRoom?.ToString());
             EditorGUILayout.TextField("MessageLifeTimeDays", item.MessageLifeTimeDays?.ToString());
+            EditorGUILayout.TextField("EnableBackendPostBan", item.EnableBackendPostBan?.ToString());
             if (item.PostMessageScript == null) {
                 EditorGUILayout.TextField("PostMessageScript", "");
             }

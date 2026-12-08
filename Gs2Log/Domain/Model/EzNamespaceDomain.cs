@@ -61,6 +61,9 @@ namespace Gs2.Unity.Gs2Log.Domain.Model
         private readonly Gs2.Gs2Log.Domain.Model.NamespaceDomain _domain;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public string? Status => _domain.Status;
+        public double? Acquired => _domain.Acquired;
+        public double? Consumed => _domain.Consumed;
+        public long? Units => _domain.Units;
         public string? NextPageToken => _domain.NextPageToken;
         public long? TotalCount => _domain.TotalCount;
         public long? ScanSize => _domain.ScanSize;

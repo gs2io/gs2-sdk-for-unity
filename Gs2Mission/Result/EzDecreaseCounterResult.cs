@@ -45,6 +45,10 @@ namespace Gs2.Unity.Gs2Mission.Result
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public List<Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask> NewlyCompletedMissionTasks;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzDecreaseCounterResult FromModel(Gs2.Gs2Mission.Result.DecreaseCounterResult model)
@@ -53,6 +57,9 @@ namespace Gs2.Unity.Gs2Mission.Result
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Mission.Model.EzCounter.FromModel(model.Item),
                 ChangedCompletes = model.ChangedCompletes == null ? new List<Gs2.Unity.Gs2Mission.Model.EzComplete>() : model.ChangedCompletes.Select(v => {
                     return Gs2.Unity.Gs2Mission.Model.EzComplete.FromModel(v);
+                }).ToList(),
+                NewlyCompletedMissionTasks = model.NewlyCompletedMissionTasks == null ? new List<Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask>() : model.NewlyCompletedMissionTasks.Select(v => {
+                    return Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask.FromModel(v);
                 }).ToList(),
                 RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
                     return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);

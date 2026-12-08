@@ -61,6 +61,7 @@ namespace Gs2.Unity.Gs2Mission.Domain.Model
         private readonly Gs2.Gs2Mission.Domain.Model.UserDomain _domain;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public Gs2.Unity.Gs2Mission.Model.EzComplete[] ChangedCompletes => _domain.ChangedCompletes.Select(Gs2.Unity.Gs2Mission.Model.EzComplete.FromModel).ToArray();
+        public Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask[] NewlyCompletedMissionTasks => _domain.NewlyCompletedMissionTasks.Select(Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask.FromModel).ToArray();
         public string? NextPageToken => _domain.NextPageToken;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;

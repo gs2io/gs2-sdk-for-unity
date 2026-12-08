@@ -277,6 +277,109 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             );
         }
 
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Unity.Gs2Chat.Model.EzPostBan> PostBans(
+        )
+        {
+            return new Gs2.Unity.Gs2Chat.Domain.Iterator.EzListPostBansIterator(
+                this._domain,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Unity.Gs2Chat.Model.EzPostBan> PostBansAsync(
+        )
+        {
+            return UniTaskAsyncEnumerable.Create<Gs2.Unity.Gs2Chat.Model.EzPostBan>(async (writer, token) =>
+            {
+                var it = _domain.PostBansAsync(
+                ).GetAsyncEnumerator();
+                try
+                {
+                    while(
+                        await this._connection.RunIteratorAsync(
+                            this._gameSession,
+                            async () =>
+                            {
+                                return await it.MoveNextAsync();
+                            },
+                            () => {
+                                it = _domain.PostBansAsync(
+                                ).GetAsyncEnumerator();
+                            }
+                        )
+                    )
+                    {
+                        await writer.YieldAsync(it.Current == null ? null : Gs2.Unity.Gs2Chat.Model.EzPostBan.FromModel(it.Current));
+                    }
+                }
+                finally
+                {
+                    await it.DisposeAsync();
+                }
+            });
+        }
+            #else
+        public async IAsyncEnumerable<Gs2.Unity.Gs2Chat.Model.EzPostBan> PostBansAsync(
+        )
+        {
+            var it = _domain.PostBansAsync(
+            ).GetAsyncEnumerator();
+            try
+            {
+                while(
+                    await this._connection.RunIteratorAsync(
+                        this._gameSession,
+                        async () =>
+                        {
+                            return await it.MoveNextAsync();
+                        },
+                        () => {
+                            it = _domain.PostBansAsync(
+                            ).GetAsyncEnumerator();
+                        }
+                    )
+                )
+                {
+                    yield return it.Current == null ? null : Gs2.Unity.Gs2Chat.Model.EzPostBan.FromModel(it.Current);
+                }
+            }
+            finally
+            {
+                await it.DisposeAsync();
+            }
+        }
+            #endif
+        #endif
+
+        public ulong SubscribePostBans(
+            Action<Gs2.Unity.Gs2Chat.Model.EzPostBan[]> callback
+        ) {
+            return this._domain.SubscribePostBans(
+                items => {
+                    callback.Invoke(items.Select(Gs2.Unity.Gs2Chat.Model.EzPostBan.FromModel).ToArray());
+                }
+            );
+        }
+
+        public void UnsubscribePostBans(
+            ulong callbackId
+        ) {
+            this._domain.UnsubscribePostBans(
+                callbackId
+            );
+        }
+
+        public void InvalidatePostBans(
+        ) {
+            this._domain.InvalidatePostBans(
+            );
+        }
+
         public Gs2.Unity.Gs2Chat.Domain.Model.EzRoomGameSessionDomain Room(
             string roomName,
             string? password = null
@@ -297,6 +400,18 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             return new Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain(
                 _domain.Subscribe(
                     roomName
+                ),
+                this._gameSession,
+                this._connection
+            );
+        }
+
+        public Gs2.Unity.Gs2Chat.Domain.Model.EzPostBanGameSessionDomain PostBan(
+            string postBanName
+        ) {
+            return new Gs2.Unity.Gs2Chat.Domain.Model.EzPostBanGameSessionDomain(
+                _domain.PostBan(
+                    postBanName
                 ),
                 this._gameSession,
                 this._connection

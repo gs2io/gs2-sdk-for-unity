@@ -96,5 +96,16 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             );
         }
 
+        public Gs2.Unity.Gs2Chat.Domain.Model.EzPostBanDomain PostBan(
+            string postBanName
+        ) {
+            return new Gs2.Unity.Gs2Chat.Domain.Model.EzPostBanDomain(
+                _domain.PostBan(
+                    postBanName
+                ),
+                this._connection
+            );
+        }
+
     }
 }

@@ -373,6 +373,33 @@ namespace Gs2.Unity.Gs2Chat
             );
 		}
 
+        public IEnumerator ListPostBans(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Chat.Result.EzListPostBansResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string pageToken = null,
+                int? limit = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.DescribePostBans(
+                    new Gs2.Gs2Chat.Request.DescribePostBansRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithPageToken(pageToken)
+                        .WithLimit(limit),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Chat.Result.EzListPostBansResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Chat.Result.EzListPostBansResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
         public IEnumerator GetCategoryModel(
 		        UnityAction<AsyncResult<Gs2.Unity.Gs2Chat.Result.EzGetCategoryModelResult>> callback,
                 string namespaceName,

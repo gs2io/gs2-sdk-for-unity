@@ -38,11 +38,18 @@ namespace Gs2.Unity.Gs2Mission.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2Mission.Model.EzComplete Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask> NewlyCompletedMissionTasks;
 
         public static EzEvaluateCompleteResult FromModel(Gs2.Gs2Mission.Result.EvaluateCompleteResult model)
         {
             return new EzEvaluateCompleteResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2Mission.Model.EzComplete.FromModel(model.Item),
+                NewlyCompletedMissionTasks = model.NewlyCompletedMissionTasks == null ? new List<Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask>() : model.NewlyCompletedMissionTasks.Select(v => {
+                    return Gs2.Unity.Gs2Mission.Model.EzCompletedMissionTask.FromModel(v);
+                }).ToList(),
             };
         }
     }
