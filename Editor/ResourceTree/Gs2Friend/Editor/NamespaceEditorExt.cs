@@ -37,6 +37,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Friend.Editor
                 TransactionSettingV2EditorExt.OnGUI(item.TransactionSettingV2);
                 EditorGUI.indentLevel--;
             }
+            EditorGUILayout.TextField("EnableBlackListRestriction", item.EnableBlackListRestriction?.ToString());
             if (item.FollowScript == null) {
                 EditorGUILayout.TextField("FollowScript", "");
             }

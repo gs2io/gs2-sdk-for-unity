@@ -78,17 +78,20 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         [Obsolete("The name has been changed to SubscribeFuture.")]
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> Subscribe(
             Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string? password = null,
             string duplicationAvoider = null
         )
         {
             return SubscribeFuture(
                 notificationTypes,
+                password,
                 duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> SubscribeFuture(
             Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string? password = null,
             string duplicationAvoider = null
         )
         {
@@ -99,6 +102,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     () => this._domain.SubscribeFuture(
                         new SubscribeRequest()
                             .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
+                            .WithPassword(password)
                             .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
@@ -124,6 +128,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         public async Task<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> SubscribeAsync(
             #endif
             Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
+            string? password = null,
             string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
@@ -131,6 +136,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                 () => this._domain.SubscribeAsync(
                     new SubscribeRequest()
                         .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
+                        .WithPassword(password)
                         .WithDuplicationAvoider(duplicationAvoider)
                 )
             );

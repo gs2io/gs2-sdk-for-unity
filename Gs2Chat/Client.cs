@@ -295,7 +295,8 @@ namespace Gs2.Unity.Gs2Chat
 		        IGameSession session,
                 string namespaceName,
                 string roomName,
-                List<Gs2.Unity.Gs2Chat.Model.EzNotificationType> notificationTypes = null
+                List<Gs2.Unity.Gs2Chat.Model.EzNotificationType> notificationTypes = null,
+                string password = null
         )
 		{
             yield return _connection.Run(
@@ -308,7 +309,8 @@ namespace Gs2.Unity.Gs2Chat
                         .WithAccessToken(session.AccessToken.Token)
                         .WithNotificationTypes(notificationTypes?.Select(v => {
                             return v?.ToModel();
-                        }).ToArray()),
+                        }).ToArray())
+                        .WithPassword(password),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Chat.Result.EzSubscribeResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Chat.Result.EzSubscribeResult.FromModel(r.Result),
