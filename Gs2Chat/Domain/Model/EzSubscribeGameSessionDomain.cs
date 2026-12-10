@@ -79,12 +79,14 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> Subscribe(
             Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
             string? password = null,
+            Gs2.Unity.Gs2Chat.Model.EzTimeSpan ttl = null,
             string duplicationAvoider = null
         )
         {
             return SubscribeFuture(
                 notificationTypes,
                 password,
+                ttl,
                 duplicationAvoider
             );
         }
@@ -92,6 +94,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
         public IFuture<Gs2.Unity.Gs2Chat.Domain.Model.EzSubscribeGameSessionDomain> SubscribeFuture(
             Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
             string? password = null,
+            Gs2.Unity.Gs2Chat.Model.EzTimeSpan ttl = null,
             string duplicationAvoider = null
         )
         {
@@ -103,6 +106,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                         new SubscribeRequest()
                             .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
                             .WithPassword(password)
+                            .WithTtl(ttl?.ToModel())
                             .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
@@ -129,6 +133,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
             #endif
             Gs2.Unity.Gs2Chat.Model.EzNotificationType[] notificationTypes = null,
             string? password = null,
+            Gs2.Unity.Gs2Chat.Model.EzTimeSpan ttl = null,
             string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
@@ -137,6 +142,7 @@ namespace Gs2.Unity.Gs2Chat.Domain.Model
                     new SubscribeRequest()
                         .WithNotificationTypes(notificationTypes?.Select(v => v.ToModel()).ToArray())
                         .WithPassword(password)
+                        .WithTtl(ttl?.ToModel())
                         .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
