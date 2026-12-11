@@ -62,6 +62,7 @@ namespace Gs2.Unity.Gs2Stamina.Domain.Model
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
         public Gs2.Unity.Core.Model.EzAcquireAction[] RevertAcquireActions => _domain.RevertAcquireActions.Select(Gs2.Unity.Core.Model.EzAcquireAction.FromModel).ToArray();
         public int? OverflowValue => _domain.OverflowValue;
+        public int? RecoverValue => _domain.RecoverValue;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
         public string StaminaName => _domain?.StaminaName;
