@@ -54,6 +54,31 @@ namespace Gs2.Unity.Gs2StateMachine
             _restClient = new Gs2StateMachineRestClient(connection.RestSession);
 		}
 
+        public IEnumerator Delete(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2StateMachine.Result.EzDeleteResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string statusName
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.DeleteStatus(
+                    new Gs2.Gs2StateMachine.Request.DeleteStatusRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithStatusName(statusName),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2StateMachine.Result.EzDeleteResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2StateMachine.Result.EzDeleteResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
         public IEnumerator Emit(
 		        UnityAction<AsyncResult<Gs2.Unity.Gs2StateMachine.Result.EzEmitResult>> callback,
 		        IGameSession session,

@@ -217,6 +217,68 @@ namespace Gs2.Unity.Gs2StateMachine.Domain.Model
         #endif
 
         #if UNITY_2017_1_OR_NEWER
+        [Obsolete("The name has been changed to DeleteFuture.")]
+        public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> Delete(
+            string duplicationAvoider = null
+        )
+        {
+            return DeleteFuture(
+                duplicationAvoider
+            );
+        }
+
+        public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> DeleteFuture(
+            string duplicationAvoider = null
+        )
+        {
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> self)
+            {
+                var future = this._connection.RunFuture(
+                    this._gameSession,
+                    () => this._domain.DeleteFuture(
+                        new DeleteStatusRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
+                    )
+                );
+                yield return future;
+                if (future.Error != null) {
+                    self.OnError(future.Error);
+                    yield break;
+                }
+                self.OnComplete(new Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain(
+                    future.Result,
+                    this._gameSession,
+                    this._connection
+                ));
+            }
+            return new Gs2InlineFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain>(Impl);
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if UNITY_2017_1_OR_NEWER
+        public async UniTask<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> DeleteAsync(
+            #else
+        public async Task<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> DeleteAsync(
+            #endif
+            string duplicationAvoider = null
+        ) {
+            var result = await this._connection.RunAsync(
+                this._gameSession,
+                () => this._domain.DeleteAsync(
+                    new DeleteStatusRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
+                )
+            );
+            return new Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain(
+                result,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to ExitFuture.")]
         public IFuture<Gs2.Unity.Gs2StateMachine.Domain.Model.EzStatusGameSessionDomain> Exit(
             string duplicationAvoider = null

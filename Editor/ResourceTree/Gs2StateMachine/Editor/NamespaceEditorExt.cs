@@ -66,6 +66,7 @@ namespace Gs2.Editor.ResourceTree.Gs2StateMachine.Editor
                 EditorGUI.indentLevel--;
             }
             EditorGUILayout.TextField("LowestStateMachineVersion", UnixTime.FromUnixTime(item.LowestStateMachineVersion ?? 0).ToString(CultureInfo.CurrentUICulture));
+            EditorGUILayout.TextField("AllowDeleteStatus", item.AllowDeleteStatus?.ToString());
             if (item.LogSetting == null) {
                 EditorGUILayout.TextField("LogSetting", "");
             }
