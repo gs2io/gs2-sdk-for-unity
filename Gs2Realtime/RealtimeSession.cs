@@ -130,15 +130,39 @@ namespace Gs2.Unity.Gs2Realtime
         /// <summary>The connection closed after the session connected.</summary>
         public event OnCloseHandler OnClose;
 
-        /// <summary>A session to the room at ipAddress:port over the platform's WebSocket.</summary>
+        /// <summary>A session to the room at ipAddress:port over the platform's WebSocket (ws://).</summary>
         public RealtimeSession(
             string accessToken,
             string ipAddress,
             int port,
             string encryptionKey,
             ByteString profile = null
-        ) : this(new RealtimeSocket(string.Format("ws://{0}:{1}/", ipAddress, port)), accessToken, ipAddress, port, encryptionKey, profile)
+        ) : this(accessToken, ipAddress, null, port, encryptionKey, profile)
         {
+        }
+
+        /// <summary>
+        /// A session to the room over the platform's WebSocket: wss://hostName:port/ when the room has
+        /// a host name (EzRoom.HostName, where GS2 provides wss://), ws://ipAddress:port/ otherwise.
+        /// A WebGL build served over https:// needs wss://.
+        /// </summary>
+        public RealtimeSession(
+            string accessToken,
+            string ipAddress,
+            string hostName,
+            int port,
+            string encryptionKey,
+            ByteString profile = null
+        ) : this(new RealtimeSocket(Url(ipAddress, hostName, port)), accessToken, ipAddress, port, encryptionKey, profile)
+        {
+        }
+
+        /// <summary>The room's WebSocket URL: wss:// to hostName when there is one, ws:// to ipAddress otherwise.</summary>
+        public static string Url(string ipAddress, string hostName, int port)
+        {
+            return string.IsNullOrEmpty(hostName)
+                ? string.Format("ws://{0}:{1}/", ipAddress, port)
+                : string.Format("wss://{0}:{1}/", hostName, port);
         }
 
         /// <summary>

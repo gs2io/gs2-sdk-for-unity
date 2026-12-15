@@ -125,12 +125,24 @@ namespace Gs2.Realtime.Sync
         /// </exception>
         public Coroutine Connect(string accessToken, string ipAddress, int port, string encryptionKey, ByteString profile = null)
         {
+            return Connect(accessToken, ipAddress, null, port, encryptionKey, profile);
+        }
+
+        /// <summary>
+        /// Connects to the room that GS2-Realtime room creation reported, with wss://hostName:port/
+        /// when the room has a host name (EzRoom.HostName), ws://ipAddress:port/ otherwise.
+        /// </summary>
+        /// <exception cref="InvalidOperationException">
+        /// Not Disconnected, or this component is not active and enabled.
+        /// </exception>
+        public Coroutine Connect(string accessToken, string ipAddress, string hostName, int port, string encryptionKey, ByteString profile = null)
+        {
             if (State != NetworkSessionState.Disconnected)
                 throw new InvalidOperationException("Disconnect before connecting again");
             if (!isActiveAndEnabled)
                 throw new InvalidOperationException("Connect needs an active and enabled NetworkSession");
             // Invalid settings throw here, before any state changes, so Connect may be retried.
-            var opening = new Connection(new RealtimeSession(accessToken, ipAddress, port, encryptionKey, profile ?? ByteString.Empty));
+            var opening = new Connection(new RealtimeSession(accessToken, ipAddress, hostName, port, encryptionKey, profile ?? ByteString.Empty));
             connection = opening;
             State = NetworkSessionState.Connecting;
             ConnectionError = null;

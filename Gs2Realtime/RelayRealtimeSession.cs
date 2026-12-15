@@ -49,6 +49,28 @@ namespace Gs2.Unity.Gs2Realtime
             
         }
 
+        /// <summary>
+        /// Connects with wss://hostName:port/ when the room has a host name (EzRoom.HostName),
+        /// ws://ipAddress:port/ otherwise.
+        /// </summary>
+        public RelayRealtimeSession(
+            string accessToken,
+            string ipAddress,
+            string hostName,
+            int port,
+            string encryptionKey,
+            ByteString profile = null
+        ) : base(
+                accessToken,
+                ipAddress,
+                hostName,
+                port,
+                encryptionKey,
+                profile
+            )
+        {
+        }
+
         protected override void Handle(IMessage message, uint sequenceNumber, uint lifeTimeMilliSeconds)
         {
             if (message is BinaryMessage binaryMessage)

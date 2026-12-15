@@ -2,6 +2,7 @@ using System;
 #if UNITY_WEBGL && !UNITY_EDITOR
 using Gs2.HybridWebSocket;
 #else
+using System.Net.Security;
 using Gs2.Util.WebSocketSharp;
 #endif
 
@@ -69,6 +70,14 @@ namespace Gs2.Unity.Gs2Realtime
         public RealtimeSocket(string url)
         {
             socket = new WebSocket(url);
+            // websocket-sharp accepts any certificate by default: check wss:// like
+            // Gs2.Core.Net.WebSocketSession does (the browser checks it on WebGL).
+            if (socket.IsSecure)
+            {
+                socket.SslConfiguration.CheckCertificateRevocation = true;
+                socket.SslConfiguration.ServerCertificateValidationCallback =
+                    (sender, certificate, chain, sslPolicyErrors) => sslPolicyErrors == SslPolicyErrors.None;
+            }
             socket.OnOpen += (sender, e) => Opened?.Invoke();
             socket.OnMessage += (sender, e) => Received?.Invoke(e.RawData);
             socket.OnError += (sender, e) => Failed?.Invoke(e);

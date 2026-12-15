@@ -79,6 +79,7 @@ namespace Gs2.Unity.Util
                         .WithExpire(future.Result.Expire)
                         .WithTimeOffset(future.Result.TimeOffset);
                 }
+                this._connection?.WebSocketSession.InvalidateListsIfNotificationMissed();
                 self.OnComplete(null);
             }
             return new Gs2InlineFuture(Impl);
@@ -105,6 +106,7 @@ namespace Gs2.Unity.Util
                     .WithExpire(result.Expire)
                     .WithTimeOffset(result.TimeOffset);
             }
+            this._connection?.WebSocketSession.InvalidateListsIfNotificationMissed();
         }
 
     #if UNITY_2017_1_OR_NEWER

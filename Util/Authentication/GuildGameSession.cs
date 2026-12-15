@@ -64,6 +64,7 @@ namespace Gs2.Unity.Util
                     yield break;
                 }
                 AccessToken = future.Result;
+                this._connection?.WebSocketSession.InvalidateListsIfNotificationMissed();
             }
             return new Gs2InlineFuture(Impl);
         }
@@ -79,6 +80,7 @@ namespace Gs2.Unity.Util
                 this._userGameSession,
                 this._guildName
             );
+            this._connection?.WebSocketSession.InvalidateListsIfNotificationMissed();
         }
 #endif
 

@@ -80,6 +80,7 @@ namespace Gs2.Unity.Util
                             .WithAccessToken(accessToken.Token)
                             .WithAllowConcurrentAccess(this._gatewaySetting.allowConcurrentAccess)
                     );
+                    connection.WebSocketSession.NotificationUserRegistered(accessToken.UserId);
                 }
                 catch (ConflictException) {
                 }
@@ -161,6 +162,9 @@ namespace Gs2.Unity.Util
                             result.OnError(future.Error);
                             yield break;
                         }
+                    }
+                    else {
+                        connection.WebSocketSession.NotificationUserRegistered(accessToken.UserId);
                     }
                     NeedReAuthentication = false;
                     connection.WebSocketSession.OnDisconnect -= OnDisconnect;
