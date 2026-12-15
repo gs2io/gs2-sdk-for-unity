@@ -47,6 +47,10 @@ namespace Gs2.Unity.Gs2Realtime.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public string HostName;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public int Port;
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
@@ -58,6 +62,7 @@ namespace Gs2.Unity.Gs2Realtime.Model
             return new Gs2.Gs2Realtime.Model.Room {
                 Name = Name,
                 IpAddress = IpAddress,
+                HostName = HostName,
                 Port = Port,
                 EncryptionKey = EncryptionKey,
             };
@@ -68,6 +73,7 @@ namespace Gs2.Unity.Gs2Realtime.Model
             return new EzRoom {
                 Name = model.Name == null ? null : model.Name,
                 IpAddress = model.IpAddress == null ? null : model.IpAddress,
+                HostName = model.HostName == null ? null : model.HostName,
                 Port = model.Port ?? 0,
                 EncryptionKey = model.EncryptionKey == null ? null : model.EncryptionKey,
             };

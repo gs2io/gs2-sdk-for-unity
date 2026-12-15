@@ -28,6 +28,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Realtime.Editor
             EditorGUILayout.TextField("RoomId", item.RoomId);
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("IpAddress", item.IpAddress);
+            EditorGUILayout.TextField("HostName", item.HostName);
             EditorGUILayout.TextField("Port", item.Port?.ToString());
             EditorGUILayout.TextField("EncryptionKey", item.EncryptionKey);
             EditorGUILayout.TextField("CreatedAt", UnixTime.FromUnixTime(item.CreatedAt ?? 0).ToString(CultureInfo.CurrentUICulture));
