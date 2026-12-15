@@ -28,6 +28,15 @@ namespace Gs2.Editor.ResourceTree.Gs2SerialKey.Editor
             EditorGUILayout.TextField("NamespaceId", item.NamespaceId);
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("Description", item.Description);
+            if (item.LockoutSetting == null) {
+                EditorGUILayout.TextField("LockoutSetting", "");
+            }
+            else {
+                EditorGUILayout.LabelField("LockoutSetting");
+                EditorGUI.indentLevel++;
+                LockoutSettingEditorExt.OnGUI(item.LockoutSetting);
+                EditorGUI.indentLevel--;
+            }
             if (item.TransactionSettingV2 == null) {
                 EditorGUILayout.TextField("TransactionSettingV2", "");
             }
