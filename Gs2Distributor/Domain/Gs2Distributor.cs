@@ -121,5 +121,32 @@ namespace Gs2.Unity.Gs2Distributor.Domain
             );
         }
     #endif
+
+    #if UNITY_2017_1_OR_NEWER
+        public Gs2Future<int> LoadMasterDataFuture(
+            Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget[] targets
+        ) {
+            return this._domain.LoadMasterDataFuture(
+                targets?.Select(v => v.ToModel()).ToArray()
+            );
+        }
+    #endif
+
+    #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+        #if UNITY_2017_1_OR_NEWER
+        public async UniTask<int> LoadMasterDataAsync(
+            Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget[] targets
+        )
+        #else
+        public async Task<int> LoadMasterDataAsync(
+            Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget[] targets
+        )
+        #endif
+        {
+            return await this._domain.LoadMasterDataAsync(
+                targets?.Select(v => v.ToModel()).ToArray()
+            );
+        }
+    #endif
     }
 }

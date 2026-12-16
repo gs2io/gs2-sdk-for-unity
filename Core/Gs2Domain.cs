@@ -397,6 +397,30 @@ namespace Gs2.Unity.Core
             );
         }
 #endif
+
+#if UNITY_2017_1_OR_NEWER
+        public Gs2Future<int> LoadMasterDataFuture(
+            Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget[] targets
+        )
+        {
+            return this.Distributor.LoadMasterDataFuture(targets);
+        }
+#endif
+
+#if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+    #if UNITY_2017_1_OR_NEWER
+        public async UniTask<int> LoadMasterDataAsync(
+            Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget[] targets
+        )
+    #else
+        public async Task<int> LoadMasterDataAsync(
+            Gs2.Unity.Gs2Distributor.Model.EzMasterDataTarget[] targets
+        )
+    #endif
+        {
+            return await this.Distributor.LoadMasterDataAsync(targets);
+        }
+#endif
 #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to DispatchFuture.")]
         public Gs2Future Dispatch(
