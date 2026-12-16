@@ -73,6 +73,7 @@ namespace Gs2.Unity.Gs2Limit
                         .WithLimitName(limitName)
                         .WithCounterName(counterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCountUpValue(countUpValue)
                         .WithMaxValue(maxValue),
                     r => cb.Invoke(
@@ -101,7 +102,8 @@ namespace Gs2.Unity.Gs2Limit
                         .WithNamespaceName(namespaceName)
                         .WithLimitName(limitName)
                         .WithCounterName(counterName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Limit.Result.EzGetCounterResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Limit.Result.EzGetCounterResult.FromModel(r.Result),
@@ -129,6 +131,7 @@ namespace Gs2.Unity.Gs2Limit
                         .WithNamespaceName(namespaceName)
                         .WithLimitName(limitName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(

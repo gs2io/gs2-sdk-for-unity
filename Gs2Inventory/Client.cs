@@ -161,7 +161,8 @@ namespace Gs2.Unity.Gs2Inventory
                     new Gs2.Gs2Inventory.Request.GetInventoryRequest()
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inventory.Result.EzGetInventoryResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inventory.Result.EzGetInventoryResult.FromModel(r.Result),
@@ -187,6 +188,7 @@ namespace Gs2.Unity.Gs2Inventory
                     new Gs2.Gs2Inventory.Request.DescribeInventoriesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -218,6 +220,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConsumeCount(consumeCount)
                         .WithItemSetName(itemSetName),
                     r => cb.Invoke(
@@ -246,7 +249,8 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inventory.Result.EzGetItemResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inventory.Result.EzGetItemResult.FromModel(r.Result),
@@ -276,6 +280,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithItemSetName(itemSetName)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
@@ -305,6 +310,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -425,6 +431,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConsumeCounts(consumeCounts?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -454,7 +461,8 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inventory.Result.EzGetSimpleItemResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inventory.Result.EzGetSimpleItemResult.FromModel(r.Result),
@@ -483,6 +491,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inventory.Result.EzGetSimpleItemWithSignatureResult>(
@@ -511,6 +520,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -633,6 +643,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConsumeCount(consumeCount.ToString("0")),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inventory.Result.EzConsumeBigItemResult>(
@@ -660,7 +671,8 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithItemName(itemName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inventory.Result.EzGetBigItemResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inventory.Result.EzGetBigItemResult.FromModel(r.Result),
@@ -688,6 +700,7 @@ namespace Gs2.Unity.Gs2Inventory
                         .WithNamespaceName(namespaceName)
                         .WithInventoryName(inventoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(

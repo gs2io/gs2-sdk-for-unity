@@ -66,7 +66,8 @@ namespace Gs2.Unity.Gs2Quest
                 cb => _restClient.DeleteProgress(
                     new Gs2.Gs2Quest.Request.DeleteProgressRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Quest.Result.EzDeleteProgressResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Quest.Result.EzDeleteProgressResult.FromModel(r.Result),
@@ -93,6 +94,7 @@ namespace Gs2.Unity.Gs2Quest
                     new Gs2.Gs2Quest.Request.EndRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithRewards(rewards?.Select(v => {
                             return v?.ToModel();
                         }).ToArray())
@@ -122,7 +124,8 @@ namespace Gs2.Unity.Gs2Quest
                 cb => _restClient.GetProgress(
                     new Gs2.Gs2Quest.Request.GetProgressRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Quest.Result.EzGetProgressResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Quest.Result.EzGetProgressResult.FromModel(r.Result),
@@ -152,6 +155,7 @@ namespace Gs2.Unity.Gs2Quest
                         .WithQuestGroupName(questGroupName)
                         .WithQuestName(questName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithForce(force)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
@@ -181,6 +185,7 @@ namespace Gs2.Unity.Gs2Quest
                     new Gs2.Gs2Quest.Request.DescribeCompletedQuestListsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -207,7 +212,8 @@ namespace Gs2.Unity.Gs2Quest
                     new Gs2.Gs2Quest.Request.GetCompletedQuestListRequest()
                         .WithNamespaceName(namespaceName)
                         .WithQuestGroupName(questGroupName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Quest.Result.EzGetCompletedQuestListResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Quest.Result.EzGetCompletedQuestListResult.FromModel(r.Result),

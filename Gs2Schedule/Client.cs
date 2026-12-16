@@ -68,7 +68,8 @@ namespace Gs2.Unity.Gs2Schedule
                     new Gs2.Gs2Schedule.Request.GetTriggerRequest()
                         .WithNamespaceName(namespaceName)
                         .WithTriggerName(triggerName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Schedule.Result.EzGetTriggerResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Schedule.Result.EzGetTriggerResult.FromModel(r.Result),
@@ -91,7 +92,8 @@ namespace Gs2.Unity.Gs2Schedule
                 cb => _restClient.DescribeTriggers(
                     new Gs2.Gs2Schedule.Request.DescribeTriggersRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Schedule.Result.EzListTriggersResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Schedule.Result.EzListTriggersResult.FromModel(r.Result),
@@ -116,7 +118,8 @@ namespace Gs2.Unity.Gs2Schedule
                     new Gs2.Gs2Schedule.Request.GetEventRequest()
                         .WithNamespaceName(namespaceName)
                         .WithEventName(eventName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Schedule.Result.EzGetEventResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Schedule.Result.EzGetEventResult.FromModel(r.Result),
@@ -139,7 +142,8 @@ namespace Gs2.Unity.Gs2Schedule
                 cb => _restClient.DescribeEvents(
                     new Gs2.Gs2Schedule.Request.DescribeEventsRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Schedule.Result.EzListEventsResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Schedule.Result.EzListEventsResult.FromModel(r.Result),

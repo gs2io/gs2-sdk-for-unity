@@ -112,7 +112,8 @@ namespace Gs2.Unity.Gs2Ranking
                     new Gs2.Gs2Ranking.Request.DescribeSubscribesByCategoryNameRequest()
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking.Result.EzListSubscribesResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking.Result.EzListSubscribesResult.FromModel(r.Result),
@@ -139,6 +140,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking.Result.EzSubscribeResult>(
@@ -166,6 +168,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking.Result.EzUnsubscribeResult>(
@@ -224,6 +227,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithAdditionalScopeName(additionalScopeName)
                         .WithScorerUserId(scorerUserId)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithUniqueId(uniqueId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking.Result.EzGetRankResult>(
@@ -255,6 +259,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithCategoryName(categoryName)
                         .WithAdditionalScopeName(additionalScopeName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithLimit(limit)
                         .WithPageToken(pageToken)
                         .WithStartIndex(startIndex),
@@ -285,6 +290,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithScore(score)
                         .WithMetadata(metadata),
                     r => cb.Invoke(
@@ -314,6 +320,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithScorerUserId(scorerUserId)
                         .WithUniqueId(uniqueId),
                     r => cb.Invoke(
@@ -345,6 +352,7 @@ namespace Gs2.Unity.Gs2Ranking
                         .WithCategoryName(categoryName)
                         .WithScorerUserId(scorerUserId)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithLimit(limit)
                         .WithPageToken(pageToken),
                     r => cb.Invoke(

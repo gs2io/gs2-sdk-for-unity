@@ -112,6 +112,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.GetEntryRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithEntryModelName(entryModelName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Dictionary.Result.EzGetEntryResult>(
@@ -138,6 +139,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.GetEntryWithSignatureRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithEntryModelName(entryModelName)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
@@ -165,6 +167,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.DescribeEntriesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithLimit(limit)
                         .WithPageToken(pageToken),
                     r => cb.Invoke(
@@ -191,6 +194,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.AddLikesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithEntryModelNames(entryModelNames?.Select(v => {
                             return v;
                         }).ToArray()),
@@ -218,6 +222,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.DeleteLikesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithEntryModelNames(entryModelNames?.Select(v => {
                             return v;
                         }).ToArray()),
@@ -245,6 +250,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.GetLikeRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithEntryModelName(entryModelName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Dictionary.Result.EzGetLikeResult>(
@@ -271,6 +277,7 @@ namespace Gs2.Unity.Gs2Dictionary
                     new Gs2.Gs2Dictionary.Request.DescribeLikesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithLimit(limit)
                         .WithPageToken(pageToken),
                     r => cb.Invoke(

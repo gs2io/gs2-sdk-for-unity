@@ -114,6 +114,7 @@ namespace Gs2.Unity.Gs2Experience
                         .WithNamespaceName(namespaceName)
                         .WithExperienceName(experienceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Experience.Result.EzGetStatusResult>(
@@ -142,6 +143,7 @@ namespace Gs2.Unity.Gs2Experience
                         .WithNamespaceName(namespaceName)
                         .WithExperienceName(experienceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
@@ -171,6 +173,7 @@ namespace Gs2.Unity.Gs2Experience
                         .WithNamespaceName(namespaceName)
                         .WithExperienceName(experienceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -197,7 +200,8 @@ namespace Gs2.Unity.Gs2Experience
                     new Gs2.Gs2Experience.Request.GetLevelSyncRequest()
                         .WithNamespaceName(namespaceName)
                         .WithExperienceName(experienceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Experience.Result.EzGetLevelSyncResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Experience.Result.EzGetLevelSyncResult.FromModel(r.Result),
@@ -224,6 +228,7 @@ namespace Gs2.Unity.Gs2Experience
                         .WithNamespaceName(namespaceName)
                         .WithExperienceName(experienceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyIds(propertyIds?.Select(v => {
                             return v;
                         }).ToArray()),

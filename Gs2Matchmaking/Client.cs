@@ -68,7 +68,8 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.CancelMatchmakingRequest()
                         .WithNamespaceName(namespaceName)
                         .WithGatheringName(gatheringName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Matchmaking.Result.EzCancelMatchmakingResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Matchmaking.Result.EzCancelMatchmakingResult.FromModel(r.Result),
@@ -98,6 +99,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.CreateGatheringRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPlayer(player?.ToModel())
                         .WithAttributeRanges(attributeRanges?.Select(v => {
                             return v?.ToModel();
@@ -135,6 +137,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.DoMatchmakingRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPlayer(player?.ToModel())
                         .WithMatchmakingContextToken(matchmakingContextToken),
                     r => cb.Invoke(
@@ -161,7 +164,8 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.EarlyCompleteRequest()
                         .WithNamespaceName(namespaceName)
                         .WithGatheringName(gatheringName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Matchmaking.Result.EzEarlyCompleteMatchmakingResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Matchmaking.Result.EzEarlyCompleteMatchmakingResult.FromModel(r.Result),
@@ -235,6 +239,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                         .WithNamespaceName(namespaceName)
                         .WithGatheringName(gatheringName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithAttributeRanges(attributeRanges?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -306,6 +311,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.GetRatingRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithRatingName(ratingName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Matchmaking.Result.EzGetRatingResult>(
@@ -332,6 +338,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.DescribeRatingsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -363,6 +370,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                         .WithRatingName(ratingName)
                         .WithGatheringName(gatheringName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithNumberOfPlayer(numberOfPlayer)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
@@ -453,7 +461,8 @@ namespace Gs2.Unity.Gs2Matchmaking
                         .WithNamespaceName(namespaceName)
                         .WithSeasonName(seasonName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Matchmaking.Result.EzGetJoinedSeasonGatheringResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Matchmaking.Result.EzGetJoinedSeasonGatheringResult.FromModel(r.Result),
@@ -478,7 +487,8 @@ namespace Gs2.Unity.Gs2Matchmaking
                     new Gs2.Gs2Matchmaking.Request.DescribeJoinedSeasonGatheringsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithSeasonName(seasonName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Matchmaking.Result.EzListJoinedSeasonGatheringsResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Matchmaking.Result.EzListJoinedSeasonGatheringsResult.FromModel(r.Result),
@@ -505,6 +515,7 @@ namespace Gs2.Unity.Gs2Matchmaking
                         .WithNamespaceName(namespaceName)
                         .WithSeasonName(seasonName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithMatchmakingContextToken(matchmakingContextToken),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Matchmaking.Result.EzDoSeasonMatchmakingResult>(

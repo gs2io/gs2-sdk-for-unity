@@ -110,7 +110,8 @@ namespace Gs2.Unity.Gs2Buff
                 cb => _restClient.ApplyBuff(
                     new Gs2.Gs2Buff.Request.ApplyBuffRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Buff.Result.EzApplyBuffResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Buff.Result.EzApplyBuffResult.FromModel(r.Result),

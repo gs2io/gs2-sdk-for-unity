@@ -191,7 +191,8 @@ namespace Gs2.Unity.Gs2Account
                 cb => _client.RequestDeletion(
                     new Gs2.Gs2Account.Request.RequestDeletionRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzRequestDeletionResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Account.Result.EzRequestDeletionResult.FromModel(r.Result),
@@ -218,6 +219,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.CreateTakeOverRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type)
                         .WithUserIdentifier(userIdentifier)
                         .WithPassword(password),
@@ -246,6 +248,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.CreateTakeOverOpenIdConnectRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type)
                         .WithIdToken(idToken),
                     r => cb.Invoke(
@@ -272,6 +275,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.DeleteTakeOverRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzDeleteTakeOverSettingResult>(
@@ -349,6 +353,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.GetTakeOverRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzGetResult>(
@@ -397,6 +402,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.IssueTakeOverCodeRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzIssueTakeOverCodeResult>(
@@ -423,6 +429,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.DescribeTakeOversRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -451,6 +458,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.UpdateTakeOverRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type)
                         .WithOldPassword(oldPassword)
                         .WithPassword(password),
@@ -479,6 +487,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.CreatePlatformIdRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type)
                         .WithUserIdentifier(userIdentifier),
                     r => cb.Invoke(
@@ -505,6 +514,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.DeletePlatformIdRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzDeletePlatformIdSettingResult>(
@@ -531,6 +541,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.FindPlatformIdRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type)
                         .WithUserIdentifier(userIdentifier),
                     r => cb.Invoke(
@@ -557,6 +568,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.GetPlatformIdRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzGetPlatformIdResult>(
@@ -583,6 +595,7 @@ namespace Gs2.Unity.Gs2Account
                     new Gs2.Gs2Account.Request.DescribePlatformIdsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(

@@ -68,6 +68,7 @@ namespace Gs2.Unity.Gs2StateMachine
                     new Gs2.Gs2StateMachine.Request.DeleteStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatusName(statusName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2StateMachine.Result.EzDeleteResult>(
@@ -95,6 +96,7 @@ namespace Gs2.Unity.Gs2StateMachine
                     new Gs2.Gs2StateMachine.Request.EmitRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatusName(statusName)
                         .WithEventName(eventName)
                         .WithArgs(args),
@@ -122,6 +124,7 @@ namespace Gs2.Unity.Gs2StateMachine
                     new Gs2.Gs2StateMachine.Request.ExitStateMachineRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatusName(statusName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2StateMachine.Result.EzExitResult>(
@@ -147,6 +150,7 @@ namespace Gs2.Unity.Gs2StateMachine
                     new Gs2.Gs2StateMachine.Request.GetStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatusName(statusName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2StateMachine.Result.EzGetStatusResult>(
@@ -174,6 +178,7 @@ namespace Gs2.Unity.Gs2StateMachine
                     new Gs2.Gs2StateMachine.Request.DescribeStatusesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatus(status)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
@@ -202,6 +207,7 @@ namespace Gs2.Unity.Gs2StateMachine
                     new Gs2.Gs2StateMachine.Request.ReportRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatusName(statusName)
                         .WithEvents(events?.Select(v => {
                             return v?.ToModel();

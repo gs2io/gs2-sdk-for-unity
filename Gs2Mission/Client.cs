@@ -74,6 +74,7 @@ namespace Gs2.Unity.Gs2Mission
                             return v;
                         }).ToArray())
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -101,7 +102,8 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.EvaluateCompleteRequest()
                         .WithNamespaceName(namespaceName)
                         .WithMissionGroupName(missionGroupName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Mission.Result.EzEvaluateCompleteResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Mission.Result.EzEvaluateCompleteResult.FromModel(r.Result),
@@ -126,7 +128,8 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.GetCompleteRequest()
                         .WithNamespaceName(namespaceName)
                         .WithMissionGroupName(missionGroupName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Mission.Result.EzGetCompleteResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Mission.Result.EzGetCompleteResult.FromModel(r.Result),
@@ -152,6 +155,7 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.DescribeCompletesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -182,6 +186,7 @@ namespace Gs2.Unity.Gs2Mission
                         .WithMissionGroupName(missionGroupName)
                         .WithMissionTaskName(missionTaskName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -210,6 +215,7 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.DecreaseCounterRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCounterName(counterName)
                         .WithValue(value),
                     r => cb.Invoke(
@@ -236,6 +242,7 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.DeleteCounterRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCounterName(counterName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Mission.Result.EzDeleteCounterResult>(
@@ -261,6 +268,7 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.GetCounterRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCounterName(counterName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Mission.Result.EzGetCounterResult>(
@@ -287,6 +295,7 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.DescribeCountersRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -314,6 +323,7 @@ namespace Gs2.Unity.Gs2Mission
                     new Gs2.Gs2Mission.Request.ResetCounterRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCounterName(counterName)
                         .WithScopes(scopes?.Select(v => {
                             return v?.ToModel();

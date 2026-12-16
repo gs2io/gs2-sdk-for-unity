@@ -70,6 +70,7 @@ namespace Gs2.Unity.Gs2Gateway
                     new Gs2.Gs2Gateway.Request.SetUserIdRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithAllowConcurrentAccess(allowConcurrentAccess)
                         .WithSessionId(sessionId)
                         .WithForce(force),
@@ -95,7 +96,8 @@ namespace Gs2.Unity.Gs2Gateway
                 cb => _client.DeleteFirebaseToken(
                     new Gs2.Gs2Gateway.Request.DeleteFirebaseTokenRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Gateway.Result.EzDeleteFirebaseTokenResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Gateway.Result.EzDeleteFirebaseTokenResult.FromModel(r.Result),
@@ -118,7 +120,8 @@ namespace Gs2.Unity.Gs2Gateway
                 cb => _client.GetFirebaseToken(
                     new Gs2.Gs2Gateway.Request.GetFirebaseTokenRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Gateway.Result.EzGetFirebaseTokenResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Gateway.Result.EzGetFirebaseTokenResult.FromModel(r.Result),
@@ -144,6 +147,7 @@ namespace Gs2.Unity.Gs2Gateway
                     new Gs2.Gs2Gateway.Request.SetFirebaseTokenRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithToken(token)
                         .WithLocale(locale),
                     r => cb.Invoke(

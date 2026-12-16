@@ -112,7 +112,8 @@ namespace Gs2.Unity.Gs2Stamina
                     new Gs2.Gs2Stamina.Request.ApplyStaminaRequest()
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Stamina.Result.EzApplyResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Stamina.Result.EzApplyResult.FromModel(r.Result),
@@ -139,6 +140,7 @@ namespace Gs2.Unity.Gs2Stamina
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConsumeValue(consumeValue),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Stamina.Result.EzConsumeResult>(
@@ -164,7 +166,8 @@ namespace Gs2.Unity.Gs2Stamina
                     new Gs2.Gs2Stamina.Request.GetStaminaRequest()
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Stamina.Result.EzGetStaminaResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Stamina.Result.EzGetStaminaResult.FromModel(r.Result),
@@ -190,6 +193,7 @@ namespace Gs2.Unity.Gs2Stamina
                     new Gs2.Gs2Stamina.Request.DescribeStaminasRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -220,6 +224,7 @@ namespace Gs2.Unity.Gs2Stamina
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithKeyId(keyId)
                         .WithSignedStatusBody(signedStatusBody)
                         .WithSignedStatusSignature(signedStatusSignature),
@@ -251,6 +256,7 @@ namespace Gs2.Unity.Gs2Stamina
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithKeyId(keyId)
                         .WithSignedStatusBody(signedStatusBody)
                         .WithSignedStatusSignature(signedStatusSignature),
@@ -282,6 +288,7 @@ namespace Gs2.Unity.Gs2Stamina
                         .WithNamespaceName(namespaceName)
                         .WithStaminaName(staminaName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithKeyId(keyId)
                         .WithSignedStatusBody(signedStatusBody)
                         .WithSignedStatusSignature(signedStatusSignature),

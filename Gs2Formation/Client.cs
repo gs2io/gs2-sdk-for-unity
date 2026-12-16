@@ -112,7 +112,8 @@ namespace Gs2.Unity.Gs2Formation
                     new Gs2.Gs2Formation.Request.GetMoldRequest()
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzGetMoldResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Formation.Result.EzGetMoldResult.FromModel(r.Result),
@@ -138,6 +139,7 @@ namespace Gs2.Unity.Gs2Formation
                     new Gs2.Gs2Formation.Request.DescribeMoldsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -189,6 +191,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithIndex(index),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzDeleteFormResult>(
@@ -216,6 +219,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithIndex(index),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzGetFormResult>(
@@ -244,6 +248,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithIndex(index)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
@@ -273,6 +278,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -303,6 +309,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithIndex(index)
                         .WithSlots(slots?.Select(v => {
                             return v?.ToModel();
@@ -335,6 +342,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithMoldModelName(moldModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithIndex(index)
                         .WithSlots(slots?.Select(v => {
                             return v?.ToModel();
@@ -407,6 +415,7 @@ namespace Gs2.Unity.Gs2Formation
                     new Gs2.Gs2Formation.Request.DeletePropertyFormRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzDeletePropertyFormResult>(
@@ -434,6 +443,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithPropertyFormModelName(propertyFormModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Formation.Result.EzGetPropertyFormResult>(
@@ -462,6 +472,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithPropertyFormModelName(propertyFormModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId)
                         .WithKeyId(keyId),
                     r => cb.Invoke(
@@ -491,6 +502,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithPropertyFormModelName(propertyFormModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -521,6 +533,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithPropertyFormModelName(propertyFormModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId)
                         .WithSlots(slots?.Select(v => {
                             return v?.ToModel();
@@ -553,6 +566,7 @@ namespace Gs2.Unity.Gs2Formation
                         .WithNamespaceName(namespaceName)
                         .WithPropertyFormModelName(propertyFormModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId)
                         .WithSlots(slots?.Select(v => {
                             return v?.ToModel();

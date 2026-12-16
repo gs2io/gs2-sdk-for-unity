@@ -168,7 +168,8 @@ namespace Gs2.Unity.Gs2MegaField
                         .WithScopes(scopes?.Select(v => {
                             return v?.ToModel();
                         }).ToArray())
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2MegaField.Result.EzUpdateResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2MegaField.Result.EzUpdateResult.FromModel(r.Result),

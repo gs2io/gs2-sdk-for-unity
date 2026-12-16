@@ -112,6 +112,7 @@ namespace Gs2.Unity.Gs2SkillTree
                     new Gs2.Gs2SkillTree.Request.GetStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2SkillTree.Result.EzGetStatusResult>(
@@ -138,6 +139,7 @@ namespace Gs2.Unity.Gs2SkillTree
                     new Gs2.Gs2SkillTree.Request.ReleaseRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithNodeModelNames(nodeModelNames?.Select(v => {
                             return v;
                         }).ToArray())
@@ -166,6 +168,7 @@ namespace Gs2.Unity.Gs2SkillTree
                     new Gs2.Gs2SkillTree.Request.ResetRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2SkillTree.Result.EzResetResult>(

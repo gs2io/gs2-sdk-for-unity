@@ -70,7 +70,8 @@ namespace Gs2.Unity.Gs2Inbox
                         .WithMessageNames(messageNames?.Select(v => {
                             return v;
                         }).ToArray())
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inbox.Result.EzBatchReadResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inbox.Result.EzBatchReadResult.FromModel(r.Result),
@@ -95,6 +96,7 @@ namespace Gs2.Unity.Gs2Inbox
                     new Gs2.Gs2Inbox.Request.DeleteMessageRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithMessageName(messageName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inbox.Result.EzDeleteResult>(
@@ -120,7 +122,8 @@ namespace Gs2.Unity.Gs2Inbox
                     new Gs2.Gs2Inbox.Request.GetMessageRequest()
                         .WithNamespaceName(namespaceName)
                         .WithMessageName(messageName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inbox.Result.EzGetResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inbox.Result.EzGetResult.FromModel(r.Result),
@@ -147,6 +150,7 @@ namespace Gs2.Unity.Gs2Inbox
                     new Gs2.Gs2Inbox.Request.DescribeMessagesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithIsRead(isRead)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
@@ -174,7 +178,8 @@ namespace Gs2.Unity.Gs2Inbox
                     new Gs2.Gs2Inbox.Request.ReadMessageRequest()
                         .WithNamespaceName(namespaceName)
                         .WithMessageName(messageName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inbox.Result.EzReadResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inbox.Result.EzReadResult.FromModel(r.Result),
@@ -197,7 +202,8 @@ namespace Gs2.Unity.Gs2Inbox
                 cb => _restClient.ReceiveGlobalMessage(
                     new Gs2.Gs2Inbox.Request.ReceiveGlobalMessageRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Inbox.Result.EzReceiveGlobalMessageResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Inbox.Result.EzReceiveGlobalMessageResult.FromModel(r.Result),

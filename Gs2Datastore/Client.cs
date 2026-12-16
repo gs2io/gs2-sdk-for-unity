@@ -68,6 +68,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.DeleteDataObjectRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDataObjectName(dataObjectName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Datastore.Result.EzDeleteDataObjectResult>(
@@ -93,6 +94,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.DoneUploadRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDataObjectName(dataObjectName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Datastore.Result.EzDoneUploadResult>(
@@ -120,6 +122,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.DescribeDataObjectsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStatus(status)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
@@ -147,7 +150,8 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.PrepareDownloadRequest()
                         .WithNamespaceName(namespaceName)
                         .WithDataObjectId(dataObjectId)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Datastore.Result.EzPrepareDownloadResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Datastore.Result.EzPrepareDownloadResult.FromModel(r.Result),
@@ -197,7 +201,8 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.PrepareDownloadOwnDataRequest()
                         .WithNamespaceName(namespaceName)
                         .WithDataObjectName(dataObjectName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Datastore.Result.EzPrepareDownloadOwnDataResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Datastore.Result.EzPrepareDownloadOwnDataResult.FromModel(r.Result),
@@ -223,6 +228,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.PrepareReUploadRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDataObjectName(dataObjectName)
                         .WithContentType(contentType),
                     r => cb.Invoke(
@@ -253,6 +259,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.PrepareUploadRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithName(name)
                         .WithScope(scope)
                         .WithContentType(contentType)
@@ -308,6 +315,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.UpdateDataObjectRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithScope(scope)
                         .WithAllowUserIds(allowUserIds?.Select(v => {
                             return v;
@@ -338,6 +346,7 @@ namespace Gs2.Unity.Gs2Datastore
                     new Gs2.Gs2Datastore.Request.DescribeDataObjectHistoriesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDataObjectName(dataObjectName)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),

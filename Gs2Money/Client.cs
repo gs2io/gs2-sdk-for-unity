@@ -68,6 +68,7 @@ namespace Gs2.Unity.Gs2Money
                     new Gs2.Gs2Money.Request.GetWalletRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithSlot(slot),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money.Result.EzGetResult>(
@@ -95,6 +96,7 @@ namespace Gs2.Unity.Gs2Money
                     new Gs2.Gs2Money.Request.WithdrawRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithSlot(slot)
                         .WithCount(count)
                         .WithPaidOnly(paidOnly),

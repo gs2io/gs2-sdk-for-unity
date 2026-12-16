@@ -70,7 +70,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetGlobalRankingRankResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetGlobalRankingRankResult.FromModel(r.Result),
@@ -100,6 +101,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -172,7 +174,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetGlobalRankingReceivedRewardResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetGlobalRankingReceivedRewardResult.FromModel(r.Result),
@@ -202,6 +205,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -232,6 +236,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -261,7 +266,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetGlobalRankingScoreResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetGlobalRankingScoreResult.FromModel(r.Result),
@@ -289,6 +295,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -318,6 +325,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithScore(score)
                         .WithMetadata(metadata),
                     r => cb.Invoke(
@@ -348,7 +356,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithClusterName(clusterName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetClusterRankingRankResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetClusterRankingRankResult.FromModel(r.Result),
@@ -380,6 +389,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithClusterName(clusterName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -454,7 +464,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithClusterName(clusterName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetClusterRankingReceivedRewardResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetClusterRankingReceivedRewardResult.FromModel(r.Result),
@@ -486,6 +497,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithClusterName(clusterName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -518,6 +530,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithClusterName(clusterName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -549,7 +562,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithClusterName(clusterName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetClusterRankingScoreResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetClusterRankingScoreResult.FromModel(r.Result),
@@ -581,6 +595,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithClusterName(clusterName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -612,6 +627,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithClusterName(clusterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithScore(score)
                         .WithMetadata(metadata),
                     r => cb.Invoke(
@@ -640,6 +656,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetSubscribeResult>(
@@ -668,6 +685,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -696,7 +714,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetSubscribeRankingRankResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetSubscribeRankingRankResult.FromModel(r.Result),
@@ -726,6 +745,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithRankingName(rankingName)
                         .WithSeason(season)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -798,7 +818,8 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithSeason(season)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Ranking2.Result.EzGetSubscribeRankingScoreResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Ranking2.Result.EzGetSubscribeRankingScoreResult.FromModel(r.Result),
@@ -826,6 +847,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -855,6 +877,7 @@ namespace Gs2.Unity.Gs2Ranking2
                         .WithNamespaceName(namespaceName)
                         .WithRankingName(rankingName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithScore(score)
                         .WithMetadata(metadata),
                     r => cb.Invoke(

@@ -114,6 +114,7 @@ namespace Gs2.Unity.Gs2Enchant
                         .WithNamespaceName(namespaceName)
                         .WithParameterName(parameterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Enchant.Result.EzGetBalanceParameterStatusResult>(
@@ -142,6 +143,7 @@ namespace Gs2.Unity.Gs2Enchant
                         .WithNamespaceName(namespaceName)
                         .WithParameterName(parameterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -214,6 +216,7 @@ namespace Gs2.Unity.Gs2Enchant
                         .WithNamespaceName(namespaceName)
                         .WithParameterName(parameterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Enchant.Result.EzGetRarityParameterStatusResult>(
@@ -242,6 +245,7 @@ namespace Gs2.Unity.Gs2Enchant
                         .WithNamespaceName(namespaceName)
                         .WithParameterName(parameterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -273,6 +277,7 @@ namespace Gs2.Unity.Gs2Enchant
                         .WithNamespaceName(namespaceName)
                         .WithParameterName(parameterName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId)
                         .WithVerifyType(verifyType)
                         .WithParameterValueName(parameterValueName)

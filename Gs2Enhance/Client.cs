@@ -154,7 +154,8 @@ namespace Gs2.Unity.Gs2Enhance
                 cb => _restClient.DeleteProgress(
                     new Gs2.Gs2Enhance.Request.DeleteProgressRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Enhance.Result.EzDeleteProgressResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Enhance.Result.EzDeleteProgressResult.FromModel(r.Result),
@@ -179,6 +180,7 @@ namespace Gs2.Unity.Gs2Enhance
                     new Gs2.Gs2Enhance.Request.EndRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -204,7 +206,8 @@ namespace Gs2.Unity.Gs2Enhance
                 cb => _client.GetProgress(
                     new Gs2.Gs2Enhance.Request.GetProgressRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Enhance.Result.EzGetProgressResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Enhance.Result.EzGetProgressResult.FromModel(r.Result),
@@ -238,6 +241,7 @@ namespace Gs2.Unity.Gs2Enhance
                             return v?.ToModel();
                         }).ToArray())
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithForce(force)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
@@ -270,6 +274,7 @@ namespace Gs2.Unity.Gs2Enhance
                         .WithNamespaceName(namespaceName)
                         .WithRateName(rateName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetItemSetId(targetItemSetId)
                         .WithMaterials(materials?.Select(v => {
                             return v?.ToModel();
@@ -307,6 +312,7 @@ namespace Gs2.Unity.Gs2Enhance
                         .WithNamespaceName(namespaceName)
                         .WithRateName(rateName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetItemSetId(targetItemSetId)
                         .WithMaterials(materials?.Select(v => {
                             return v;

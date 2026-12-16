@@ -69,6 +69,7 @@ namespace Gs2.Unity.Gs2Lottery
                     new Gs2.Gs2Lottery.Request.DescribeBoxesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -95,7 +96,8 @@ namespace Gs2.Unity.Gs2Lottery
                     new Gs2.Gs2Lottery.Request.GetBoxRequest()
                         .WithNamespaceName(namespaceName)
                         .WithPrizeTableName(prizeTableName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Lottery.Result.EzGetBoxResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Lottery.Result.EzGetBoxResult.FromModel(r.Result),
@@ -120,7 +122,8 @@ namespace Gs2.Unity.Gs2Lottery
                     new Gs2.Gs2Lottery.Request.ResetBoxRequest()
                         .WithNamespaceName(namespaceName)
                         .WithPrizeTableName(prizeTableName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Lottery.Result.EzResetBoxResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Lottery.Result.EzResetBoxResult.FromModel(r.Result),
@@ -145,7 +148,8 @@ namespace Gs2.Unity.Gs2Lottery
                     new Gs2.Gs2Lottery.Request.DescribeProbabilitiesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithLotteryName(lotteryName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Lottery.Result.EzListProbabilitiesResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Lottery.Result.EzListProbabilitiesResult.FromModel(r.Result),

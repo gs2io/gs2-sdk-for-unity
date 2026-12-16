@@ -114,6 +114,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildName(guildName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzAssumeResult>(
@@ -141,6 +142,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithMembers(members?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -180,6 +182,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDisplayName(displayName)
                         .WithAttribute1(attribute1)
                         .WithAttribute2(attribute2)
@@ -217,7 +220,8 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.DeleteGuildRequest()
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzDeleteGuildResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Guild.Result.EzDeleteGuildResult.FromModel(r.Result),
@@ -244,6 +248,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzDeleteMemberFromGuildResult>(
@@ -271,6 +276,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildName(guildName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzGetGuildResult>(
@@ -306,6 +312,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.SearchGuildsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDisplayName(displayName)
                         .WithAttributes1(attributes1?.Select(v => {
                             return v;
@@ -364,6 +371,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDisplayName(displayName)
                         .WithAttribute1(attribute1)
                         .WithAttribute2(attribute2)
@@ -403,6 +411,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId)
                         .WithRoleName(roleName),
                     r => cb.Invoke(
@@ -430,6 +439,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.AcceptRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithFromUserId(fromUserId),
                     r => cb.Invoke(
@@ -457,6 +467,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.GetReceiveRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithFromUserId(fromUserId),
                     r => cb.Invoke(
@@ -485,6 +496,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.DescribeReceiveRequestsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
@@ -513,6 +525,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.RejectRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithFromUserId(fromUserId),
                     r => cb.Invoke(
@@ -540,6 +553,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.DeleteRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithTargetGuildName(targetGuildName),
                     r => cb.Invoke(
@@ -567,6 +581,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.GetSendRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithTargetGuildName(targetGuildName),
                     r => cb.Invoke(
@@ -595,6 +610,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.DescribeSendRequestsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
@@ -624,6 +640,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.SendRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithTargetGuildName(targetGuildName)
                         .WithMetadata(metadata),
@@ -652,6 +669,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.GetJoinedGuildRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithGuildName(guildName),
                     r => cb.Invoke(
@@ -680,6 +698,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.DescribeJoinedGuildsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
@@ -711,6 +730,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithGuildModelName(guildModelName)
                         .WithGuildName(guildName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithMetadata(metadata),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzUpdateMemberMetadataResult>(
@@ -737,6 +757,7 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.WithdrawalRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithGuildModelName(guildModelName)
                         .WithGuildName(guildName),
                     r => cb.Invoke(
@@ -765,6 +786,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithUserId(userId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzAddIgnoreUserResult>(
@@ -792,6 +814,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithUserId(userId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzDeleteIgnoreUserResult>(
@@ -819,6 +842,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithUserId(userId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzGetIgnoreUserResult>(
@@ -847,6 +871,7 @@ namespace Gs2.Unity.Gs2Guild
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -873,7 +898,8 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.GetLastGuildMasterActivityRequest()
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzGetLastGuildMasterActivityResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Guild.Result.EzGetLastGuildMasterActivityResult.FromModel(r.Result),
@@ -898,7 +924,8 @@ namespace Gs2.Unity.Gs2Guild
                     new Gs2.Gs2Guild.Request.PromoteSeniorMemberRequest()
                         .WithNamespaceName(namespaceName)
                         .WithGuildModelName(guildModelName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Guild.Result.EzPromoteSeniorMemberResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Guild.Result.EzPromoteSeniorMemberResult.FromModel(r.Result),

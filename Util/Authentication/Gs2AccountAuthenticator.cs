@@ -169,6 +169,10 @@ namespace Gs2.Unity.Util
                     connection.RestSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                     connection.WebSocketSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                 }
+                // The version proof, when the namespace enforces the version check on all APIs.
+                if (!string.IsNullOrEmpty(checkVersionResult.NewContextStack)) {
+                    connection.RestSession.DefaultContextStack = checkVersionResult.NewContextStack;
+                }
                 if (checkVersionResult.Errors.Length > 0) {
                     this.onDetectVersionUp.Invoke(checkVersionResult.Errors.Select(EzStatus.FromModel).ToArray());
                     
@@ -301,6 +305,10 @@ namespace Gs2.Unity.Util
                     if (checkVersionResult.ProjectToken != null) {
                         connection.RestSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                         connection.WebSocketSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
+                    }
+                    // The version proof, when the namespace enforces the version check on all APIs.
+                    if (!string.IsNullOrEmpty(checkVersionResult.NewContextStack)) {
+                        connection.RestSession.DefaultContextStack = checkVersionResult.NewContextStack;
                     }
                     if (checkVersionResult.Errors.Length > 0) {
                         this.onDetectVersionUp.Invoke(checkVersionResult.Errors.Select(EzStatus.FromModel).ToArray());

@@ -113,6 +113,7 @@ namespace Gs2.Unity.Gs2Version
                     new Gs2.Gs2Version.Request.AcceptRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithVersionName(versionName)
                         .WithVersion(version?.ToModel()),
                     r => cb.Invoke(
@@ -139,6 +140,7 @@ namespace Gs2.Unity.Gs2Version
                     new Gs2.Gs2Version.Request.DeleteAcceptVersionRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithVersionName(versionName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Version.Result.EzDeleteResult>(
@@ -164,6 +166,7 @@ namespace Gs2.Unity.Gs2Version
                     new Gs2.Gs2Version.Request.GetAcceptVersionRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithVersionName(versionName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Version.Result.EzGetResult>(
@@ -190,6 +193,7 @@ namespace Gs2.Unity.Gs2Version
                     new Gs2.Gs2Version.Request.DescribeAcceptVersionsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -217,6 +221,7 @@ namespace Gs2.Unity.Gs2Version
                     new Gs2.Gs2Version.Request.RejectRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithVersionName(versionName)
                         .WithVersion(version?.ToModel()),
                     r => cb.Invoke(
@@ -243,15 +248,23 @@ namespace Gs2.Unity.Gs2Version
                     new Gs2.Gs2Version.Request.CheckVersionRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetVersions(targetVersions?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
-                    r => cb.Invoke(
-                        new AsyncResult<Gs2.Unity.Gs2Version.Result.EzCheckVersionResult>(
-                            r.Result == null ? null : Gs2.Unity.Gs2Version.Result.EzCheckVersionResult.FromModel(r.Result),
-                            r.Error
-                        )
-                    )
+                    r => {
+                        // すべての API でバージョンチェックを強制するネームスペースでは、結果のコンテキストスタックに
+                        // 証明が入っている。認証器と同じくセッションに置き、以後の要求に付ける。
+                        if (!string.IsNullOrEmpty(r.Result?.NewContextStack)) {
+                            _connection.RestSession.DefaultContextStack = r.Result.NewContextStack;
+                        }
+                        cb.Invoke(
+                            new AsyncResult<Gs2.Unity.Gs2Version.Result.EzCheckVersionResult>(
+                                r.Result == null ? null : Gs2.Unity.Gs2Version.Result.EzCheckVersionResult.FromModel(r.Result),
+                                r.Error
+                            )
+                        );
+                    }
                 )
             );
 		}

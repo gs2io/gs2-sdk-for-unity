@@ -112,7 +112,8 @@ namespace Gs2.Unity.Gs2Idle
                     new Gs2.Gs2Idle.Request.GetStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Idle.Result.EzGetStatusResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Idle.Result.EzGetStatusResult.FromModel(r.Result),
@@ -138,6 +139,7 @@ namespace Gs2.Unity.Gs2Idle
                     new Gs2.Gs2Idle.Request.DescribeStatusesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -164,7 +166,8 @@ namespace Gs2.Unity.Gs2Idle
                     new Gs2.Gs2Idle.Request.PredictionRequest()
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Idle.Result.EzPredictionResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Idle.Result.EzPredictionResult.FromModel(r.Result),
@@ -189,7 +192,8 @@ namespace Gs2.Unity.Gs2Idle
                     new Gs2.Gs2Idle.Request.ReceiveRequest()
                         .WithNamespaceName(namespaceName)
                         .WithCategoryName(categoryName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Idle.Result.EzReceiveResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Idle.Result.EzReceiveResult.FromModel(r.Result),

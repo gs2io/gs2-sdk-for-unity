@@ -114,6 +114,7 @@ namespace Gs2.Unity.Gs2SerialKey
                     new Gs2.Gs2SerialKey.Request.UseRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCode(code),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2SerialKey.Result.EzUseSerialCodeResult>(

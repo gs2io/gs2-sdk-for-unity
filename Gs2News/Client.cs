@@ -66,7 +66,8 @@ namespace Gs2.Unity.Gs2News
                 cb => _restClient.WantGrant(
                     new Gs2.Gs2News.Request.WantGrantRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2News.Result.EzGetContentsUrlResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2News.Result.EzGetContentsUrlResult.FromModel(r.Result),
@@ -89,7 +90,8 @@ namespace Gs2.Unity.Gs2News
                 cb => _restClient.DescribeNews(
                     new Gs2.Gs2News.Request.DescribeNewsRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2News.Result.EzListNewsesResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2News.Result.EzListNewsesResult.FromModel(r.Result),

@@ -38,6 +38,8 @@ namespace Gs2.Editor.ResourceTree.Gs2Version.Editor
                 EditorGUI.indentLevel--;
             }
             EditorGUILayout.TextField("AssumeUserId", item.AssumeUserId);
+            EditorGUILayout.TextField("EnforceOnAllRequests", item.EnforceOnAllRequests?.ToString());
+            EditorGUILayout.TextField("EnforcementExemptSecurityPolicyId", item.EnforcementExemptSecurityPolicyId);
             if (item.AcceptVersionScript == null) {
                 EditorGUILayout.TextField("AcceptVersionScript", "");
             }

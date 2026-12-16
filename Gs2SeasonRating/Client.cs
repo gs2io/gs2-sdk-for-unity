@@ -117,6 +117,7 @@ namespace Gs2.Unity.Gs2SeasonRating
                         .WithSeasonName(seasonName)
                         .WithSessionName(sessionName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithNumberOfPlayer(numberOfPlayer)
                         .WithKeyId(keyId),
                     r => cb.Invoke(

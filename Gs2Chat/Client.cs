@@ -72,6 +72,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithNamespaceName(namespaceName)
                         .WithName(name)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithMetadata(metadata)
                         .WithPassword(password)
                         .WithWhiteListUserIds(whiteListUserIds?.Select(v => {
@@ -101,7 +102,8 @@ namespace Gs2.Unity.Gs2Chat
                     new Gs2.Gs2Chat.Request.DeleteRoomRequest()
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Chat.Result.EzDeleteRoomResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Chat.Result.EzDeleteRoomResult.FromModel(r.Result),
@@ -153,6 +155,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithRoomName(roomName)
                         .WithMessageName(messageName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPassword(password),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Chat.Result.EzGetMessageResult>(
@@ -183,6 +186,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithLimit(limit)
                         .WithPassword(password)
                         .WithCategory(category)
@@ -216,6 +220,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStartAt(startAt)
                         .WithLimit(limit)
                         .WithPassword(password)
@@ -248,6 +253,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCategory(category)
                         .WithMetadata(metadata)
                         .WithPassword(password),
@@ -277,6 +283,7 @@ namespace Gs2.Unity.Gs2Chat
                     new Gs2.Gs2Chat.Request.DescribeSubscribesRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit)
                         .WithRoomNamePrefix(roomNamePrefix),
@@ -308,6 +315,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithNotificationTypes(notificationTypes?.Select(v => {
                             return v?.ToModel();
                         }).ToArray())
@@ -337,7 +345,8 @@ namespace Gs2.Unity.Gs2Chat
                     new Gs2.Gs2Chat.Request.UnsubscribeRequest()
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Chat.Result.EzUnsubscribeResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Chat.Result.EzUnsubscribeResult.FromModel(r.Result),
@@ -364,6 +373,7 @@ namespace Gs2.Unity.Gs2Chat
                         .WithNamespaceName(namespaceName)
                         .WithRoomName(roomName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithNotificationTypes(notificationTypes?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -392,6 +402,7 @@ namespace Gs2.Unity.Gs2Chat
                     new Gs2.Gs2Chat.Request.DescribePostBansRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(

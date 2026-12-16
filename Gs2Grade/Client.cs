@@ -114,6 +114,7 @@ namespace Gs2.Unity.Gs2Grade
                         .WithNamespaceName(namespaceName)
                         .WithGradeName(gradeName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Grade.Result.EzApplyRankCapResult>(
@@ -141,6 +142,7 @@ namespace Gs2.Unity.Gs2Grade
                         .WithNamespaceName(namespaceName)
                         .WithGradeName(gradeName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPropertyId(propertyId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Grade.Result.EzGetStatusResult>(
@@ -169,6 +171,7 @@ namespace Gs2.Unity.Gs2Grade
                         .WithNamespaceName(namespaceName)
                         .WithGradeName(gradeName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(

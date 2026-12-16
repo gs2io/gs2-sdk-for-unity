@@ -72,7 +72,8 @@ namespace Gs2.Unity.Gs2Log
                             return v?.ToModel();
                         }).ToArray())
                         .WithPayload(payload)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Log.Result.EzSendInGameLogResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Log.Result.EzSendInGameLogResult.FromModel(r.Result),

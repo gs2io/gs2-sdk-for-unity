@@ -66,7 +66,8 @@ namespace Gs2.Unity.Gs2JobQueue
                 cb => _restClient.Run(
                     new Gs2.Gs2JobQueue.Request.RunRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2JobQueue.Result.EzRunResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2JobQueue.Result.EzRunResult.FromModel(r.Result),
@@ -92,6 +93,7 @@ namespace Gs2.Unity.Gs2JobQueue
                     new Gs2.Gs2JobQueue.Request.GetJobResultRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithJobName(jobName)
                         .WithTryNumber(tryNumber),
                     r => cb.Invoke(

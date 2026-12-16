@@ -71,6 +71,7 @@ namespace Gs2.Unity.Gs2LoginReward
                         .WithNamespaceName(namespaceName)
                         .WithBonusModelName(bonusModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithStepNumber(stepNumber)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
@@ -101,6 +102,7 @@ namespace Gs2.Unity.Gs2LoginReward
                         .WithNamespaceName(namespaceName)
                         .WithBonusModelName(bonusModelName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -172,7 +174,8 @@ namespace Gs2.Unity.Gs2LoginReward
                     new Gs2.Gs2LoginReward.Request.GetReceiveStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithBonusModelName(bonusModelName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2LoginReward.Result.EzGetReceiveStatusResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2LoginReward.Result.EzGetReceiveStatusResult.FromModel(r.Result),
@@ -195,7 +198,8 @@ namespace Gs2.Unity.Gs2LoginReward
                 cb => _restClient.DescribeReceiveStatuses(
                     new Gs2.Gs2LoginReward.Request.DescribeReceiveStatusesRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2LoginReward.Result.EzListReceiveStatussResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2LoginReward.Result.EzListReceiveStatussResult.FromModel(r.Result),

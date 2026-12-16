@@ -72,6 +72,7 @@ namespace Gs2.Unity.Gs2Showcase
                         .WithNamespaceName(namespaceName)
                         .WithShowcaseName(showcaseName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDisplayItemId(displayItemId)
                         .WithQuantity(quantity)
                         .WithConfig(config?.Select(v => {
@@ -101,6 +102,7 @@ namespace Gs2.Unity.Gs2Showcase
                     new Gs2.Gs2Showcase.Request.GetShowcaseRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithShowcaseName(showcaseName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Showcase.Result.EzGetShowcaseResult>(
@@ -127,6 +129,7 @@ namespace Gs2.Unity.Gs2Showcase
                     new Gs2.Gs2Showcase.Request.GetRandomDisplayItemRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithShowcaseName(showcaseName)
                         .WithDisplayItemName(displayItemName),
                     r => cb.Invoke(
@@ -153,6 +156,7 @@ namespace Gs2.Unity.Gs2Showcase
                     new Gs2.Gs2Showcase.Request.DescribeRandomDisplayItemsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithShowcaseName(showcaseName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Showcase.Result.EzListRandomShowcaseDisplayItemsResult>(
@@ -182,6 +186,7 @@ namespace Gs2.Unity.Gs2Showcase
                         .WithNamespaceName(namespaceName)
                         .WithShowcaseName(showcaseName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithDisplayItemName(displayItemName)
                         .WithQuantity(quantity)
                         .WithConfig(config?.Select(v => {

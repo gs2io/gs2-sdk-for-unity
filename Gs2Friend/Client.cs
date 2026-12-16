@@ -66,7 +66,8 @@ namespace Gs2.Unity.Gs2Friend
                 cb => _client.GetProfile(
                     new Gs2.Gs2Friend.Request.GetProfileRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzGetProfileResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Friend.Result.EzGetProfileResult.FromModel(r.Result),
@@ -116,6 +117,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.UpdateProfileRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPublicProfile(publicProfile)
                         .WithFollowerProfile(followerProfile)
                         .WithFriendProfile(friendProfile),
@@ -145,6 +147,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.DescribeFollowsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithWithProfile(withProfile)
                         .WithLimit(limit)
                         .WithPageToken(pageToken),
@@ -172,6 +175,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.FollowRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzFollowResult>(
@@ -198,6 +202,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.GetFollowRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithWithProfile(withProfile)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
@@ -224,6 +229,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.UnfollowRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzUnfollowResult>(
@@ -249,6 +255,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.DeleteFriendRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzDeleteFriendResult>(
@@ -276,6 +283,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.DescribeFriendsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithWithProfile(withProfile)
                         .WithLimit(limit)
                         .WithPageToken(pageToken),
@@ -304,6 +312,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.GetFriendRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId)
                         .WithWithProfile(withProfile),
                     r => cb.Invoke(
@@ -330,6 +339,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.DeleteRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzDeleteRequestResult>(
@@ -355,6 +365,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.DescribeSendRequestsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithWithProfile(withProfile),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzDescribeSendRequestsResult>(
@@ -381,6 +392,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.GetSendRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId)
                         .WithWithProfile(withProfile),
                     r => cb.Invoke(
@@ -408,6 +420,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.SendRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId)
                         .WithWithProfile(withProfile),
                     r => cb.Invoke(
@@ -434,6 +447,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.AcceptRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithFromUserId(fromUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzAcceptResult>(
@@ -459,6 +473,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.DescribeReceiveRequestsRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithWithProfile(withProfile),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzDescribeReceiveRequestsResult>(
@@ -485,6 +500,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.GetReceiveRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithFromUserId(fromUserId)
                         .WithWithProfile(withProfile),
                     r => cb.Invoke(
@@ -511,6 +527,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.RejectRequestRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithFromUserId(fromUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzRejectResult>(
@@ -534,7 +551,8 @@ namespace Gs2.Unity.Gs2Friend
                 cb => _restClient.ApplyBlackList(
                     new Gs2.Gs2Friend.Request.ApplyBlackListRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzApplyBlackListResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Friend.Result.EzApplyBlackListResult.FromModel(r.Result),
@@ -557,7 +575,8 @@ namespace Gs2.Unity.Gs2Friend
                 cb => _restClient.DescribeBlackList(
                     new Gs2.Gs2Friend.Request.DescribeBlackListRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzGetBlackListResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Friend.Result.EzGetBlackListResult.FromModel(r.Result),
@@ -582,6 +601,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.RegisterBlackListRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzRegisterBlackListResult>(
@@ -607,6 +627,7 @@ namespace Gs2.Unity.Gs2Friend
                     new Gs2.Gs2Friend.Request.UnregisterBlackListRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTargetUserId(targetUserId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Friend.Result.EzUnregisterBlackListResult>(

@@ -68,6 +68,7 @@ namespace Gs2.Unity.Gs2Exchange
                     new Gs2.Gs2Exchange.Request.AcquireRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithAwaitName(awaitName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzAcquireResult>(
@@ -94,6 +95,7 @@ namespace Gs2.Unity.Gs2Exchange
                     new Gs2.Gs2Exchange.Request.CancelAwaitRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithAwaitName(awaitName)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
@@ -122,6 +124,7 @@ namespace Gs2.Unity.Gs2Exchange
                     new Gs2.Gs2Exchange.Request.DeleteAwaitRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithAwaitName(awaitName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzDeleteAwaitResult>(
@@ -147,6 +150,7 @@ namespace Gs2.Unity.Gs2Exchange
                     new Gs2.Gs2Exchange.Request.GetAwaitRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithAwaitName(awaitName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzGetAwaitResult>(
@@ -174,6 +178,7 @@ namespace Gs2.Unity.Gs2Exchange
                         .WithNamespaceName(namespaceName)
                         .WithRateName(rateName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Exchange.Result.EzListAwaitsResult>(
@@ -290,6 +295,7 @@ namespace Gs2.Unity.Gs2Exchange
                         .WithNamespaceName(namespaceName)
                         .WithRateName(rateName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCount(count)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
@@ -321,6 +327,7 @@ namespace Gs2.Unity.Gs2Exchange
                         .WithNamespaceName(namespaceName)
                         .WithRateName(rateName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithCount(count)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();

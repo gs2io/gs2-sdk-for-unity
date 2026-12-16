@@ -133,7 +133,8 @@ namespace Gs2.Unity.Gs2Distributor
                 cb => _restClient.FreezeMasterData(
                     new Gs2.Gs2Distributor.Request.FreezeMasterDataRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Distributor.Result.EzFreezeMasterDataResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Distributor.Result.EzFreezeMasterDataResult.FromModel(r.Result),
@@ -160,6 +161,7 @@ namespace Gs2.Unity.Gs2Distributor
                     new Gs2.Gs2Distributor.Request.FreezeMasterDataBySignedTimestampRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithBody(body)
                         .WithSignature(signature)
                         .WithKeyId(keyId),
@@ -389,6 +391,7 @@ namespace Gs2.Unity.Gs2Distributor
                 cb => _restClient.SetTransactionDefaultConfig(
                     new Gs2.Gs2Distributor.Request.SetTransactionDefaultConfigRequest()
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithConfig(config?.Select(v => {
                             return v?.ToModel();
                         }).ToArray()),
@@ -415,6 +418,7 @@ namespace Gs2.Unity.Gs2Distributor
                 cb => _restClient.DescribeUserData(
                     new Gs2.Gs2Distributor.Request.DescribeUserDataRequest()
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithPageToken(pageToken)
                         .WithLimit(limit),
                     r => cb.Invoke(
@@ -441,6 +445,7 @@ namespace Gs2.Unity.Gs2Distributor
                     new Gs2.Gs2Distributor.Request.GetStampSheetResultRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTransactionId(transactionId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Distributor.Result.EzGetStampSheetResultResult>(
@@ -466,6 +471,7 @@ namespace Gs2.Unity.Gs2Distributor
                     new Gs2.Gs2Distributor.Request.GetTransactionResultRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithTransactionId(transactionId),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Distributor.Result.EzGetTransactionResultResult>(

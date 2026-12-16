@@ -68,6 +68,7 @@ namespace Gs2.Unity.Gs2Money2
                     new Gs2.Gs2Money2.Request.GetWalletRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithSlot(slot),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money2.Result.EzGetResult>(
@@ -91,7 +92,8 @@ namespace Gs2.Unity.Gs2Money2
                 cb => _restClient.DescribeWallets(
                     new Gs2.Gs2Money2.Request.DescribeWalletsRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money2.Result.EzListResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Money2.Result.EzListResult.FromModel(r.Result),
@@ -118,6 +120,7 @@ namespace Gs2.Unity.Gs2Money2
                     new Gs2.Gs2Money2.Request.WithdrawRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithSlot(slot)
                         .WithWithdrawCount(withdrawCount)
                         .WithPaidOnly(paidOnly),
@@ -145,6 +148,7 @@ namespace Gs2.Unity.Gs2Money2
                     new Gs2.Gs2Money2.Request.AllocateSubscriptionStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithReceipt(receipt),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money2.Result.EzAllocateSubscriptionStatusResult>(
@@ -170,6 +174,7 @@ namespace Gs2.Unity.Gs2Money2
                     new Gs2.Gs2Money2.Request.GetSubscriptionStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithContentName(contentName),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money2.Result.EzGetSubscriptionStatusResult>(
@@ -193,7 +198,8 @@ namespace Gs2.Unity.Gs2Money2
                 cb => _restClient.DescribeSubscriptionStatuses(
                     new Gs2.Gs2Money2.Request.DescribeSubscriptionStatusesRequest()
                         .WithNamespaceName(namespaceName)
-                        .WithAccessToken(session.AccessToken.Token),
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money2.Result.EzListSubscriptionStatusesResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Money2.Result.EzListSubscriptionStatusesResult.FromModel(r.Result),
@@ -218,6 +224,7 @@ namespace Gs2.Unity.Gs2Money2
                     new Gs2.Gs2Money2.Request.TakeoverSubscriptionStatusRequest()
                         .WithNamespaceName(namespaceName)
                         .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithReceipt(receipt),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Money2.Result.EzTakeOverSubscriptionStatusResult>(
