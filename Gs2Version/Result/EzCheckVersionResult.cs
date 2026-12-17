@@ -49,6 +49,10 @@ namespace Gs2.Unity.Gs2Version.Result
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public List<Gs2.Unity.Gs2Version.Model.EzMaintenance> Maintenances;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public string NewContextStack;
 
         public static EzCheckVersionResult FromModel(Gs2.Gs2Version.Result.CheckVersionResult model)
@@ -60,6 +64,9 @@ namespace Gs2.Unity.Gs2Version.Result
                 }).ToList(),
                 Errors = model.Errors == null ? new List<Gs2.Unity.Gs2Version.Model.EzStatus>() : model.Errors.Select(v => {
                     return Gs2.Unity.Gs2Version.Model.EzStatus.FromModel(v);
+                }).ToList(),
+                Maintenances = model.Maintenances == null ? new List<Gs2.Unity.Gs2Version.Model.EzMaintenance>() : model.Maintenances.Select(v => {
+                    return Gs2.Unity.Gs2Version.Model.EzMaintenance.FromModel(v);
                 }).ToList(),
                 NewContextStack = model.NewContextStack == null ? null : model.NewContextStack,
             };

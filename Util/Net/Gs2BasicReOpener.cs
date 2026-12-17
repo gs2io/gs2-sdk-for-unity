@@ -34,6 +34,14 @@ namespace Gs2.Unity.Util
         
     }
 
+    /// <summary>
+    /// The GS2-Version maintenances running at the version check (CheckVersion's maintenances).
+    /// </summary>
+    public class DetectMaintenanceEvent : UnityEvent<EzMaintenance[]>
+    {
+
+    }
+
     [Obsolete("")]
     public class Gs2BasicReopener : IReopener
     {

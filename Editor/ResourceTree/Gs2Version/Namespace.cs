@@ -41,7 +41,8 @@ namespace Gs2.Editor.ResourceTree.Gs2Version
             this.icon = EditorGUIUtility.ObjectContent(null, typeof(GameObject)).image.ToTexture2D();
             this.displayName = item.Name;
             this.children = new TreeViewItem[] {
-                new VersionModelHolder(++id, this)
+                new VersionModelHolder(++id, this),
+                new MaintenanceModelHolder(++id, this)
             }.ToList();
             this._item = item;
         }

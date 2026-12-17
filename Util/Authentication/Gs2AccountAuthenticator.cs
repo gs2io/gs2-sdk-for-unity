@@ -36,6 +36,10 @@ namespace Gs2.Unity.Util
         internal string password;
         
         public DetectVersionUpEvent onDetectVersionUp = new DetectVersionUpEvent();
+        // Called with the maintenances running at the version check (also those that stop only some APIs,
+        // so the game can hide the features they stop). If one stops all APIs, the authentication fails
+        // with MaintenanceException.
+        public DetectMaintenanceEvent onDetectMaintenance = new DetectMaintenanceEvent();
 
         [Obsolete("Migration to Gs2AccountAuthenticator(AccountSetting, GatewaySetting, VersionSetting)")]
         public Gs2AccountAuthenticator(
@@ -169,9 +173,13 @@ namespace Gs2.Unity.Util
                     connection.RestSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                     connection.WebSocketSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                 }
-                // The version proof, when the namespace enforces the version check on all APIs.
+                // The version proof, when the namespace enforces the version check on all APIs or has maintenances.
                 if (!string.IsNullOrEmpty(checkVersionResult.NewContextStack)) {
                     connection.RestSession.DefaultContextStack = checkVersionResult.NewContextStack;
+                }
+                var maintenances = checkVersionResult.Maintenances ?? new Gs2.Gs2Version.Model.Maintenance[0];
+                if (maintenances.Length > 0) {
+                    this.onDetectMaintenance.Invoke(maintenances.Select(EzMaintenance.FromModel).ToArray());
                 }
                 if (checkVersionResult.Errors.Length > 0) {
                     this.onDetectVersionUp.Invoke(checkVersionResult.Errors.Select(EzStatus.FromModel).ToArray());
@@ -181,6 +189,16 @@ namespace Gs2.Unity.Util
                             new RequestError {
                                 Component = "version",
                                 Message = "version.version.check.error.failed",
+                            }
+                        }
+                    );
+                }
+                if (maintenances.Any(v => v.StopsAllApis ?? false)) {
+                    throw new MaintenanceException(
+                        new[] {
+                            new RequestError {
+                                Component = "version",
+                                Message = "version.maintenance.check.error.maintenance",
                             }
                         }
                     );
@@ -306,9 +324,13 @@ namespace Gs2.Unity.Util
                         connection.RestSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                         connection.WebSocketSession.Credential.ProjectToken = checkVersionResult.ProjectToken;
                     }
-                    // The version proof, when the namespace enforces the version check on all APIs.
+                    // The version proof, when the namespace enforces the version check on all APIs or has maintenances.
                     if (!string.IsNullOrEmpty(checkVersionResult.NewContextStack)) {
                         connection.RestSession.DefaultContextStack = checkVersionResult.NewContextStack;
+                    }
+                    var maintenances = checkVersionResult.Maintenances ?? new Gs2.Gs2Version.Model.Maintenance[0];
+                    if (maintenances.Length > 0) {
+                        this.onDetectMaintenance.Invoke(maintenances.Select(EzMaintenance.FromModel).ToArray());
                     }
                     if (checkVersionResult.Errors.Length > 0) {
                         this.onDetectVersionUp.Invoke(checkVersionResult.Errors.Select(EzStatus.FromModel).ToArray());
@@ -319,6 +341,19 @@ namespace Gs2.Unity.Util
                                     new RequestError {
                                         Component = "version",
                                         Message = "version.version.check.error.failed",
+                                    }
+                                }
+                            )
+                        );
+                        yield break;
+                    }
+                    if (maintenances.Any(v => v.StopsAllApis ?? false)) {
+                        result.OnError(
+                            new MaintenanceException(
+                                new[] {
+                                    new RequestError {
+                                        Component = "version",
+                                        Message = "version.maintenance.check.error.maintenance",
                                     }
                                 }
                             )

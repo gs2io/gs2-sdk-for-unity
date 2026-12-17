@@ -63,6 +63,7 @@ namespace Gs2.Unity.Gs2Version.Domain.Model
         public string? ProjectToken => _domain.ProjectToken;
         public Gs2.Unity.Gs2Version.Model.EzStatus[] Warnings => _domain.Warnings.Select(Gs2.Unity.Gs2Version.Model.EzStatus.FromModel).ToArray();
         public Gs2.Unity.Gs2Version.Model.EzStatus[] Errors => _domain.Errors.Select(Gs2.Unity.Gs2Version.Model.EzStatus.FromModel).ToArray();
+        public Gs2.Unity.Gs2Version.Model.EzMaintenance[] Maintenances => _domain.Maintenances.Select(Gs2.Unity.Gs2Version.Model.EzMaintenance.FromModel).ToArray();
         public string? Body => _domain.Body;
         public string? Signature => _domain.Signature;
         public string NamespaceName => _domain?.NamespaceName;
