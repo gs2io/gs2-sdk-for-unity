@@ -18,6 +18,7 @@ namespace Gs2.Unity
         public readonly Gs2Formation.Client Formation;
         public readonly Gs2Friend.Client Friend;
         public readonly Gs2Gateway.Client Gateway;
+        public readonly Gs2GlobalCounter.Client GlobalCounter;
         public readonly Gs2Grade.Client Grade;
         public readonly Gs2Guild.Client Guild;
         public readonly Gs2Idle.Client Idle;
@@ -68,6 +69,7 @@ namespace Gs2.Unity
             Formation = new Gs2Formation.Client(connection);
             Friend = new Gs2Friend.Client(connection);
             Gateway = new Gs2Gateway.Client(connection);
+            GlobalCounter = new Gs2GlobalCounter.Client(connection);
             Grade = new Gs2Grade.Client(connection);
             Guild = new Gs2Guild.Client(connection);
             Idle = new Gs2Idle.Client(connection);

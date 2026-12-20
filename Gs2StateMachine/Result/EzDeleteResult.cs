@@ -38,11 +38,18 @@ namespace Gs2.Unity.Gs2StateMachine.Result
 		[SerializeField]
 #endif
 		public Gs2.Unity.Gs2StateMachine.Model.EzStatus Item;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RevertAcquireActions;
 
         public static EzDeleteResult FromModel(Gs2.Gs2StateMachine.Result.DeleteStatusResult model)
         {
             return new EzDeleteResult {
                 Item = model.Item == null ? null : Gs2.Unity.Gs2StateMachine.Model.EzStatus.FromModel(model.Item),
+                RevertAcquireActions = model.RevertAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RevertAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }
