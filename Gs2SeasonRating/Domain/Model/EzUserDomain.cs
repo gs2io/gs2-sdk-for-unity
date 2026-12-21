@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2SeasonRating.Domain.Model
     public partial class EzUserDomain {
         private readonly Gs2.Gs2SeasonRating.Domain.Model.UserDomain _domain;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public string? NextPageToken => _domain.NextPageToken;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
 
@@ -83,6 +84,28 @@ namespace Gs2.Unity.Gs2SeasonRating.Domain.Model
                     sessionName,
                     numberOfPlayer,
                     keyId
+                ),
+                this._connection
+            );
+        }
+
+        public Gs2.Unity.Gs2SeasonRating.Domain.Model.EzParticipationDomain Participation(
+            string seasonName
+        ) {
+            return new Gs2.Unity.Gs2SeasonRating.Domain.Model.EzParticipationDomain(
+                _domain.Participation(
+                    seasonName
+                ),
+                this._connection
+            );
+        }
+
+        public Gs2.Unity.Gs2SeasonRating.Domain.Model.EzReceivedSeasonRewardDomain ReceivedSeasonReward(
+            string seasonName
+        ) {
+            return new Gs2.Unity.Gs2SeasonRating.Domain.Model.EzReceivedSeasonRewardDomain(
+                _domain.ReceivedSeasonReward(
+                    seasonName
                 ),
                 this._connection
             );

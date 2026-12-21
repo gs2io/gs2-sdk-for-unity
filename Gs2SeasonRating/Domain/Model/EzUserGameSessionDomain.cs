@@ -60,6 +60,7 @@ namespace Gs2.Unity.Gs2SeasonRating.Domain.Model
         private readonly Gs2.Gs2SeasonRating.Domain.Model.UserAccessTokenDomain _domain;
         private readonly Gs2.Unity.Util.IGameSession _gameSession;
         private readonly Gs2.Unity.Util.Gs2Connection _connection;
+        public string? NextPageToken => _domain.NextPageToken;
         public string NamespaceName => _domain?.NamespaceName;
         public string UserId => _domain?.UserId;
 
@@ -71,6 +72,212 @@ namespace Gs2.Unity.Gs2SeasonRating.Domain.Model
             this._domain = domain;
             this._gameSession = gameSession;
             this._connection = connection;
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Unity.Gs2SeasonRating.Model.EzParticipation> Participations(
+        )
+        {
+            return new Gs2.Unity.Gs2SeasonRating.Domain.Iterator.EzListParticipationsIterator(
+                this._domain,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Unity.Gs2SeasonRating.Model.EzParticipation> ParticipationsAsync(
+        )
+        {
+            return UniTaskAsyncEnumerable.Create<Gs2.Unity.Gs2SeasonRating.Model.EzParticipation>(async (writer, token) =>
+            {
+                var it = _domain.ParticipationsAsync(
+                ).GetAsyncEnumerator();
+                try
+                {
+                    while(
+                        await this._connection.RunIteratorAsync(
+                            this._gameSession,
+                            async () =>
+                            {
+                                return await it.MoveNextAsync();
+                            },
+                            () => {
+                                it = _domain.ParticipationsAsync(
+                                ).GetAsyncEnumerator();
+                            }
+                        )
+                    )
+                    {
+                        await writer.YieldAsync(it.Current == null ? null : Gs2.Unity.Gs2SeasonRating.Model.EzParticipation.FromModel(it.Current));
+                    }
+                }
+                finally
+                {
+                    await it.DisposeAsync();
+                }
+            });
+        }
+            #else
+        public async IAsyncEnumerable<Gs2.Unity.Gs2SeasonRating.Model.EzParticipation> ParticipationsAsync(
+        )
+        {
+            var it = _domain.ParticipationsAsync(
+            ).GetAsyncEnumerator();
+            try
+            {
+                while(
+                    await this._connection.RunIteratorAsync(
+                        this._gameSession,
+                        async () =>
+                        {
+                            return await it.MoveNextAsync();
+                        },
+                        () => {
+                            it = _domain.ParticipationsAsync(
+                            ).GetAsyncEnumerator();
+                        }
+                    )
+                )
+                {
+                    yield return it.Current == null ? null : Gs2.Unity.Gs2SeasonRating.Model.EzParticipation.FromModel(it.Current);
+                }
+            }
+            finally
+            {
+                await it.DisposeAsync();
+            }
+        }
+            #endif
+        #endif
+
+        public ulong SubscribeParticipations(
+            Action<Gs2.Unity.Gs2SeasonRating.Model.EzParticipation[]> callback
+        ) {
+            return this._domain.SubscribeParticipations(
+                items => {
+                    callback.Invoke(items.Select(Gs2.Unity.Gs2SeasonRating.Model.EzParticipation.FromModel).ToArray());
+                }
+            );
+        }
+
+        public void UnsubscribeParticipations(
+            ulong callbackId
+        ) {
+            this._domain.UnsubscribeParticipations(
+                callbackId
+            );
+        }
+
+        public void InvalidateParticipations(
+        ) {
+            this._domain.InvalidateParticipations(
+            );
+        }
+
+        #if UNITY_2017_1_OR_NEWER
+        public Gs2Iterator<Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward> ReceivedSeasonRewards(
+        )
+        {
+            return new Gs2.Unity.Gs2SeasonRating.Domain.Iterator.EzListReceivedSeasonRewardsIterator(
+                this._domain,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if GS2_ENABLE_UNITASK
+        public IUniTaskAsyncEnumerable<Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward> ReceivedSeasonRewardsAsync(
+        )
+        {
+            return UniTaskAsyncEnumerable.Create<Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward>(async (writer, token) =>
+            {
+                var it = _domain.ReceivedSeasonRewardsAsync(
+                ).GetAsyncEnumerator();
+                try
+                {
+                    while(
+                        await this._connection.RunIteratorAsync(
+                            this._gameSession,
+                            async () =>
+                            {
+                                return await it.MoveNextAsync();
+                            },
+                            () => {
+                                it = _domain.ReceivedSeasonRewardsAsync(
+                                ).GetAsyncEnumerator();
+                            }
+                        )
+                    )
+                    {
+                        await writer.YieldAsync(it.Current == null ? null : Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward.FromModel(it.Current));
+                    }
+                }
+                finally
+                {
+                    await it.DisposeAsync();
+                }
+            });
+        }
+            #else
+        public async IAsyncEnumerable<Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward> ReceivedSeasonRewardsAsync(
+        )
+        {
+            var it = _domain.ReceivedSeasonRewardsAsync(
+            ).GetAsyncEnumerator();
+            try
+            {
+                while(
+                    await this._connection.RunIteratorAsync(
+                        this._gameSession,
+                        async () =>
+                        {
+                            return await it.MoveNextAsync();
+                        },
+                        () => {
+                            it = _domain.ReceivedSeasonRewardsAsync(
+                            ).GetAsyncEnumerator();
+                        }
+                    )
+                )
+                {
+                    yield return it.Current == null ? null : Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward.FromModel(it.Current);
+                }
+            }
+            finally
+            {
+                await it.DisposeAsync();
+            }
+        }
+            #endif
+        #endif
+
+        public ulong SubscribeReceivedSeasonRewards(
+            Action<Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward[]> callback
+        ) {
+            return this._domain.SubscribeReceivedSeasonRewards(
+                items => {
+                    callback.Invoke(items.Select(Gs2.Unity.Gs2SeasonRating.Model.EzReceivedSeasonReward.FromModel).ToArray());
+                }
+            );
+        }
+
+        public void UnsubscribeReceivedSeasonRewards(
+            ulong callbackId
+        ) {
+            this._domain.UnsubscribeReceivedSeasonRewards(
+                callbackId
+            );
+        }
+
+        public void InvalidateReceivedSeasonRewards(
+        ) {
+            this._domain.InvalidateReceivedSeasonRewards(
+            );
         }
 
         public Gs2.Unity.Gs2SeasonRating.Domain.Model.EzBallotGameSessionDomain Ballot(
@@ -85,6 +292,30 @@ namespace Gs2.Unity.Gs2SeasonRating.Domain.Model
                     sessionName,
                     numberOfPlayer,
                     keyId
+                ),
+                this._gameSession,
+                this._connection
+            );
+        }
+
+        public Gs2.Unity.Gs2SeasonRating.Domain.Model.EzParticipationGameSessionDomain Participation(
+            string seasonName
+        ) {
+            return new Gs2.Unity.Gs2SeasonRating.Domain.Model.EzParticipationGameSessionDomain(
+                _domain.Participation(
+                    seasonName
+                ),
+                this._gameSession,
+                this._connection
+            );
+        }
+
+        public Gs2.Unity.Gs2SeasonRating.Domain.Model.EzReceivedSeasonRewardGameSessionDomain ReceivedSeasonReward(
+            string seasonName
+        ) {
+            return new Gs2.Unity.Gs2SeasonRating.Domain.Model.EzReceivedSeasonRewardGameSessionDomain(
+                _domain.ReceivedSeasonReward(
+                    seasonName
                 ),
                 this._gameSession,
                 this._connection

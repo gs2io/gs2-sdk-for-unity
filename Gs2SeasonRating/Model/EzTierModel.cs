@@ -52,6 +52,10 @@ namespace Gs2.Unity.Gs2SeasonRating.Model
 		[SerializeField]
 #endif
 		public int MaximumChangePoint;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> RewardAcquireActions;
 
         public Gs2.Gs2SeasonRating.Model.TierModel ToModel()
         {
@@ -60,6 +64,9 @@ namespace Gs2.Unity.Gs2SeasonRating.Model
                 RaiseRankBonus = RaiseRankBonus,
                 MinimumChangePoint = MinimumChangePoint,
                 MaximumChangePoint = MaximumChangePoint,
+                RewardAcquireActions = RewardAcquireActions?.Select(v => {
+                    return v.ToModel();
+                }).ToArray(),
             };
         }
 
@@ -70,6 +77,9 @@ namespace Gs2.Unity.Gs2SeasonRating.Model
                 RaiseRankBonus = model.RaiseRankBonus ?? 0,
                 MinimumChangePoint = model.MinimumChangePoint ?? 0,
                 MaximumChangePoint = model.MaximumChangePoint ?? 0,
+                RewardAcquireActions = model.RewardAcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.RewardAcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }

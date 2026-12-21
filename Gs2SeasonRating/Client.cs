@@ -63,7 +63,7 @@ namespace Gs2.Unity.Gs2SeasonRating
             yield return _connection.Run(
                 callback,
                 null,
-                cb => _client.GetSeasonModel(
+                cb => _restClient.GetSeasonModel(
                     new Gs2.Gs2SeasonRating.Request.GetSeasonModelRequest()
                         .WithNamespaceName(namespaceName)
                         .WithSeasonName(seasonName),
@@ -185,6 +185,144 @@ namespace Gs2.Unity.Gs2SeasonRating
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzVoteMultipleResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2SeasonRating.Result.EzVoteMultipleResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator GetParticipation(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzGetParticipationResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string seasonName
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _client.GetParticipation(
+                    new Gs2.Gs2SeasonRating.Request.GetParticipationRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithSeasonName(seasonName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzGetParticipationResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2SeasonRating.Result.EzGetParticipationResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator ListParticipations(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzListParticipationsResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string pageToken = null,
+                int? limit = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.DescribeParticipations(
+                    new Gs2.Gs2SeasonRating.Request.DescribeParticipationsRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
+                        .WithPageToken(pageToken)
+                        .WithLimit(limit),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzListParticipationsResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2SeasonRating.Result.EzListParticipationsResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator GetReceivedSeasonReward(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzGetReceivedSeasonRewardResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string seasonName
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _client.GetReceivedSeasonReward(
+                    new Gs2.Gs2SeasonRating.Request.GetReceivedSeasonRewardRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithSeasonName(seasonName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzGetReceivedSeasonRewardResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2SeasonRating.Result.EzGetReceivedSeasonRewardResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator ListReceivedSeasonRewards(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzListReceivedSeasonRewardsResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string pageToken = null,
+                int? limit = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.DescribeReceivedSeasonRewards(
+                    new Gs2.Gs2SeasonRating.Request.DescribeReceivedSeasonRewardsRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
+                        .WithPageToken(pageToken)
+                        .WithLimit(limit),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzListReceivedSeasonRewardsResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2SeasonRating.Result.EzListReceivedSeasonRewardsResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator ReceiveSeasonReward(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzReceiveSeasonRewardResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                string seasonName,
+                List<Gs2.Unity.Gs2SeasonRating.Model.EzConfig> config = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _restClient.ReceiveSeasonReward(
+                    new Gs2.Gs2SeasonRating.Request.ReceiveSeasonRewardRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithSeasonName(seasonName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
+                        .WithConfig(config?.Select(v => {
+                            return v?.ToModel();
+                        }).ToArray()),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2SeasonRating.Result.EzReceiveSeasonRewardResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2SeasonRating.Result.EzReceiveSeasonRewardResult.FromModel(r.Result),
                             r.Error
                         )
                     )
