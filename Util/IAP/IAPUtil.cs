@@ -53,6 +53,11 @@ namespace Gs2.Unity.Util
 #if GS2_IAP_5_0_0_OR_NEWER
     public static class StoreControllerExt {
         public static void ConfirmPendingPurchase(this StoreController self, PendingOrder order) {
+            var store = IAPStore.Current;
+            if (store != null && store.Controller == self) {
+                store.ConfirmInBackground(order);
+                return;
+            }
             self.ConfirmPurchase(order);
         }
     }
@@ -89,6 +94,22 @@ namespace Gs2.Unity.Util
         {
             IEnumerator Impl(Gs2Future<PurchaseParameters> result) {
 
+#if GS2_IAP_5_0_0_OR_NEWER
+                var store = IAPStore.Current;
+                if (store != null) {
+                    var task = store.PurchaseForUtilAsync(contentsId);
+                    while (!task.IsCompleted) {
+                        yield return null;
+                    }
+                    if (task.IsFaulted || task.IsCanceled) {
+                        var error = task.Exception?.GetBaseException();
+                        result.OnError(error as Gs2Exception ?? new BadGatewayException(error?.Message ?? "purchase cancelled: " + contentsId));
+                        yield break;
+                    }
+                    result.OnComplete(task.Result);
+                    yield break;
+                }
+#endif
                 if (_status != Status.None)
                 {
                     result.OnError(
@@ -216,6 +237,12 @@ namespace Gs2.Unity.Util
             ProductType productType = ProductType.Consumable
         )
         {
+#if GS2_IAP_5_0_0_OR_NEWER
+            var store = IAPStore.Current;
+            if (store != null) {
+                return await store.PurchaseForUtilAsync(contentsId);
+            }
+#endif
             if (_status != Status.None)
             {
 #if GS2_IAP_5_0_0_OR_NEWER
@@ -377,7 +404,7 @@ namespace Gs2.Unity.Util
 #else
         // Info.Receipt is already a unified receipt. Only replace Apple's payload;
         // wrapping the entire receipt again would send JSON where GS2 expects a JWS.
-        private static string BuildReceipt(IOrderInfo info)
+        internal static string BuildReceipt(IOrderInfo info)
         {
             if (info == null || string.IsNullOrWhiteSpace(info.TransactionID)) {
                 throw new BadGatewayException("purchase transaction ID is missing");
