@@ -63,7 +63,7 @@ namespace Gs2.Unity.Gs2SerialKey
             yield return _connection.Run(
                 callback,
                 null,
-                cb => _client.GetCampaignModel(
+                cb => _restClient.GetCampaignModel(
                     new Gs2.Gs2SerialKey.Request.GetCampaignModelRequest()
                         .WithNamespaceName(namespaceName)
                         .WithCampaignModelName(campaignModelName),
@@ -86,7 +86,7 @@ namespace Gs2.Unity.Gs2SerialKey
             yield return _connection.Run(
                 callback,
                 null,
-                cb => _client.GetSerialKey(
+                cb => _restClient.GetSerialKey(
                     new Gs2.Gs2SerialKey.Request.GetSerialKeyRequest()
                         .WithNamespaceName(namespaceName)
                         .WithCode(code),

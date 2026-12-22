@@ -48,6 +48,10 @@ namespace Gs2.Unity.Gs2SerialKey.Model
 		[SerializeField]
 #endif
 		public bool EnableCampaignCode;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public List<Gs2.Unity.Core.Model.EzAcquireAction> AcquireActions;
 
         public Gs2.Gs2SerialKey.Model.CampaignModel ToModel()
         {
@@ -55,6 +59,9 @@ namespace Gs2.Unity.Gs2SerialKey.Model
                 Name = Name,
                 Metadata = Metadata,
                 EnableCampaignCode = EnableCampaignCode,
+                AcquireActions = AcquireActions?.Select(v => {
+                    return v.ToModel();
+                }).ToArray(),
             };
         }
 
@@ -64,6 +71,9 @@ namespace Gs2.Unity.Gs2SerialKey.Model
                 Name = model.Name == null ? null : model.Name,
                 Metadata = model.Metadata == null ? null : model.Metadata,
                 EnableCampaignCode = model.EnableCampaignCode ?? false,
+                AcquireActions = model.AcquireActions == null ? new List<Gs2.Unity.Core.Model.EzAcquireAction>() : model.AcquireActions.Select(v => {
+                    return Gs2.Unity.Core.Model.EzAcquireAction.FromModel(v);
+                }).ToList(),
             };
         }
     }
