@@ -80,5 +80,12 @@ namespace Gs2.Unity.Gs2SeasonRating.Domain
                 this._connection
             );
         }
+    #if UNITY_2017_1_OR_NEWER
+        public event UnityAction<ChangeRatingNotification> OnChangeRatingNotification
+        {
+            add => _domain.OnChangeRatingNotification += value;
+            remove => _domain.OnChangeRatingNotification -= value;
+        }
+    #endif
     }
 }

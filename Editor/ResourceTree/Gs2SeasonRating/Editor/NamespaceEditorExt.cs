@@ -37,6 +37,15 @@ namespace Gs2.Editor.ResourceTree.Gs2SeasonRating.Editor
                 TransactionSettingV2EditorExt.OnGUI(item.TransactionSettingV2);
                 EditorGUI.indentLevel--;
             }
+            if (item.ChangeRatingNotification == null) {
+                EditorGUILayout.TextField("ChangeRatingNotification", "");
+            }
+            else {
+                EditorGUILayout.LabelField("ChangeRatingNotification");
+                EditorGUI.indentLevel++;
+                NotificationSettingEditorExt.OnGUI(item.ChangeRatingNotification);
+                EditorGUI.indentLevel--;
+            }
             if (item.LogSetting == null) {
                 EditorGUILayout.TextField("LogSetting", "");
             }
