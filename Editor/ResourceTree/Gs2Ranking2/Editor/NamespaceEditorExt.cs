@@ -37,6 +37,33 @@ namespace Gs2.Editor.ResourceTree.Gs2Ranking2.Editor
                 TransactionSettingV2EditorExt.OnGUI(item.TransactionSettingV2);
                 EditorGUI.indentLevel--;
             }
+            if (item.PutGlobalRankingScoreScript == null) {
+                EditorGUILayout.TextField("PutGlobalRankingScoreScript", "");
+            }
+            else {
+                EditorGUILayout.LabelField("PutGlobalRankingScoreScript");
+                EditorGUI.indentLevel++;
+                ScriptSettingEditorExt.OnGUI(item.PutGlobalRankingScoreScript);
+                EditorGUI.indentLevel--;
+            }
+            if (item.PutClusterRankingScoreScript == null) {
+                EditorGUILayout.TextField("PutClusterRankingScoreScript", "");
+            }
+            else {
+                EditorGUILayout.LabelField("PutClusterRankingScoreScript");
+                EditorGUI.indentLevel++;
+                ScriptSettingEditorExt.OnGUI(item.PutClusterRankingScoreScript);
+                EditorGUI.indentLevel--;
+            }
+            if (item.PutSubscribeRankingScoreScript == null) {
+                EditorGUILayout.TextField("PutSubscribeRankingScoreScript", "");
+            }
+            else {
+                EditorGUILayout.LabelField("PutSubscribeRankingScoreScript");
+                EditorGUI.indentLevel++;
+                ScriptSettingEditorExt.OnGUI(item.PutSubscribeRankingScoreScript);
+                EditorGUI.indentLevel--;
+            }
             if (item.LogSetting == null) {
                 EditorGUILayout.TextField("LogSetting", "");
             }
