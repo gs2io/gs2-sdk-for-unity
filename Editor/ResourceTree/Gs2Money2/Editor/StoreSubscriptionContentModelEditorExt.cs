@@ -32,6 +32,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Money2.Editor
             EditorGUILayout.TextField("TriggerName", item.TriggerName);
             EditorGUILayout.TextField("TriggerExtendMode", item.TriggerExtendMode);
             EditorGUILayout.TextField("RollupHour", item.RollupHour?.ToString());
+            EditorGUILayout.TextField("TriggerStartMode", item.TriggerStartMode);
             EditorGUILayout.TextField("ReallocateSpanDays", item.ReallocateSpanDays?.ToString());
             if (item.AppleAppStore == null) {
                 EditorGUILayout.TextField("AppleAppStore", "");
