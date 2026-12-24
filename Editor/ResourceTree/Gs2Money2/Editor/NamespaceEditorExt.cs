@@ -87,6 +87,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Money2.Editor
                 ScriptSettingEditorExt.OnGUI(item.TakeOverScript);
                 EditorGUI.indentLevel--;
             }
+            EditorGUILayout.TextField("RefundScript", item.RefundScript);
             if (item.ChangeSubscriptionStatusNotification == null) {
                 EditorGUILayout.TextField("ChangeSubscriptionStatusNotification", "");
             }
