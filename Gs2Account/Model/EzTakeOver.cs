@@ -51,6 +51,10 @@ namespace Gs2.Unity.Gs2Account.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public bool Revocable;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public long CreatedAt;
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
@@ -63,6 +67,7 @@ namespace Gs2.Unity.Gs2Account.Model
                 UserId = UserId,
                 Type = Type,
                 UserIdentifier = UserIdentifier,
+                Revocable = Revocable,
                 CreatedAt = CreatedAt,
                 ExpiresAt = ExpiresAt,
             };
@@ -74,6 +79,7 @@ namespace Gs2.Unity.Gs2Account.Model
                 UserId = model.UserId == null ? null : model.UserId,
                 Type = model.Type ?? 0,
                 UserIdentifier = model.UserIdentifier == null ? null : model.UserIdentifier,
+                Revocable = model.Revocable ?? false,
                 CreatedAt = model.CreatedAt ?? 0,
                 ExpiresAt = model.ExpiresAt ?? 0,
             };

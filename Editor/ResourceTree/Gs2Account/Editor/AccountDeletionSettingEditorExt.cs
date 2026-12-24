@@ -28,6 +28,7 @@ namespace Gs2.Editor.ResourceTree.Gs2Account.Editor
             EditorGUILayout.TextField("GracePeriodMinutes", item.GracePeriodMinutes?.ToString());
             EditorGUILayout.TextField("LoginDuringGracePeriod", item.LoginDuringGracePeriod);
             EditorGUILayout.TextField("CleanUserDataScope", item.CleanUserDataScope);
+            EditorGUILayout.TextField("AllowImmediateDeletion", item.AllowImmediateDeletion?.ToString());
             EditorGUI.EndDisabledGroup();
         }
     }

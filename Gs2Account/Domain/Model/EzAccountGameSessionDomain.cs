@@ -142,6 +142,68 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         #endif
 
         #if UNITY_2017_1_OR_NEWER
+        [Obsolete("The name has been changed to ExecuteDeletionFuture.")]
+        public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> ExecuteDeletion(
+            string duplicationAvoider = null
+        )
+        {
+            return ExecuteDeletionFuture(
+                duplicationAvoider
+            );
+        }
+
+        public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> ExecuteDeletionFuture(
+            string duplicationAvoider = null
+        )
+        {
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> self)
+            {
+                var future = this._connection.RunFuture(
+                    this._gameSession,
+                    () => this._domain.ExecuteDeletionFuture(
+                        new ExecuteDeletionRequest()
+                            .WithDuplicationAvoider(duplicationAvoider)
+                    )
+                );
+                yield return future;
+                if (future.Error != null) {
+                    self.OnError(future.Error);
+                    yield break;
+                }
+                self.OnComplete(new Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain(
+                    future.Result,
+                    this._gameSession,
+                    this._connection
+                ));
+            }
+            return new Gs2InlineFuture<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain>(Impl);
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if UNITY_2017_1_OR_NEWER
+        public async UniTask<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> ExecuteDeletionAsync(
+            #else
+        public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain> ExecuteDeletionAsync(
+            #endif
+            string duplicationAvoider = null
+        ) {
+            var result = await this._connection.RunAsync(
+                this._gameSession,
+                () => this._domain.ExecuteDeletionAsync(
+                    new ExecuteDeletionRequest()
+                        .WithDuplicationAvoider(duplicationAvoider)
+                )
+            );
+            return new Gs2.Unity.Gs2Account.Domain.Model.EzAccountGameSessionDomain(
+                result,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if UNITY_2017_1_OR_NEWER
         [Obsolete("The name has been changed to IssueTakeOverCodeFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> IssueTakeOverCode(
             int type
@@ -193,6 +255,86 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                 () => this._domain.IssueTakeOverCodeAsync(
                     new IssueTakeOverCodeRequest()
                         .WithType(type)
+                )
+            );
+            return new Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain(
+                result,
+                this._gameSession,
+                this._connection
+            );
+        }
+        #endif
+
+        #if UNITY_2017_1_OR_NEWER
+        [Obsolete("The name has been changed to UpdateTakeOverSettingOpenIdConnectFuture.")]
+        public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> UpdateTakeOverSettingOpenIdConnect(
+            int type,
+            string idToken,
+            string? authorizationCode = null,
+            string duplicationAvoider = null
+        )
+        {
+            return UpdateTakeOverSettingOpenIdConnectFuture(
+                type,
+                idToken,
+                authorizationCode,
+                duplicationAvoider
+            );
+        }
+
+        public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> UpdateTakeOverSettingOpenIdConnectFuture(
+            int type,
+            string idToken,
+            string? authorizationCode = null,
+            string duplicationAvoider = null
+        )
+        {
+            IEnumerator Impl(Gs2Future<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> self)
+            {
+                var future = this._connection.RunFuture(
+                    this._gameSession,
+                    () => this._domain.UpdateTakeOverOpenIdConnectFuture(
+                        new UpdateTakeOverOpenIdConnectRequest()
+                            .WithType(type)
+                            .WithIdToken(idToken)
+                            .WithAuthorizationCode(authorizationCode)
+                            .WithDuplicationAvoider(duplicationAvoider)
+                    )
+                );
+                yield return future;
+                if (future.Error != null) {
+                    self.OnError(future.Error);
+                    yield break;
+                }
+                self.OnComplete(new Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain(
+                    future.Result,
+                    this._gameSession,
+                    this._connection
+                ));
+            }
+            return new Gs2InlineFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain>(Impl);
+        }
+        #endif
+
+        #if !UNITY_2017_1_OR_NEWER || GS2_ENABLE_UNITASK
+            #if UNITY_2017_1_OR_NEWER
+        public async UniTask<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> UpdateTakeOverSettingOpenIdConnectAsync(
+            #else
+        public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> UpdateTakeOverSettingOpenIdConnectAsync(
+            #endif
+            int type,
+            string idToken,
+            string? authorizationCode = null,
+            string duplicationAvoider = null
+        ) {
+            var result = await this._connection.RunAsync(
+                this._gameSession,
+                () => this._domain.UpdateTakeOverOpenIdConnectAsync(
+                    new UpdateTakeOverOpenIdConnectRequest()
+                        .WithType(type)
+                        .WithIdToken(idToken)
+                        .WithAuthorizationCode(authorizationCode)
+                        .WithDuplicationAvoider(duplicationAvoider)
                 )
             );
             return new Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain(

@@ -155,17 +155,20 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         [Obsolete("The name has been changed to AddTakeOverSettingOpenIdConnectFuture.")]
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> AddTakeOverSettingOpenIdConnect(
             string idToken,
+            string? authorizationCode = null,
             string duplicationAvoider = null
         )
         {
             return AddTakeOverSettingOpenIdConnectFuture(
                 idToken,
+                authorizationCode,
                 duplicationAvoider
             );
         }
 
         public IFuture<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> AddTakeOverSettingOpenIdConnectFuture(
             string idToken,
+            string? authorizationCode = null,
             string duplicationAvoider = null
         )
         {
@@ -176,6 +179,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                     () => this._domain.CreateOpenIdConnectFuture(
                         new CreateTakeOverOpenIdConnectRequest()
                             .WithIdToken(idToken)
+                            .WithAuthorizationCode(authorizationCode)
                             .WithDuplicationAvoider(duplicationAvoider)
                     )
                 );
@@ -201,6 +205,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
         public async Task<Gs2.Unity.Gs2Account.Domain.Model.EzTakeOverGameSessionDomain> AddTakeOverSettingOpenIdConnectAsync(
             #endif
             string idToken,
+            string? authorizationCode = null,
             string duplicationAvoider = null
         ) {
             var result = await this._connection.RunAsync(
@@ -208,6 +213,7 @@ namespace Gs2.Unity.Gs2Account.Domain.Model
                 () => this._domain.CreateOpenIdConnectAsync(
                     new CreateTakeOverOpenIdConnectRequest()
                         .WithIdToken(idToken)
+                        .WithAuthorizationCode(authorizationCode)
                         .WithDuplicationAvoider(duplicationAvoider)
                 )
             );

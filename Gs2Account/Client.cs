@@ -127,6 +127,30 @@ namespace Gs2.Unity.Gs2Account
             );
 		}
 
+        public IEnumerator ExecuteDeletion(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Account.Result.EzExecuteDeletionResult>> callback,
+		        IGameSession session,
+                string namespaceName
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _client.ExecuteDeletion(
+                    new Gs2.Gs2Account.Request.ExecuteDeletionRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Account.Result.EzExecuteDeletionResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Account.Result.EzExecuteDeletionResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
         public IEnumerator PreviewTakeOver(
 		        UnityAction<AsyncResult<Gs2.Unity.Gs2Account.Result.EzPreviewTakeOverResult>> callback,
                 string namespaceName,
@@ -238,7 +262,8 @@ namespace Gs2.Unity.Gs2Account
 		        IGameSession session,
                 string namespaceName,
                 int type,
-                string idToken
+                string idToken,
+                string authorizationCode = null
         )
 		{
             yield return _connection.Run(
@@ -250,7 +275,8 @@ namespace Gs2.Unity.Gs2Account
                         .WithAccessToken(session.AccessToken.Token)
                         .WithContextStack(_connection.RestSession.DefaultContextStack)
                         .WithType(type)
-                        .WithIdToken(idToken),
+                        .WithIdToken(idToken)
+                        .WithAuthorizationCode(authorizationCode),
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzAddTakeOverSettingOpenIdConnectResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Account.Result.EzAddTakeOverSettingOpenIdConnectResult.FromModel(r.Result),
@@ -465,6 +491,36 @@ namespace Gs2.Unity.Gs2Account
                     r => cb.Invoke(
                         new AsyncResult<Gs2.Unity.Gs2Account.Result.EzUpdateTakeOverSettingResult>(
                             r.Result == null ? null : Gs2.Unity.Gs2Account.Result.EzUpdateTakeOverSettingResult.FromModel(r.Result),
+                            r.Error
+                        )
+                    )
+                )
+            );
+		}
+
+        public IEnumerator UpdateTakeOverSettingOpenIdConnect(
+		        UnityAction<AsyncResult<Gs2.Unity.Gs2Account.Result.EzUpdateTakeOverSettingOpenIdConnectResult>> callback,
+		        IGameSession session,
+                string namespaceName,
+                int type,
+                string idToken,
+                string authorizationCode = null
+        )
+		{
+            yield return _connection.Run(
+                callback,
+		        session,
+                cb => _client.UpdateTakeOverOpenIdConnect(
+                    new Gs2.Gs2Account.Request.UpdateTakeOverOpenIdConnectRequest()
+                        .WithNamespaceName(namespaceName)
+                        .WithAccessToken(session.AccessToken.Token)
+                        .WithContextStack(_connection.RestSession.DefaultContextStack)
+                        .WithType(type)
+                        .WithIdToken(idToken)
+                        .WithAuthorizationCode(authorizationCode),
+                    r => cb.Invoke(
+                        new AsyncResult<Gs2.Unity.Gs2Account.Result.EzUpdateTakeOverSettingOpenIdConnectResult>(
+                            r.Result == null ? null : Gs2.Unity.Gs2Account.Result.EzUpdateTakeOverSettingOpenIdConnectResult.FromModel(r.Result),
                             r.Error
                         )
                     )

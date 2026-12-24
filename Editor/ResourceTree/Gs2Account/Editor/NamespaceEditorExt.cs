@@ -129,6 +129,15 @@ namespace Gs2.Editor.ResourceTree.Gs2Account.Editor
                 ScriptSettingEditorExt.OnGUI(item.ExecuteDeletionScript);
                 EditorGUI.indentLevel--;
             }
+            if (item.RevocationSetting == null) {
+                EditorGUILayout.TextField("RevocationSetting", "");
+            }
+            else {
+                EditorGUILayout.LabelField("RevocationSetting");
+                EditorGUI.indentLevel++;
+                RevocationSettingEditorExt.OnGUI(item.RevocationSetting);
+                EditorGUI.indentLevel--;
+            }
             if (item.LogSetting == null) {
                 EditorGUILayout.TextField("LogSetting", "");
             }
