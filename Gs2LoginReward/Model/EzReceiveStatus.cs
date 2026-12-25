@@ -56,6 +56,10 @@ namespace Gs2.Unity.Gs2LoginReward.Model
 		[SerializeField]
 #endif
 		public long NextReceivableAt;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
+		public bool StreakBroken;
 
         public Gs2.Gs2LoginReward.Model.ReceiveStatus ToModel()
         {
@@ -67,6 +71,7 @@ namespace Gs2.Unity.Gs2LoginReward.Model
                 LastReceivedAt = LastReceivedAt,
                 Receivable = Receivable,
                 NextReceivableAt = NextReceivableAt,
+                StreakBroken = StreakBroken,
             };
         }
 
@@ -80,6 +85,7 @@ namespace Gs2.Unity.Gs2LoginReward.Model
                 LastReceivedAt = model.LastReceivedAt ?? 0,
                 Receivable = model.Receivable ?? false,
                 NextReceivableAt = model.NextReceivableAt ?? 0,
+                StreakBroken = model.StreakBroken ?? false,
             };
         }
     }

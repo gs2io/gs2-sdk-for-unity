@@ -63,6 +63,10 @@ namespace Gs2.Unity.Gs2LoginReward.Model
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
 #endif
+		public string ResetOnMissedDay;
+#if UNITY_2017_1_OR_NEWER
+		[SerializeField]
+#endif
 		public List<Gs2.Unity.Gs2LoginReward.Model.EzReward> Rewards;
 #if UNITY_2017_1_OR_NEWER
 		[SerializeField]
@@ -86,6 +90,7 @@ namespace Gs2.Unity.Gs2LoginReward.Model
                 PeriodEventId = PeriodEventId,
                 ResetHour = ResetHour,
                 Repeat = Repeat,
+                ResetOnMissedDay = ResetOnMissedDay,
                 Rewards = Rewards?.Select(v => {
                     return v.ToModel();
                 }).ToArray(),
@@ -108,6 +113,7 @@ namespace Gs2.Unity.Gs2LoginReward.Model
                 PeriodEventId = model.PeriodEventId == null ? null : model.PeriodEventId,
                 ResetHour = model.ResetHour ?? 0,
                 Repeat = model.Repeat == null ? null : model.Repeat,
+                ResetOnMissedDay = model.ResetOnMissedDay == null ? null : model.ResetOnMissedDay,
                 Rewards = model.Rewards == null ? new List<Gs2.Unity.Gs2LoginReward.Model.EzReward>() : model.Rewards.Select(v => {
                     return Gs2.Unity.Gs2LoginReward.Model.EzReward.FromModel(v);
                 }).ToList(),

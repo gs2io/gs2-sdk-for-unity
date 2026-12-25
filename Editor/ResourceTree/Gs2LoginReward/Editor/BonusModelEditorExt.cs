@@ -32,6 +32,7 @@ namespace Gs2.Editor.ResourceTree.Gs2LoginReward.Editor
             EditorGUILayout.TextField("PeriodEventId", item.PeriodEventId);
             EditorGUILayout.TextField("ResetHour", item.ResetHour?.ToString());
             EditorGUILayout.TextField("Repeat", item.Repeat);
+            EditorGUILayout.TextField("ResetOnMissedDay", item.ResetOnMissedDay);
             EditorGUILayout.TextField("MissedReceiveRelief", item.MissedReceiveRelief);
             EditorGUI.EndDisabledGroup();
         }
