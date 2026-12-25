@@ -29,6 +29,7 @@ namespace Gs2.Editor.ResourceTree.Gs2News.Editor
             EditorGUILayout.TextField("Name", item.Name);
             EditorGUILayout.TextField("Description", item.Description);
             EditorGUILayout.TextField("Version", item.Version);
+            EditorGUILayout.TextField("MaxPatternCount", item.MaxPatternCount?.ToString());
             if (item.LogSetting == null) {
                 EditorGUILayout.TextField("LogSetting", "");
             }
